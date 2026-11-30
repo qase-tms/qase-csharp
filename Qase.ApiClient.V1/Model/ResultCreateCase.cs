@@ -69,7 +69,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of SuiteTitle
@@ -83,7 +83,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Nested suites should be separated with &#x60;TAB&#x60; symbol.</value>
         [JsonPropertyName("suite_title")]
-        public string? SuiteTitle { get { return this.SuiteTitleOption; } set { this.SuiteTitleOption = new Option<string?>(value); } }
+        public string? SuiteTitle { get { return this.SuiteTitleOption.Value; } set { this.SuiteTitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -96,7 +96,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Preconditions
@@ -109,7 +109,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Preconditions
         /// </summary>
         [JsonPropertyName("preconditions")]
-        public string? Preconditions { get { return this.PreconditionsOption; } set { this.PreconditionsOption = new Option<string?>(value); } }
+        public string? Preconditions { get { return this.PreconditionsOption.Value; } set { this.PreconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Postconditions
@@ -122,7 +122,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Postconditions
         /// </summary>
         [JsonPropertyName("postconditions")]
-        public string? Postconditions { get { return this.PostconditionsOption; } set { this.PostconditionsOption = new Option<string?>(value); } }
+        public string? Postconditions { get { return this.PostconditionsOption.Value; } set { this.PostconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Layer
@@ -136,7 +136,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Slug of the layer. You can get it in the System Field settings.</value>
         [JsonPropertyName("layer")]
-        public string? Layer { get { return this.LayerOption; } set { this.LayerOption = new Option<string?>(value); } }
+        public string? Layer { get { return this.LayerOption.Value; } set { this.LayerOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Severity
@@ -150,7 +150,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Slug of the severity. You can get it in the System Field settings.</value>
         [JsonPropertyName("severity")]
-        public string? Severity { get { return this.SeverityOption; } set { this.SeverityOption = new Option<string?>(value); } }
+        public string? Severity { get { return this.SeverityOption.Value; } set { this.SeverityOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Priority
@@ -164,7 +164,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Slug of the priority. You can get it in the System Field settings.</value>
         [JsonPropertyName("priority")]
-        public string? Priority { get { return this.PriorityOption; } set { this.PriorityOption = new Option<string?>(value); } }
+        public string? Priority { get { return this.PriorityOption.Value; } set { this.PriorityOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -198,7 +198,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -207,8 +207,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultCreateCase" />
     /// </summary>
-    public class ResultCreateCaseJsonConverter : JsonConverter<ResultCreateCase>
+    public partial class ResultCreateCaseJsonConverter : JsonConverter<ResultCreateCase>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultCreateCaseJsonConverter" /> class.
+        /// </summary>
+        public ResultCreateCaseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultCreateCase" />
         /// </summary>
@@ -281,16 +291,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ResultCreateCase.");
+                throw new JsonException("Property is not nullable for class ResultCreateCase: title.");
 
             if (layer.IsSet && layer.Value == null)
-                throw new ArgumentNullException(nameof(layer), "Property is not nullable for class ResultCreateCase.");
+                throw new JsonException("Property is not nullable for class ResultCreateCase: layer.");
 
             if (severity.IsSet && severity.Value == null)
-                throw new ArgumentNullException(nameof(severity), "Property is not nullable for class ResultCreateCase.");
+                throw new JsonException("Property is not nullable for class ResultCreateCase: severity.");
 
             if (priority.IsSet && priority.Value == null)
-                throw new ArgumentNullException(nameof(priority), "Property is not nullable for class ResultCreateCase.");
+                throw new JsonException("Property is not nullable for class ResultCreateCase: priority.");
 
             return new ResultCreateCase(title, suiteTitle, description, preconditions, postconditions, layer, severity, priority);
         }
@@ -301,7 +311,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateCase"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultCreateCase resultCreateCase, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -316,20 +325,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateCase"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultCreateCase resultCreateCase, JsonSerializerOptions jsonSerializerOptions)
         {
             if (resultCreateCase.TitleOption.IsSet && resultCreateCase.Title == null)
-                throw new ArgumentNullException(nameof(resultCreateCase.Title), "Property is required for class ResultCreateCase.");
+                throw new JsonException("Cannot write null property ResultCreateCase.Title to non-nullable JSON property 'title'.");
 
             if (resultCreateCase.LayerOption.IsSet && resultCreateCase.Layer == null)
-                throw new ArgumentNullException(nameof(resultCreateCase.Layer), "Property is required for class ResultCreateCase.");
+                throw new JsonException("Cannot write null property ResultCreateCase.Layer to non-nullable JSON property 'layer'.");
 
             if (resultCreateCase.SeverityOption.IsSet && resultCreateCase.Severity == null)
-                throw new ArgumentNullException(nameof(resultCreateCase.Severity), "Property is required for class ResultCreateCase.");
+                throw new JsonException("Cannot write null property ResultCreateCase.Severity to non-nullable JSON property 'severity'.");
 
             if (resultCreateCase.PriorityOption.IsSet && resultCreateCase.Priority == null)
-                throw new ArgumentNullException(nameof(resultCreateCase.Priority), "Property is required for class ResultCreateCase.");
+                throw new JsonException("Cannot write null property ResultCreateCase.Priority to non-nullable JSON property 'priority'.");
 
             if (resultCreateCase.TitleOption.IsSet)
                 writer.WriteString("title", resultCreateCase.Title);

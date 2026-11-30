@@ -62,7 +62,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Test suite title.</value>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -76,7 +76,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Test suite description.</value>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Preconditions
@@ -90,7 +90,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Test suite preconditions</value>
         [JsonPropertyName("preconditions")]
-        public string? Preconditions { get { return this.PreconditionsOption; } set { this.PreconditionsOption = new Option<string?>(value); } }
+        public string? Preconditions { get { return this.PreconditionsOption.Value; } set { this.PreconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ParentId
@@ -104,7 +104,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Parent suite ID</value>
         [JsonPropertyName("parent_id")]
-        public long? ParentId { get { return this.ParentIdOption; } set { this.ParentIdOption = new Option<long?>(value); } }
+        public long? ParentId { get { return this.ParentIdOption.Value; } set { this.ParentIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -134,7 +134,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -143,8 +143,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SuiteUpdate" />
     /// </summary>
-    public class SuiteUpdateJsonConverter : JsonConverter<SuiteUpdate>
+    public partial class SuiteUpdateJsonConverter : JsonConverter<SuiteUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SuiteUpdateJsonConverter" /> class.
+        /// </summary>
+        public SuiteUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SuiteUpdate" />
         /// </summary>
@@ -201,13 +211,13 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SuiteUpdate.");
+                throw new JsonException("Property is not nullable for class SuiteUpdate: title.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class SuiteUpdate.");
+                throw new JsonException("Property is not nullable for class SuiteUpdate: description.");
 
             if (preconditions.IsSet && preconditions.Value == null)
-                throw new ArgumentNullException(nameof(preconditions), "Property is not nullable for class SuiteUpdate.");
+                throw new JsonException("Property is not nullable for class SuiteUpdate: preconditions.");
 
             return new SuiteUpdate(title, description, preconditions, parentId);
         }
@@ -218,7 +228,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SuiteUpdate suiteUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -233,17 +242,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SuiteUpdate suiteUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             if (suiteUpdate.TitleOption.IsSet && suiteUpdate.Title == null)
-                throw new ArgumentNullException(nameof(suiteUpdate.Title), "Property is required for class SuiteUpdate.");
+                throw new JsonException("Cannot write null property SuiteUpdate.Title to non-nullable JSON property 'title'.");
 
             if (suiteUpdate.DescriptionOption.IsSet && suiteUpdate.Description == null)
-                throw new ArgumentNullException(nameof(suiteUpdate.Description), "Property is required for class SuiteUpdate.");
+                throw new JsonException("Cannot write null property SuiteUpdate.Description to non-nullable JSON property 'description'.");
 
             if (suiteUpdate.PreconditionsOption.IsSet && suiteUpdate.Preconditions == null)
-                throw new ArgumentNullException(nameof(suiteUpdate.Preconditions), "Property is required for class SuiteUpdate.");
+                throw new JsonException("Cannot write null property SuiteUpdate.Preconditions to non-nullable JSON property 'preconditions'.");
 
             if (suiteUpdate.TitleOption.IsSet)
                 writer.WriteString("title", suiteUpdate.Title);

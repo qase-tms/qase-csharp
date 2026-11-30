@@ -84,7 +84,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -93,8 +93,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ParameterSingle" />
     /// </summary>
-    public class ParameterSingleJsonConverter : JsonConverter<ParameterSingle>
+    public partial class ParameterSingleJsonConverter : JsonConverter<ParameterSingle>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ParameterSingleJsonConverter" /> class.
+        /// </summary>
+        public ParameterSingleJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ParameterSingle" />
         /// </summary>
@@ -143,16 +153,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class ParameterSingle.", nameof(title));
+                throw new JsonException("Property is required for class ParameterSingle: title.");
 
             if (!values.IsSet)
-                throw new ArgumentException("Property is required for class ParameterSingle.", nameof(values));
+                throw new JsonException("Property is required for class ParameterSingle: values.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ParameterSingle.");
+                throw new JsonException("Property is not nullable for class ParameterSingle: title.");
 
             if (values.IsSet && values.Value == null)
-                throw new ArgumentNullException(nameof(values), "Property is not nullable for class ParameterSingle.");
+                throw new JsonException("Property is not nullable for class ParameterSingle: values.");
 
             return new ParameterSingle(title.Value!, values.Value!);
         }
@@ -163,7 +173,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="parameterSingle"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ParameterSingle parameterSingle, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -178,15 +187,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="parameterSingle"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ParameterSingle parameterSingle, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (parameterSingle.Title == null)
-                throw new ArgumentNullException(nameof(parameterSingle.Title), "Property is required for class ParameterSingle.");
-
-            if (parameterSingle.Values == null)
-                throw new ArgumentNullException(nameof(parameterSingle.Values), "Property is required for class ParameterSingle.");
-
             writer.WriteString("title", parameterSingle.Title);
 
             writer.WritePropertyName("values");

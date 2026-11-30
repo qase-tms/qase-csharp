@@ -58,7 +58,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Author UUIDs of team members assigned as reviewers (see &#x60;GET /author&#x60;). When provided, replaces the current reviewer list; an empty array removes all reviewers. Omit to leave reviewers unchanged.</value>
         [JsonPropertyName("reviewers")]
-        public List<Guid>? Reviewers { get { return this.ReviewersOption; } set { this.ReviewersOption = new Option<List<Guid>?>(value); } }
+        public List<Guid>? Reviewers { get { return this.ReviewersOption.Value; } set { this.ReviewersOption = new Option<List<Guid>?>(value); } }
 
         /// <summary>
         /// Used to track the state of ProposedCase
@@ -72,7 +72,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Sent fields are merged into the stored proposal. Changing the proposal resets all existing approvals; updating only the reviewers keeps them.</value>
         [JsonPropertyName("proposed_case")]
-        public ReviewCaseData? ProposedCase { get { return this.ProposedCaseOption; } set { this.ProposedCaseOption = new Option<ReviewCaseData?>(value); } }
+        public ReviewCaseData? ProposedCase { get { return this.ProposedCaseOption.Value; } set { this.ProposedCaseOption = new Option<ReviewCaseData?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -100,7 +100,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -109,8 +109,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ReviewUpdate" />
     /// </summary>
-    public class ReviewUpdateJsonConverter : JsonConverter<ReviewUpdate>
+    public partial class ReviewUpdateJsonConverter : JsonConverter<ReviewUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReviewUpdateJsonConverter" /> class.
+        /// </summary>
+        public ReviewUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ReviewUpdate" />
         /// </summary>
@@ -159,10 +169,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (reviewers.IsSet && reviewers.Value == null)
-                throw new ArgumentNullException(nameof(reviewers), "Property is not nullable for class ReviewUpdate.");
+                throw new JsonException("Property is not nullable for class ReviewUpdate: reviewers.");
 
             if (proposedCase.IsSet && proposedCase.Value == null)
-                throw new ArgumentNullException(nameof(proposedCase), "Property is not nullable for class ReviewUpdate.");
+                throw new JsonException("Property is not nullable for class ReviewUpdate: proposed_case.");
 
             return new ReviewUpdate(reviewers, proposedCase);
         }
@@ -173,7 +183,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ReviewUpdate reviewUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -188,14 +197,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ReviewUpdate reviewUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             if (reviewUpdate.ReviewersOption.IsSet && reviewUpdate.Reviewers == null)
-                throw new ArgumentNullException(nameof(reviewUpdate.Reviewers), "Property is required for class ReviewUpdate.");
+                throw new JsonException("Cannot write null property ReviewUpdate.Reviewers to non-nullable JSON property 'reviewers'.");
 
             if (reviewUpdate.ProposedCaseOption.IsSet && reviewUpdate.ProposedCase == null)
-                throw new ArgumentNullException(nameof(reviewUpdate.ProposedCase), "Property is required for class ReviewUpdate.");
+                throw new JsonException("Cannot write null property ReviewUpdate.ProposedCase to non-nullable JSON property 'proposed_case'.");
 
             if (reviewUpdate.ReviewersOption.IsSet)
             {

@@ -69,7 +69,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -95,7 +95,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of CasesCount
@@ -108,7 +108,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CasesCount
         /// </summary>
         [JsonPropertyName("cases_count")]
-        public int? CasesCount { get { return this.CasesCountOption; } set { this.CasesCountOption = new Option<int?>(value); } }
+        public int? CasesCount { get { return this.CasesCountOption.Value; } set { this.CasesCountOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of CreatedAt
@@ -122,7 +122,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("created_at")]
-        public DateTime? CreatedAt { get { return this.CreatedAtOption; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? CreatedAt { get { return this.CreatedAtOption.Value; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of UpdatedAt
@@ -136,7 +136,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("updated_at")]
-        public DateTime? UpdatedAt { get { return this.UpdatedAtOption; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? UpdatedAt { get { return this.UpdatedAtOption.Value; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of Created
@@ -152,7 +152,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("created")]
         [Obsolete]
-        public string? Created { get { return this.CreatedOption; } set { this.CreatedOption = new Option<string?>(value); } }
+        public string? Created { get { return this.CreatedOption.Value; } set { this.CreatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Updated
@@ -168,7 +168,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("updated")]
         [Obsolete]
-        public string? Updated { get { return this.UpdatedOption; } set { this.UpdatedOption = new Option<string?>(value); } }
+        public string? Updated { get { return this.UpdatedOption.Value; } set { this.UpdatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -202,7 +202,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -211,17 +211,17 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="Plan" />
     /// </summary>
-    public class PlanJsonConverter : JsonConverter<Plan>
+    public partial class PlanJsonConverter : JsonConverter<Plan>
     {
-        /// <summary>
-        /// The format to use to serialize CreatedAt
-        /// </summary>
-        public static string CreatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        partial void OnCreated();
 
         /// <summary>
-        /// The format to use to serialize UpdatedAt
+        /// Initializes a new instance of the <see cref="PlanJsonConverter" /> class.
         /// </summary>
-        public static string UpdatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        public PlanJsonConverter()
+        {
+            OnCreated();
+        }
 
         /// <summary>
         /// Deserializes json to <see cref="Plan" />
@@ -295,25 +295,25 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class Plan.");
+                throw new JsonException("Property is not nullable for class Plan: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class Plan.");
+                throw new JsonException("Property is not nullable for class Plan: title.");
 
             if (casesCount.IsSet && casesCount.Value == null)
-                throw new ArgumentNullException(nameof(casesCount), "Property is not nullable for class Plan.");
+                throw new JsonException("Property is not nullable for class Plan: cases_count.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class Plan.");
+                throw new JsonException("Property is not nullable for class Plan: created_at.");
 
             if (updatedAt.IsSet && updatedAt.Value == null)
-                throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class Plan.");
+                throw new JsonException("Property is not nullable for class Plan: updated_at.");
 
             if (created.IsSet && created.Value == null)
-                throw new ArgumentNullException(nameof(created), "Property is not nullable for class Plan.");
+                throw new JsonException("Property is not nullable for class Plan: created.");
 
             if (updated.IsSet && updated.Value == null)
-                throw new ArgumentNullException(nameof(updated), "Property is not nullable for class Plan.");
+                throw new JsonException("Property is not nullable for class Plan: updated.");
 
             return new Plan(id, title, description, casesCount, createdAt, updatedAt, created, updated);
         }
@@ -324,7 +324,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="plan"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, Plan plan, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -339,17 +338,28 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="plan"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, Plan plan, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (plan.IdOption.IsSet && plan.Id == null)
+                throw new JsonException("Cannot write null property Plan.Id to non-nullable JSON property 'id'.");
+
             if (plan.TitleOption.IsSet && plan.Title == null)
-                throw new ArgumentNullException(nameof(plan.Title), "Property is required for class Plan.");
+                throw new JsonException("Cannot write null property Plan.Title to non-nullable JSON property 'title'.");
+
+            if (plan.CasesCountOption.IsSet && plan.CasesCount == null)
+                throw new JsonException("Cannot write null property Plan.CasesCount to non-nullable JSON property 'cases_count'.");
+
+            if (plan.CreatedAtOption.IsSet && plan.CreatedAt == null)
+                throw new JsonException("Cannot write null property Plan.CreatedAt to non-nullable JSON property 'created_at'.");
+
+            if (plan.UpdatedAtOption.IsSet && plan.UpdatedAt == null)
+                throw new JsonException("Cannot write null property Plan.UpdatedAt to non-nullable JSON property 'updated_at'.");
 
             if (plan.CreatedOption.IsSet && plan.Created == null)
-                throw new ArgumentNullException(nameof(plan.Created), "Property is required for class Plan.");
+                throw new JsonException("Cannot write null property Plan.Created to non-nullable JSON property 'created'.");
 
             if (plan.UpdatedOption.IsSet && plan.Updated == null)
-                throw new ArgumentNullException(nameof(plan.Updated), "Property is required for class Plan.");
+                throw new JsonException("Cannot write null property Plan.Updated to non-nullable JSON property 'updated'.");
 
             if (plan.IdOption.IsSet)
                 writer.WriteNumber("id", plan.IdOption.Value!.Value);
@@ -367,10 +377,16 @@ namespace Qase.ApiClient.V1.Model
                 writer.WriteNumber("cases_count", plan.CasesCountOption.Value!.Value);
 
             if (plan.CreatedAtOption.IsSet)
-                writer.WriteString("created_at", plan.CreatedAtOption.Value!.Value.ToString(CreatedAtFormat));
+            {
+                writer.WritePropertyName("created_at");
+                JsonSerializer.Serialize(writer, plan.CreatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (plan.UpdatedAtOption.IsSet)
-                writer.WriteString("updated_at", plan.UpdatedAtOption.Value!.Value.ToString(UpdatedAtFormat));
+            {
+                writer.WritePropertyName("updated_at");
+                JsonSerializer.Serialize(writer, plan.UpdatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (plan.CreatedOption.IsSet)
                 writer.WriteString("created", plan.Created);

@@ -61,7 +61,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Total
         /// </summary>
         [JsonPropertyName("total")]
-        public int? Total { get { return this.TotalOption; } set { this.TotalOption = new Option<int?>(value); } }
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Filtered
@@ -74,7 +74,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Filtered
         /// </summary>
         [JsonPropertyName("filtered")]
-        public int? Filtered { get { return this.FilteredOption; } set { this.FilteredOption = new Option<int?>(value); } }
+        public int? Filtered { get { return this.FilteredOption.Value; } set { this.FilteredOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Count
@@ -87,7 +87,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Count
         /// </summary>
         [JsonPropertyName("count")]
-        public int? Count { get { return this.CountOption; } set { this.CountOption = new Option<int?>(value); } }
+        public int? Count { get { return this.CountOption.Value; } set { this.CountOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Entities
@@ -100,7 +100,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Entities
         /// </summary>
         [JsonPropertyName("entities")]
-        public List<AttachmentGet>? Entities { get { return this.EntitiesOption; } set { this.EntitiesOption = new Option<List<AttachmentGet>?>(value); } }
+        public List<AttachmentGet>? Entities { get { return this.EntitiesOption.Value; } set { this.EntitiesOption = new Option<List<AttachmentGet>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -130,7 +130,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -139,8 +139,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="AttachmentListResponseAllOfResult" />
     /// </summary>
-    public class AttachmentListResponseAllOfResultJsonConverter : JsonConverter<AttachmentListResponseAllOfResult>
+    public partial class AttachmentListResponseAllOfResultJsonConverter : JsonConverter<AttachmentListResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttachmentListResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public AttachmentListResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="AttachmentListResponseAllOfResult" />
         /// </summary>
@@ -197,16 +207,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class AttachmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class AttachmentListResponseAllOfResult: total.");
 
             if (filtered.IsSet && filtered.Value == null)
-                throw new ArgumentNullException(nameof(filtered), "Property is not nullable for class AttachmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class AttachmentListResponseAllOfResult: filtered.");
 
             if (count.IsSet && count.Value == null)
-                throw new ArgumentNullException(nameof(count), "Property is not nullable for class AttachmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class AttachmentListResponseAllOfResult: count.");
 
             if (entities.IsSet && entities.Value == null)
-                throw new ArgumentNullException(nameof(entities), "Property is not nullable for class AttachmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class AttachmentListResponseAllOfResult: entities.");
 
             return new AttachmentListResponseAllOfResult(total, filtered, count, entities);
         }
@@ -217,7 +227,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="attachmentListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, AttachmentListResponseAllOfResult attachmentListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -232,11 +241,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="attachmentListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, AttachmentListResponseAllOfResult attachmentListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (attachmentListResponseAllOfResult.TotalOption.IsSet && attachmentListResponseAllOfResult.Total == null)
+                throw new JsonException("Cannot write null property AttachmentListResponseAllOfResult.Total to non-nullable JSON property 'total'.");
+
+            if (attachmentListResponseAllOfResult.FilteredOption.IsSet && attachmentListResponseAllOfResult.Filtered == null)
+                throw new JsonException("Cannot write null property AttachmentListResponseAllOfResult.Filtered to non-nullable JSON property 'filtered'.");
+
+            if (attachmentListResponseAllOfResult.CountOption.IsSet && attachmentListResponseAllOfResult.Count == null)
+                throw new JsonException("Cannot write null property AttachmentListResponseAllOfResult.Count to non-nullable JSON property 'count'.");
+
             if (attachmentListResponseAllOfResult.EntitiesOption.IsSet && attachmentListResponseAllOfResult.Entities == null)
-                throw new ArgumentNullException(nameof(attachmentListResponseAllOfResult.Entities), "Property is required for class AttachmentListResponseAllOfResult.");
+                throw new JsonException("Cannot write null property AttachmentListResponseAllOfResult.Entities to non-nullable JSON property 'entities'.");
 
             if (attachmentListResponseAllOfResult.TotalOption.IsSet)
                 writer.WriteNumber("total", attachmentListResponseAllOfResult.TotalOption.Value!.Value);

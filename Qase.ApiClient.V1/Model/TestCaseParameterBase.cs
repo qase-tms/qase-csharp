@@ -63,7 +63,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets SharedId
         /// </summary>
         [JsonPropertyName("shared_id")]
-        public Guid? SharedId { get { return this.SharedIdOption; } set { this.SharedIdOption = new Option<Guid?>(value); } }
+        public Guid? SharedId { get { return this.SharedIdOption.Value; } set { this.SharedIdOption = new Option<Guid?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -91,7 +91,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -100,8 +100,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCaseParameterBase" />
     /// </summary>
-    public class TestCaseParameterBaseJsonConverter : JsonConverter<TestCaseParameterBase>
+    public partial class TestCaseParameterBaseJsonConverter : JsonConverter<TestCaseParameterBase>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCaseParameterBaseJsonConverter" /> class.
+        /// </summary>
+        public TestCaseParameterBaseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCaseParameterBase" />
         /// </summary>
@@ -150,10 +160,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!type.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseParameterBase.", nameof(type));
+                throw new JsonException("Property is required for class TestCaseParameterBase: type.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class TestCaseParameterBase.");
+                throw new JsonException("Property is not nullable for class TestCaseParameterBase: type.");
 
             return new TestCaseParameterBase(type.Value!, sharedId);
         }
@@ -164,7 +174,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParameterBase"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCaseParameterBase testCaseParameterBase, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -179,12 +188,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParameterBase"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCaseParameterBase testCaseParameterBase, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (testCaseParameterBase.Type == null)
-                throw new ArgumentNullException(nameof(testCaseParameterBase.Type), "Property is required for class TestCaseParameterBase.");
-
             writer.WriteString("type", testCaseParameterBase.Type);
 
             if (testCaseParameterBase.SharedIdOption.IsSet)

@@ -69,7 +69,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Uuid
@@ -83,7 +83,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Author UUID. Use it to reference the author in other API methods.</value>
         [JsonPropertyName("uuid")]
-        public Guid? Uuid { get { return this.UuidOption; } set { this.UuidOption = new Option<Guid?>(value); } }
+        public Guid? Uuid { get { return this.UuidOption.Value; } set { this.UuidOption = new Option<Guid?>(value); } }
 
         /// <summary>
         /// Used to track the state of AuthorId
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// <value>Deprecated, use &#x60;uuid&#x60; instead.</value>
         [JsonPropertyName("author_id")]
         [Obsolete]
-        public long? AuthorId { get { return this.AuthorIdOption; } set { this.AuthorIdOption = new Option<long?>(value); } }
+        public long? AuthorId { get { return this.AuthorIdOption.Value; } set { this.AuthorIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of EntityType
@@ -111,7 +111,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets EntityType
         /// </summary>
         [JsonPropertyName("entity_type")]
-        public string? EntityType { get { return this.EntityTypeOption; } set { this.EntityTypeOption = new Option<string?>(value); } }
+        public string? EntityType { get { return this.EntityTypeOption.Value; } set { this.EntityTypeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of EntityId
@@ -124,7 +124,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets EntityId
         /// </summary>
         [JsonPropertyName("entity_id")]
-        public long? EntityId { get { return this.EntityIdOption; } set { this.EntityIdOption = new Option<long?>(value); } }
+        public long? EntityId { get { return this.EntityIdOption.Value; } set { this.EntityIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Email
@@ -137,7 +137,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Email
         /// </summary>
         [JsonPropertyName("email")]
-        public string? Email { get { return this.EmailOption; } set { this.EmailOption = new Option<string?>(value); } }
+        public string? Email { get { return this.EmailOption.Value; } set { this.EmailOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Name
@@ -150,7 +150,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Name
         /// </summary>
         [JsonPropertyName("name")]
-        public string? Name { get { return this.NameOption; } set { this.NameOption = new Option<string?>(value); } }
+        public string? Name { get { return this.NameOption.Value; } set { this.NameOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsActive
@@ -163,7 +163,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsActive
         /// </summary>
         [JsonPropertyName("is_active")]
-        public bool? IsActive { get { return this.IsActiveOption; } set { this.IsActiveOption = new Option<bool?>(value); } }
+        public bool? IsActive { get { return this.IsActiveOption.Value; } set { this.IsActiveOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -197,7 +197,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -206,8 +206,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="Author" />
     /// </summary>
-    public class AuthorJsonConverter : JsonConverter<Author>
+    public partial class AuthorJsonConverter : JsonConverter<Author>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AuthorJsonConverter" /> class.
+        /// </summary>
+        public AuthorJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="Author" />
         /// </summary>
@@ -280,28 +290,28 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: id.");
 
             if (uuid.IsSet && uuid.Value == null)
-                throw new ArgumentNullException(nameof(uuid), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: uuid.");
 
             if (authorId.IsSet && authorId.Value == null)
-                throw new ArgumentNullException(nameof(authorId), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: author_id.");
 
             if (entityType.IsSet && entityType.Value == null)
-                throw new ArgumentNullException(nameof(entityType), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: entity_type.");
 
             if (entityId.IsSet && entityId.Value == null)
-                throw new ArgumentNullException(nameof(entityId), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: entity_id.");
 
             if (email.IsSet && email.Value == null)
-                throw new ArgumentNullException(nameof(email), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: email.");
 
             if (name.IsSet && name.Value == null)
-                throw new ArgumentNullException(nameof(name), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: name.");
 
             if (isActive.IsSet && isActive.Value == null)
-                throw new ArgumentNullException(nameof(isActive), "Property is not nullable for class Author.");
+                throw new JsonException("Property is not nullable for class Author: is_active.");
 
             return new Author(id, uuid, authorId, entityType, entityId, email, name, isActive);
         }
@@ -312,7 +322,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="author"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, Author author, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -327,17 +336,31 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="author"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, Author author, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (author.IdOption.IsSet && author.Id == null)
+                throw new JsonException("Cannot write null property Author.Id to non-nullable JSON property 'id'.");
+
+            if (author.UuidOption.IsSet && author.Uuid == null)
+                throw new JsonException("Cannot write null property Author.Uuid to non-nullable JSON property 'uuid'.");
+
+            if (author.AuthorIdOption.IsSet && author.AuthorId == null)
+                throw new JsonException("Cannot write null property Author.AuthorId to non-nullable JSON property 'author_id'.");
+
             if (author.EntityTypeOption.IsSet && author.EntityType == null)
-                throw new ArgumentNullException(nameof(author.EntityType), "Property is required for class Author.");
+                throw new JsonException("Cannot write null property Author.EntityType to non-nullable JSON property 'entity_type'.");
+
+            if (author.EntityIdOption.IsSet && author.EntityId == null)
+                throw new JsonException("Cannot write null property Author.EntityId to non-nullable JSON property 'entity_id'.");
 
             if (author.EmailOption.IsSet && author.Email == null)
-                throw new ArgumentNullException(nameof(author.Email), "Property is required for class Author.");
+                throw new JsonException("Cannot write null property Author.Email to non-nullable JSON property 'email'.");
 
             if (author.NameOption.IsSet && author.Name == null)
-                throw new ArgumentNullException(nameof(author.Name), "Property is required for class Author.");
+                throw new JsonException("Cannot write null property Author.Name to non-nullable JSON property 'name'.");
+
+            if (author.IsActiveOption.IsSet && author.IsActive == null)
+                throw new JsonException("Cannot write null property Author.IsActive to non-nullable JSON property 'is_active'.");
 
             if (author.IdOption.IsSet)
                 writer.WriteNumber("id", author.IdOption.Value!.Value);

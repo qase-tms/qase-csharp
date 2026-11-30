@@ -63,7 +63,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -76,7 +76,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -89,7 +89,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Slug
@@ -102,7 +102,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Slug
         /// </summary>
         [JsonPropertyName("slug")]
-        public string? Slug { get { return this.SlugOption; } set { this.SlugOption = new Option<string?>(value); } }
+        public string? Slug { get { return this.SlugOption.Value; } set { this.SlugOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Host
@@ -115,7 +115,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Host
         /// </summary>
         [JsonPropertyName("host")]
-        public string? Host { get { return this.HostOption; } set { this.HostOption = new Option<string?>(value); } }
+        public string? Host { get { return this.HostOption.Value; } set { this.HostOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -146,7 +146,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -155,8 +155,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ModelEnvironment" />
     /// </summary>
-    public class ModelEnvironmentJsonConverter : JsonConverter<ModelEnvironment>
+    public partial class ModelEnvironmentJsonConverter : JsonConverter<ModelEnvironment>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ModelEnvironmentJsonConverter" /> class.
+        /// </summary>
+        public ModelEnvironmentJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ModelEnvironment" />
         /// </summary>
@@ -217,13 +227,13 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class ModelEnvironment.");
+                throw new JsonException("Property is not nullable for class ModelEnvironment: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ModelEnvironment.");
+                throw new JsonException("Property is not nullable for class ModelEnvironment: title.");
 
             if (slug.IsSet && slug.Value == null)
-                throw new ArgumentNullException(nameof(slug), "Property is not nullable for class ModelEnvironment.");
+                throw new JsonException("Property is not nullable for class ModelEnvironment: slug.");
 
             return new ModelEnvironment(id, title, description, slug, host);
         }
@@ -234,7 +244,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="modelEnvironment"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ModelEnvironment modelEnvironment, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -249,14 +258,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="modelEnvironment"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ModelEnvironment modelEnvironment, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (modelEnvironment.IdOption.IsSet && modelEnvironment.Id == null)
+                throw new JsonException("Cannot write null property ModelEnvironment.Id to non-nullable JSON property 'id'.");
+
             if (modelEnvironment.TitleOption.IsSet && modelEnvironment.Title == null)
-                throw new ArgumentNullException(nameof(modelEnvironment.Title), "Property is required for class ModelEnvironment.");
+                throw new JsonException("Cannot write null property ModelEnvironment.Title to non-nullable JSON property 'title'.");
 
             if (modelEnvironment.SlugOption.IsSet && modelEnvironment.Slug == null)
-                throw new ArgumentNullException(nameof(modelEnvironment.Slug), "Property is required for class ModelEnvironment.");
+                throw new JsonException("Cannot write null property ModelEnvironment.Slug to non-nullable JSON property 'slug'.");
 
             if (modelEnvironment.IdOption.IsSet)
                 writer.WriteNumber("id", modelEnvironment.IdOption.Value!.Value);

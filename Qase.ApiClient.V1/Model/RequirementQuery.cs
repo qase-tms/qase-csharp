@@ -223,7 +223,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public StatusEnum? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
+        public StatusEnum? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
 
         /// <summary>
         /// Defines Type
@@ -316,7 +316,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Type
         /// </summary>
         [JsonPropertyName("type")]
-        public TypeEnum? Type { get { return this.TypeOption; } set { this.TypeOption = new Option<TypeEnum?>(value); } }
+        public TypeEnum? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<TypeEnum?>(value); } }
 
         /// <summary>
         /// Gets or Sets RequirementId
@@ -335,7 +335,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of ParentId
@@ -348,7 +348,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ParentId
         /// </summary>
         [JsonPropertyName("parent_id")]
-        public long? ParentId { get { return this.ParentIdOption; } set { this.ParentIdOption = new Option<long?>(value); } }
+        public long? ParentId { get { return this.ParentIdOption.Value; } set { this.ParentIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of MemberId
@@ -361,7 +361,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets MemberId
         /// </summary>
         [JsonPropertyName("member_id")]
-        public long? MemberId { get { return this.MemberIdOption; } set { this.MemberIdOption = new Option<long?>(value); } }
+        public long? MemberId { get { return this.MemberIdOption.Value; } set { this.MemberIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -374,7 +374,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -387,7 +387,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of CreatedAt
@@ -401,7 +401,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("created_at")]
-        public DateTime? CreatedAt { get { return this.CreatedAtOption; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? CreatedAt { get { return this.CreatedAtOption.Value; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of UpdatedAt
@@ -415,7 +415,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("updated_at")]
-        public DateTime? UpdatedAt { get { return this.UpdatedAtOption; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? UpdatedAt { get { return this.UpdatedAtOption.Value; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -451,7 +451,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -460,17 +460,17 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RequirementQuery" />
     /// </summary>
-    public class RequirementQueryJsonConverter : JsonConverter<RequirementQuery>
+    public partial class RequirementQueryJsonConverter : JsonConverter<RequirementQuery>
     {
-        /// <summary>
-        /// The format to use to serialize CreatedAt
-        /// </summary>
-        public static string CreatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        partial void OnCreated();
 
         /// <summary>
-        /// The format to use to serialize UpdatedAt
+        /// Initializes a new instance of the <see cref="RequirementQueryJsonConverter" /> class.
         /// </summary>
-        public static string UpdatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        public RequirementQueryJsonConverter()
+        {
+            OnCreated();
+        }
 
         /// <summary>
         /// Deserializes json to <see cref="RequirementQuery" />
@@ -536,12 +536,22 @@ namespace Qase.ApiClient.V1.Model
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<RequirementQuery.StatusEnum?>(RequirementQuery.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                RequirementQuery.StatusEnum? statusValue = RequirementQuery.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<RequirementQuery.StatusEnum?>(statusValue);
+                            }
                             break;
                         case "type":
                             string? typeRawValue = utf8JsonReader.GetString();
                             if (typeRawValue != null)
-                                type = new Option<RequirementQuery.TypeEnum?>(RequirementQuery.TypeEnumFromStringOrDefault(typeRawValue));
+                            {
+                                RequirementQuery.TypeEnum? typeValue = RequirementQuery.TypeEnumFromStringOrDefault(typeRawValue);
+                                if (typeValue == null)
+                                    throw new JsonException();
+                                type = new Option<RequirementQuery.TypeEnum?>(typeValue);
+                            }
                             break;
                         case "created_at":
                             createdAt = new Option<DateTime?>(JsonSerializer.Deserialize<DateTime>(ref utf8JsonReader, jsonSerializerOptions));
@@ -556,28 +566,28 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!requirementId.IsSet)
-                throw new ArgumentException("Property is required for class RequirementQuery.", nameof(requirementId));
+                throw new JsonException("Property is required for class RequirementQuery: requirement_id.");
 
             if (requirementId.IsSet && requirementId.Value == null)
-                throw new ArgumentNullException(nameof(requirementId), "Property is not nullable for class RequirementQuery.");
+                throw new JsonException("Property is not nullable for class RequirementQuery: requirement_id.");
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class RequirementQuery.");
+                throw new JsonException("Property is not nullable for class RequirementQuery: id.");
 
             if (memberId.IsSet && memberId.Value == null)
-                throw new ArgumentNullException(nameof(memberId), "Property is not nullable for class RequirementQuery.");
+                throw new JsonException("Property is not nullable for class RequirementQuery: member_id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class RequirementQuery.");
+                throw new JsonException("Property is not nullable for class RequirementQuery: title.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class RequirementQuery.");
+                throw new JsonException("Property is not nullable for class RequirementQuery: status.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class RequirementQuery.");
+                throw new JsonException("Property is not nullable for class RequirementQuery: type.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class RequirementQuery.");
+                throw new JsonException("Property is not nullable for class RequirementQuery: created_at.");
 
             return new RequirementQuery(requirementId.Value!.Value!, id, parentId, memberId, title, description, status, type, createdAt, updatedAt);
         }
@@ -588,7 +598,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="requirementQuery"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RequirementQuery requirementQuery, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -603,11 +612,25 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="requirementQuery"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RequirementQuery requirementQuery, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (requirementQuery.IdOption.IsSet && requirementQuery.Id == null)
+                throw new JsonException("Cannot write null property RequirementQuery.Id to non-nullable JSON property 'id'.");
+
+            if (requirementQuery.MemberIdOption.IsSet && requirementQuery.MemberId == null)
+                throw new JsonException("Cannot write null property RequirementQuery.MemberId to non-nullable JSON property 'member_id'.");
+
             if (requirementQuery.TitleOption.IsSet && requirementQuery.Title == null)
-                throw new ArgumentNullException(nameof(requirementQuery.Title), "Property is required for class RequirementQuery.");
+                throw new JsonException("Cannot write null property RequirementQuery.Title to non-nullable JSON property 'title'.");
+
+            if (requirementQuery.StatusOption.IsSet && requirementQuery.Status == null)
+                throw new JsonException("Cannot write null property RequirementQuery.Status to non-nullable JSON property 'status'.");
+
+            if (requirementQuery.TypeOption.IsSet && requirementQuery.Type == null)
+                throw new JsonException("Cannot write null property RequirementQuery.Type to non-nullable JSON property 'type'.");
+
+            if (requirementQuery.CreatedAtOption.IsSet && requirementQuery.CreatedAt == null)
+                throw new JsonException("Cannot write null property RequirementQuery.CreatedAt to non-nullable JSON property 'created_at'.");
 
             writer.WriteNumber("requirement_id", requirementQuery.RequirementId);
 
@@ -632,16 +655,28 @@ namespace Qase.ApiClient.V1.Model
                 else
                     writer.WriteNull("description");
 
-            var statusRawValue = RequirementQuery.StatusEnumToJsonValue(requirementQuery.StatusOption.Value!.Value);
-            writer.WriteString("status", statusRawValue);
-            var typeRawValue = RequirementQuery.TypeEnumToJsonValue(requirementQuery.TypeOption.Value!.Value);
-            writer.WriteString("type", typeRawValue);
+            if (requirementQuery.StatusOption.IsSet)
+            {
+                var statusRawValue = RequirementQuery.StatusEnumToJsonValue(requirementQuery.StatusOption.Value!.Value);
+                writer.WriteString("status", statusRawValue);
+            }
+            if (requirementQuery.TypeOption.IsSet)
+            {
+                var typeRawValue = RequirementQuery.TypeEnumToJsonValue(requirementQuery.TypeOption.Value!.Value);
+                writer.WriteString("type", typeRawValue);
+            }
             if (requirementQuery.CreatedAtOption.IsSet)
-                writer.WriteString("created_at", requirementQuery.CreatedAtOption.Value!.Value.ToString(CreatedAtFormat));
+            {
+                writer.WritePropertyName("created_at");
+                JsonSerializer.Serialize(writer, requirementQuery.CreatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (requirementQuery.UpdatedAtOption.IsSet)
                 if (requirementQuery.UpdatedAtOption.Value != null)
-                    writer.WriteString("updated_at", requirementQuery.UpdatedAtOption.Value!.Value.ToString(UpdatedAtFormat));
+                {
+                    writer.WritePropertyName("updated_at");
+                    JsonSerializer.Serialize(writer, requirementQuery.UpdatedAtOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("updated_at");
         }

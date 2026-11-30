@@ -35,7 +35,7 @@ namespace Qase.ApiClient.V1.Model
         /// Initializes a new instance of the <see cref="SharedParameterParameter" /> class.
         /// </summary>
         /// <param name="list"></param>
-        internal SharedParameterParameter(List<ParameterSingle> list)
+        public SharedParameterParameter(List<ParameterSingle> list)
         {
             List = list;
             OnCreated();
@@ -73,7 +73,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -82,8 +82,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedParameterParameter" />
     /// </summary>
-    public class SharedParameterParameterJsonConverter : JsonConverter<SharedParameterParameter>
+    public partial class SharedParameterParameterJsonConverter : JsonConverter<SharedParameterParameter>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharedParameterParameterJsonConverter" /> class.
+        /// </summary>
+        public SharedParameterParameterJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SharedParameterParameter" />
         /// </summary>
@@ -96,14 +106,17 @@ namespace Qase.ApiClient.V1.Model
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
-            if (utf8JsonReader.TokenType != JsonTokenType.StartObject && utf8JsonReader.TokenType != JsonTokenType.StartArray)
-                throw new JsonException();
-
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
+            bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
             List<ParameterSingle>? list = default;
+            if (startingTokenType == JsonTokenType.StartArray)
+            {
+                Utf8JsonReader utf8JsonReaderList = utf8JsonReader;
+                ClientUtils.TryDeserialize<List<ParameterSingle>?>(ref utf8JsonReaderList, jsonSerializerOptions, out list);
+            }
 
-            while (utf8JsonReader.Read())
+            while (!isScalarToken && utf8JsonReader.Read())
             {
                 if (startingTokenType == JsonTokenType.StartObject && utf8JsonReader.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReader.CurrentDepth)
                     break;
@@ -136,9 +149,14 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterParameter"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedParameterParameter sharedParameterParameter, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (sharedParameterParameter.List != null)
+            {
+                JsonSerializer.Serialize(writer, sharedParameterParameter.List, jsonSerializerOptions);
+                return;
+            }
+
             writer.WriteStartObject();
 
             WriteProperties(writer, sharedParameterParameter, jsonSerializerOptions);
@@ -151,7 +169,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterParameter"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedParameterParameter sharedParameterParameter, JsonSerializerOptions jsonSerializerOptions)
         {
 

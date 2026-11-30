@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public MilestoneListResponseAllOfResult? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<MilestoneListResponseAllOfResult?>(value); } }
+        public MilestoneListResponseAllOfResult? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<MilestoneListResponseAllOfResult?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="MilestoneListResponse" />
     /// </summary>
-    public class MilestoneListResponseJsonConverter : JsonConverter<MilestoneListResponse>
+    public partial class MilestoneListResponseJsonConverter : JsonConverter<MilestoneListResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilestoneListResponseJsonConverter" /> class.
+        /// </summary>
+        public MilestoneListResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="MilestoneListResponse" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class MilestoneListResponse.");
+                throw new JsonException("Property is not nullable for class MilestoneListResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class MilestoneListResponse.");
+                throw new JsonException("Property is not nullable for class MilestoneListResponse: result.");
 
             return new MilestoneListResponse(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, MilestoneListResponse milestoneListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, MilestoneListResponse milestoneListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (milestoneListResponse.StatusOption.IsSet && milestoneListResponse.Status == null)
+                throw new JsonException("Cannot write null property MilestoneListResponse.Status to non-nullable JSON property 'status'.");
+
             if (milestoneListResponse.ResultOption.IsSet && milestoneListResponse.Result == null)
-                throw new ArgumentNullException(nameof(milestoneListResponse.Result), "Property is required for class MilestoneListResponse.");
+                throw new JsonException("Cannot write null property MilestoneListResponse.Result to non-nullable JSON property 'result'.");
 
             if (milestoneListResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", milestoneListResponse.StatusOption.Value!.Value);

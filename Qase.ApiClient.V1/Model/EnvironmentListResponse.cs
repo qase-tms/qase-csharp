@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public EnvironmentListResponseAllOfResult? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<EnvironmentListResponseAllOfResult?>(value); } }
+        public EnvironmentListResponseAllOfResult? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<EnvironmentListResponseAllOfResult?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="EnvironmentListResponse" />
     /// </summary>
-    public class EnvironmentListResponseJsonConverter : JsonConverter<EnvironmentListResponse>
+    public partial class EnvironmentListResponseJsonConverter : JsonConverter<EnvironmentListResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EnvironmentListResponseJsonConverter" /> class.
+        /// </summary>
+        public EnvironmentListResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="EnvironmentListResponse" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class EnvironmentListResponse.");
+                throw new JsonException("Property is not nullable for class EnvironmentListResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class EnvironmentListResponse.");
+                throw new JsonException("Property is not nullable for class EnvironmentListResponse: result.");
 
             return new EnvironmentListResponse(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="environmentListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, EnvironmentListResponse environmentListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="environmentListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, EnvironmentListResponse environmentListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (environmentListResponse.StatusOption.IsSet && environmentListResponse.Status == null)
+                throw new JsonException("Cannot write null property EnvironmentListResponse.Status to non-nullable JSON property 'status'.");
+
             if (environmentListResponse.ResultOption.IsSet && environmentListResponse.Result == null)
-                throw new ArgumentNullException(nameof(environmentListResponse.Result), "Property is required for class EnvironmentListResponse.");
+                throw new JsonException("Cannot write null property EnvironmentListResponse.Result to non-nullable JSON property 'result'.");
 
             if (environmentListResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", environmentListResponse.StatusOption.Value!.Value);

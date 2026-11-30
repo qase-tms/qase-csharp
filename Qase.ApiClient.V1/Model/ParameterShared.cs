@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -84,8 +84,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ParameterShared" />
     /// </summary>
-    public class ParameterSharedJsonConverter : JsonConverter<ParameterShared>
+    public partial class ParameterSharedJsonConverter : JsonConverter<ParameterShared>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ParameterSharedJsonConverter" /> class.
+        /// </summary>
+        public ParameterSharedJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ParameterShared" />
         /// </summary>
@@ -130,10 +140,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!sharedId.IsSet)
-                throw new ArgumentException("Property is required for class ParameterShared.", nameof(sharedId));
+                throw new JsonException("Property is required for class ParameterShared: shared_id.");
 
             if (sharedId.IsSet && sharedId.Value == null)
-                throw new ArgumentNullException(nameof(sharedId), "Property is not nullable for class ParameterShared.");
+                throw new JsonException("Property is not nullable for class ParameterShared: shared_id.");
 
             return new ParameterShared(sharedId.Value!.Value!);
         }
@@ -144,7 +154,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="parameterShared"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ParameterShared parameterShared, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -159,7 +168,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="parameterShared"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ParameterShared parameterShared, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteString("shared_id", parameterShared.SharedId);

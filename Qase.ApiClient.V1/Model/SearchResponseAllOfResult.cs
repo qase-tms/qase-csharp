@@ -84,7 +84,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -93,8 +93,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SearchResponseAllOfResult" />
     /// </summary>
-    public class SearchResponseAllOfResultJsonConverter : JsonConverter<SearchResponseAllOfResult>
+    public partial class SearchResponseAllOfResultJsonConverter : JsonConverter<SearchResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SearchResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public SearchResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SearchResponseAllOfResult" />
         /// </summary>
@@ -143,16 +153,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!entities.IsSet)
-                throw new ArgumentException("Property is required for class SearchResponseAllOfResult.", nameof(entities));
+                throw new JsonException("Property is required for class SearchResponseAllOfResult: entities.");
 
             if (!total.IsSet)
-                throw new ArgumentException("Property is required for class SearchResponseAllOfResult.", nameof(total));
+                throw new JsonException("Property is required for class SearchResponseAllOfResult: total.");
 
             if (entities.IsSet && entities.Value == null)
-                throw new ArgumentNullException(nameof(entities), "Property is not nullable for class SearchResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SearchResponseAllOfResult: entities.");
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class SearchResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SearchResponseAllOfResult: total.");
 
             return new SearchResponseAllOfResult(entities.Value!, total.Value!.Value!);
         }
@@ -163,7 +173,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="searchResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SearchResponseAllOfResult searchResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -178,12 +187,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="searchResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SearchResponseAllOfResult searchResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (searchResponseAllOfResult.Entities == null)
-                throw new ArgumentNullException(nameof(searchResponseAllOfResult.Entities), "Property is required for class SearchResponseAllOfResult.");
-
             writer.WritePropertyName("entities");
             JsonSerializer.Serialize(writer, searchResponseAllOfResult.Entities, jsonSerializerOptions);
             writer.WriteNumber("total", searchResponseAllOfResult.Total);

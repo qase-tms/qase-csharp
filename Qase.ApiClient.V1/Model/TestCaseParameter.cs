@@ -35,7 +35,7 @@ namespace Qase.ApiClient.V1.Model
         /// Initializes a new instance of the <see cref="TestCaseParameter" /> class.
         /// </summary>
         /// <param name="testCaseParameterSingle"></param>
-        public TestCaseParameter(TestCaseParameterSingle testCaseParameterSingle)
+        internal TestCaseParameter(TestCaseParameterSingle testCaseParameterSingle)
         {
             TestCaseParameterSingle = testCaseParameterSingle;
             OnCreated();
@@ -45,7 +45,7 @@ namespace Qase.ApiClient.V1.Model
         /// Initializes a new instance of the <see cref="TestCaseParameter" /> class.
         /// </summary>
         /// <param name="testCaseParameterGroup"></param>
-        public TestCaseParameter(TestCaseParameterGroup testCaseParameterGroup)
+        internal TestCaseParameter(TestCaseParameterGroup testCaseParameterGroup)
         {
             TestCaseParameterGroup = testCaseParameterGroup;
             OnCreated();
@@ -87,7 +87,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -96,8 +96,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCaseParameter" />
     /// </summary>
-    public class TestCaseParameterJsonConverter : JsonConverter<TestCaseParameter>
+    public partial class TestCaseParameterJsonConverter : JsonConverter<TestCaseParameter>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCaseParameterJsonConverter" /> class.
+        /// </summary>
+        public TestCaseParameterJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCaseParameter" />
         /// </summary>
@@ -110,34 +120,25 @@ namespace Qase.ApiClient.V1.Model
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
-            if (utf8JsonReader.TokenType != JsonTokenType.StartObject && utf8JsonReader.TokenType != JsonTokenType.StartArray)
-                throw new JsonException();
-
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
+            bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
             TestCaseParameterSingle? testCaseParameterSingle = default;
             TestCaseParameterGroup? testCaseParameterGroup = default;
 
-            Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
-            while (utf8JsonReaderOneOf.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
             {
-                if (startingTokenType == JsonTokenType.StartObject && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (startingTokenType == JsonTokenType.StartArray && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndArray && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (utf8JsonReaderOneOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderOneOf.CurrentDepth - 1)
-                {
-                    Utf8JsonReader utf8JsonReaderTestCaseParameterSingle = utf8JsonReader;
-                    ClientUtils.TryDeserialize<TestCaseParameterSingle?>(ref utf8JsonReaderTestCaseParameterSingle, jsonSerializerOptions, out testCaseParameterSingle);
-
-                    Utf8JsonReader utf8JsonReaderTestCaseParameterGroup = utf8JsonReader;
-                    ClientUtils.TryDeserialize<TestCaseParameterGroup?>(ref utf8JsonReaderTestCaseParameterGroup, jsonSerializerOptions, out testCaseParameterGroup);
-                }
+                Utf8JsonReader utf8JsonReaderTestCaseParameterSingle = utf8JsonReader;
+                ClientUtils.TryDeserialize<TestCaseParameterSingle?>(ref utf8JsonReaderTestCaseParameterSingle, jsonSerializerOptions, out testCaseParameterSingle);
             }
 
-            while (utf8JsonReader.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderTestCaseParameterGroup = utf8JsonReader;
+                ClientUtils.TryDeserialize<TestCaseParameterGroup?>(ref utf8JsonReaderTestCaseParameterGroup, jsonSerializerOptions, out testCaseParameterGroup);
+            }
+
+            while (!isScalarToken && utf8JsonReader.Read())
             {
                 if (startingTokenType == JsonTokenType.StartObject && utf8JsonReader.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReader.CurrentDepth)
                     break;
@@ -173,10 +174,21 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParameter"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCaseParameter testCaseParameter, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
+
+            if (testCaseParameter.TestCaseParameterSingle != null)
+            {
+                TestCaseParameterSingleJsonConverter testCaseParameterSingleJsonConverter = (TestCaseParameterSingleJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(testCaseParameter.TestCaseParameterSingle.GetType()));
+                testCaseParameterSingleJsonConverter.WriteProperties(writer, testCaseParameter.TestCaseParameterSingle, jsonSerializerOptions);
+            }
+
+            if (testCaseParameter.TestCaseParameterGroup != null)
+            {
+                TestCaseParameterGroupJsonConverter testCaseParameterGroupJsonConverter = (TestCaseParameterGroupJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(testCaseParameter.TestCaseParameterGroup.GetType()));
+                testCaseParameterGroupJsonConverter.WriteProperties(writer, testCaseParameter.TestCaseParameterGroup, jsonSerializerOptions);
+            }
 
             WriteProperties(writer, testCaseParameter, jsonSerializerOptions);
             writer.WriteEndObject();
@@ -188,7 +200,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParameter"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCaseParameter testCaseParameter, JsonSerializerOptions jsonSerializerOptions)
         {
 

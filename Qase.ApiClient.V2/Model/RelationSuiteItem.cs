@@ -63,7 +63,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets PublicId
         /// </summary>
         [JsonPropertyName("public_id")]
-        public long? PublicId { get { return this.PublicIdOption; } set { this.PublicIdOption = new Option<long?>(value); } }
+        public long? PublicId { get { return this.PublicIdOption.Value; } set { this.PublicIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -91,7 +91,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -100,8 +100,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="RelationSuiteItem" />
     /// </summary>
-    public class RelationSuiteItemJsonConverter : JsonConverter<RelationSuiteItem>
+    public partial class RelationSuiteItemJsonConverter : JsonConverter<RelationSuiteItem>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RelationSuiteItemJsonConverter" /> class.
+        /// </summary>
+        public RelationSuiteItemJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RelationSuiteItem" />
         /// </summary>
@@ -150,10 +160,10 @@ namespace Qase.ApiClient.V2.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class RelationSuiteItem.", nameof(title));
+                throw new JsonException("Property is required for class RelationSuiteItem: title.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class RelationSuiteItem.");
+                throw new JsonException("Property is not nullable for class RelationSuiteItem: title.");
 
             return new RelationSuiteItem(title.Value!, publicId);
         }
@@ -164,7 +174,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="relationSuiteItem"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RelationSuiteItem relationSuiteItem, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -179,12 +188,8 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="relationSuiteItem"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RelationSuiteItem relationSuiteItem, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (relationSuiteItem.Title == null)
-                throw new ArgumentNullException(nameof(relationSuiteItem.Title), "Property is required for class RelationSuiteItem.");
-
             writer.WriteString("title", relationSuiteItem.Title);
 
             if (relationSuiteItem.PublicIdOption.IsSet)

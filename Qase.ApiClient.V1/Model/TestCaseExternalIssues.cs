@@ -150,7 +150,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -159,8 +159,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCaseExternalIssues" />
     /// </summary>
-    public class TestCaseExternalIssuesJsonConverter : JsonConverter<TestCaseExternalIssues>
+    public partial class TestCaseExternalIssuesJsonConverter : JsonConverter<TestCaseExternalIssues>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCaseExternalIssuesJsonConverter" /> class.
+        /// </summary>
+        public TestCaseExternalIssuesJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCaseExternalIssues" />
         /// </summary>
@@ -199,7 +209,12 @@ namespace Qase.ApiClient.V1.Model
                         case "type":
                             string? typeRawValue = utf8JsonReader.GetString();
                             if (typeRawValue != null)
-                                type = new Option<TestCaseExternalIssues.TypeEnum?>(TestCaseExternalIssues.TypeEnumFromStringOrDefault(typeRawValue));
+                            {
+                                TestCaseExternalIssues.TypeEnum? typeValue = TestCaseExternalIssues.TypeEnumFromStringOrDefault(typeRawValue);
+                                if (typeValue == null)
+                                    throw new JsonException();
+                                type = new Option<TestCaseExternalIssues.TypeEnum?>(typeValue);
+                            }
                             break;
                         case "links":
                             links = new Option<List<TestCaseExternalIssuesLinksInner>?>(JsonSerializer.Deserialize<List<TestCaseExternalIssuesLinksInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -211,16 +226,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!type.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseExternalIssues.", nameof(type));
+                throw new JsonException("Property is required for class TestCaseExternalIssues: type.");
 
             if (!links.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseExternalIssues.", nameof(links));
+                throw new JsonException("Property is required for class TestCaseExternalIssues: links.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class TestCaseExternalIssues.");
+                throw new JsonException("Property is not nullable for class TestCaseExternalIssues: type.");
 
             if (links.IsSet && links.Value == null)
-                throw new ArgumentNullException(nameof(links), "Property is not nullable for class TestCaseExternalIssues.");
+                throw new JsonException("Property is not nullable for class TestCaseExternalIssues: links.");
 
             return new TestCaseExternalIssues(type.Value!.Value!, links.Value!);
         }
@@ -231,7 +246,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseExternalIssues"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCaseExternalIssues testCaseExternalIssues, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -246,12 +260,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseExternalIssues"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCaseExternalIssues testCaseExternalIssues, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (testCaseExternalIssues.Links == null)
-                throw new ArgumentNullException(nameof(testCaseExternalIssues.Links), "Property is required for class TestCaseExternalIssues.");
-
             var typeRawValue = TestCaseExternalIssues.TypeEnumToJsonValue(testCaseExternalIssues.Type);
             writer.WriteString("type", typeRawValue);
             writer.WritePropertyName("links");

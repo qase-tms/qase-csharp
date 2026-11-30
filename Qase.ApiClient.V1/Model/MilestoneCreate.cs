@@ -127,7 +127,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public StatusEnum? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
+        public StatusEnum? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
 
         /// <summary>
         /// Gets or Sets Title
@@ -146,7 +146,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of DueDate
@@ -160,7 +160,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>unix timestamp</value>
         [JsonPropertyName("due_date")]
-        public long? DueDate { get { return this.DueDateOption; } set { this.DueDateOption = new Option<long?>(value); } }
+        public long? DueDate { get { return this.DueDateOption.Value; } set { this.DueDateOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -190,12 +190,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -205,8 +205,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="MilestoneCreate" />
     /// </summary>
-    public class MilestoneCreateJsonConverter : JsonConverter<MilestoneCreate>
+    public partial class MilestoneCreateJsonConverter : JsonConverter<MilestoneCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilestoneCreateJsonConverter" /> class.
+        /// </summary>
+        public MilestoneCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="MilestoneCreate" />
         /// </summary>
@@ -253,7 +263,12 @@ namespace Qase.ApiClient.V1.Model
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<MilestoneCreate.StatusEnum?>(MilestoneCreate.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                MilestoneCreate.StatusEnum? statusValue = MilestoneCreate.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<MilestoneCreate.StatusEnum?>(statusValue);
+                            }
                             break;
                         case "due_date":
                             dueDate = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
@@ -265,19 +280,19 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class MilestoneCreate.", nameof(title));
+                throw new JsonException("Property is required for class MilestoneCreate: title.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class MilestoneCreate.");
+                throw new JsonException("Property is not nullable for class MilestoneCreate: title.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class MilestoneCreate.");
+                throw new JsonException("Property is not nullable for class MilestoneCreate: description.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class MilestoneCreate.");
+                throw new JsonException("Property is not nullable for class MilestoneCreate: status.");
 
             if (dueDate.IsSet && dueDate.Value == null)
-                throw new ArgumentNullException(nameof(dueDate), "Property is not nullable for class MilestoneCreate.");
+                throw new JsonException("Property is not nullable for class MilestoneCreate: due_date.");
 
             return new MilestoneCreate(title.Value!, description, status, dueDate);
         }
@@ -288,7 +303,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, MilestoneCreate milestoneCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -303,22 +317,27 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, MilestoneCreate milestoneCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (milestoneCreate.Title == null)
-                throw new ArgumentNullException(nameof(milestoneCreate.Title), "Property is required for class MilestoneCreate.");
-
             if (milestoneCreate.DescriptionOption.IsSet && milestoneCreate.Description == null)
-                throw new ArgumentNullException(nameof(milestoneCreate.Description), "Property is required for class MilestoneCreate.");
+                throw new JsonException("Cannot write null property MilestoneCreate.Description to non-nullable JSON property 'description'.");
+
+            if (milestoneCreate.StatusOption.IsSet && milestoneCreate.Status == null)
+                throw new JsonException("Cannot write null property MilestoneCreate.Status to non-nullable JSON property 'status'.");
+
+            if (milestoneCreate.DueDateOption.IsSet && milestoneCreate.DueDate == null)
+                throw new JsonException("Cannot write null property MilestoneCreate.DueDate to non-nullable JSON property 'due_date'.");
 
             writer.WriteString("title", milestoneCreate.Title);
 
             if (milestoneCreate.DescriptionOption.IsSet)
                 writer.WriteString("description", milestoneCreate.Description);
 
-            var statusRawValue = MilestoneCreate.StatusEnumToJsonValue(milestoneCreate.StatusOption.Value!.Value);
-            writer.WriteString("status", statusRawValue);
+            if (milestoneCreate.StatusOption.IsSet)
+            {
+                var statusRawValue = MilestoneCreate.StatusEnumToJsonValue(milestoneCreate.StatusOption.Value!.Value);
+                writer.WriteString("status", statusRawValue);
+            }
             if (milestoneCreate.DueDateOption.IsSet)
                 writer.WriteNumber("due_date", milestoneCreate.DueDateOption.Value!.Value);
         }

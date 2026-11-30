@@ -123,7 +123,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets SharedId
         /// </summary>
         [JsonPropertyName("shared_id")]
-        public Guid? SharedId { get { return this.SharedIdOption; } set { this.SharedIdOption = new Option<Guid?>(value); } }
+        public Guid? SharedId { get { return this.SharedIdOption.Value; } set { this.SharedIdOption = new Option<Guid?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -152,7 +152,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -161,8 +161,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCaseParameterSingle" />
     /// </summary>
-    public class TestCaseParameterSingleJsonConverter : JsonConverter<TestCaseParameterSingle>
+    public partial class TestCaseParameterSingleJsonConverter : JsonConverter<TestCaseParameterSingle>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCaseParameterSingleJsonConverter" /> class.
+        /// </summary>
+        public TestCaseParameterSingleJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCaseParameterSingle" />
         /// </summary>
@@ -202,7 +212,12 @@ namespace Qase.ApiClient.V1.Model
                         case "type":
                             string? typeRawValue = utf8JsonReader.GetString();
                             if (typeRawValue != null)
-                                type = new Option<TestCaseParameterSingle.TypeEnum?>(TestCaseParameterSingle.TypeEnumFromStringOrDefault(typeRawValue));
+                            {
+                                TestCaseParameterSingle.TypeEnum? typeValue = TestCaseParameterSingle.TypeEnumFromStringOrDefault(typeRawValue);
+                                if (typeValue == null)
+                                    throw new JsonException();
+                                type = new Option<TestCaseParameterSingle.TypeEnum?>(typeValue);
+                            }
                             break;
                         case "item":
                             item = new Option<ParameterSingle?>(JsonSerializer.Deserialize<ParameterSingle>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -217,16 +232,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!type.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseParameterSingle.", nameof(type));
+                throw new JsonException("Property is required for class TestCaseParameterSingle: type.");
 
             if (!item.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseParameterSingle.", nameof(item));
+                throw new JsonException("Property is required for class TestCaseParameterSingle: item.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class TestCaseParameterSingle.");
+                throw new JsonException("Property is not nullable for class TestCaseParameterSingle: type.");
 
             if (item.IsSet && item.Value == null)
-                throw new ArgumentNullException(nameof(item), "Property is not nullable for class TestCaseParameterSingle.");
+                throw new JsonException("Property is not nullable for class TestCaseParameterSingle: item.");
 
             return new TestCaseParameterSingle(type.Value!.Value!, item.Value!, sharedId);
         }
@@ -237,7 +252,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParameterSingle"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCaseParameterSingle testCaseParameterSingle, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -252,12 +266,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParameterSingle"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCaseParameterSingle testCaseParameterSingle, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (testCaseParameterSingle.Item == null)
-                throw new ArgumentNullException(nameof(testCaseParameterSingle.Item), "Property is required for class TestCaseParameterSingle.");
-
             var typeRawValue = TestCaseParameterSingle.TypeEnumToJsonValue(testCaseParameterSingle.Type);
             writer.WriteString("type", typeRawValue);
             writer.WritePropertyName("item");

@@ -67,7 +67,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -80,7 +80,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Slug
@@ -93,7 +93,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Slug
         /// </summary>
         [JsonPropertyName("slug")]
-        public string? Slug { get { return this.SlugOption; } set { this.SlugOption = new Option<string?>(value); } }
+        public string? Slug { get { return this.SlugOption.Value; } set { this.SlugOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Color
@@ -106,7 +106,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Color
         /// </summary>
         [JsonPropertyName("color")]
-        public string? Color { get { return this.ColorOption; } set { this.ColorOption = new Option<string?>(value); } }
+        public string? Color { get { return this.ColorOption.Value; } set { this.ColorOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Icon
@@ -119,7 +119,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Icon
         /// </summary>
         [JsonPropertyName("icon")]
-        public string? Icon { get { return this.IconOption; } set { this.IconOption = new Option<string?>(value); } }
+        public string? Icon { get { return this.IconOption.Value; } set { this.IconOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsDefault
@@ -132,7 +132,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsDefault
         /// </summary>
         [JsonPropertyName("is_default")]
-        public bool? IsDefault { get { return this.IsDefaultOption; } set { this.IsDefaultOption = new Option<bool?>(value); } }
+        public bool? IsDefault { get { return this.IsDefaultOption.Value; } set { this.IsDefaultOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of ReadOnly
@@ -145,7 +145,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ReadOnly
         /// </summary>
         [JsonPropertyName("read_only")]
-        public bool? ReadOnly { get { return this.ReadOnlyOption; } set { this.ReadOnlyOption = new Option<bool?>(value); } }
+        public bool? ReadOnly { get { return this.ReadOnlyOption.Value; } set { this.ReadOnlyOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -178,7 +178,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -187,8 +187,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SystemFieldOption" />
     /// </summary>
-    public class SystemFieldOptionJsonConverter : JsonConverter<SystemFieldOption>
+    public partial class SystemFieldOptionJsonConverter : JsonConverter<SystemFieldOption>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SystemFieldOptionJsonConverter" /> class.
+        /// </summary>
+        public SystemFieldOptionJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SystemFieldOption" />
         /// </summary>
@@ -257,19 +267,19 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class SystemFieldOption.");
+                throw new JsonException("Property is not nullable for class SystemFieldOption: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SystemFieldOption.");
+                throw new JsonException("Property is not nullable for class SystemFieldOption: title.");
 
             if (slug.IsSet && slug.Value == null)
-                throw new ArgumentNullException(nameof(slug), "Property is not nullable for class SystemFieldOption.");
+                throw new JsonException("Property is not nullable for class SystemFieldOption: slug.");
 
             if (isDefault.IsSet && isDefault.Value == null)
-                throw new ArgumentNullException(nameof(isDefault), "Property is not nullable for class SystemFieldOption.");
+                throw new JsonException("Property is not nullable for class SystemFieldOption: is_default.");
 
             if (readOnly.IsSet && readOnly.Value == null)
-                throw new ArgumentNullException(nameof(readOnly), "Property is not nullable for class SystemFieldOption.");
+                throw new JsonException("Property is not nullable for class SystemFieldOption: read_only.");
 
             return new SystemFieldOption(id, title, slug, color, icon, isDefault, readOnly);
         }
@@ -280,7 +290,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="systemFieldOption"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SystemFieldOption systemFieldOption, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -295,14 +304,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="systemFieldOption"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SystemFieldOption systemFieldOption, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (systemFieldOption.IdOption.IsSet && systemFieldOption.Id == null)
+                throw new JsonException("Cannot write null property SystemFieldOption.Id to non-nullable JSON property 'id'.");
+
             if (systemFieldOption.TitleOption.IsSet && systemFieldOption.Title == null)
-                throw new ArgumentNullException(nameof(systemFieldOption.Title), "Property is required for class SystemFieldOption.");
+                throw new JsonException("Cannot write null property SystemFieldOption.Title to non-nullable JSON property 'title'.");
 
             if (systemFieldOption.SlugOption.IsSet && systemFieldOption.Slug == null)
-                throw new ArgumentNullException(nameof(systemFieldOption.Slug), "Property is required for class SystemFieldOption.");
+                throw new JsonException("Cannot write null property SystemFieldOption.Slug to non-nullable JSON property 'slug'.");
+
+            if (systemFieldOption.IsDefaultOption.IsSet && systemFieldOption.IsDefault == null)
+                throw new JsonException("Cannot write null property SystemFieldOption.IsDefault to non-nullable JSON property 'is_default'.");
+
+            if (systemFieldOption.ReadOnlyOption.IsSet && systemFieldOption.ReadOnly == null)
+                throw new JsonException("Cannot write null property SystemFieldOption.ReadOnly to non-nullable JSON property 'read_only'.");
 
             if (systemFieldOption.IdOption.IsSet)
                 writer.WriteNumber("id", systemFieldOption.IdOption.Value!.Value);

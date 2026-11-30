@@ -84,7 +84,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -93,8 +93,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedParameterListResponseAllOfResult" />
     /// </summary>
-    public class SharedParameterListResponseAllOfResultJsonConverter : JsonConverter<SharedParameterListResponseAllOfResult>
+    public partial class SharedParameterListResponseAllOfResultJsonConverter : JsonConverter<SharedParameterListResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharedParameterListResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public SharedParameterListResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SharedParameterListResponseAllOfResult" />
         /// </summary>
@@ -143,16 +153,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!total.IsSet)
-                throw new ArgumentException("Property is required for class SharedParameterListResponseAllOfResult.", nameof(total));
+                throw new JsonException("Property is required for class SharedParameterListResponseAllOfResult: total.");
 
             if (!entities.IsSet)
-                throw new ArgumentException("Property is required for class SharedParameterListResponseAllOfResult.", nameof(entities));
+                throw new JsonException("Property is required for class SharedParameterListResponseAllOfResult: entities.");
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class SharedParameterListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SharedParameterListResponseAllOfResult: total.");
 
             if (entities.IsSet && entities.Value == null)
-                throw new ArgumentNullException(nameof(entities), "Property is not nullable for class SharedParameterListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SharedParameterListResponseAllOfResult: entities.");
 
             return new SharedParameterListResponseAllOfResult(total.Value!.Value!, entities.Value!);
         }
@@ -163,7 +173,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedParameterListResponseAllOfResult sharedParameterListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -178,12 +187,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedParameterListResponseAllOfResult sharedParameterListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (sharedParameterListResponseAllOfResult.Entities == null)
-                throw new ArgumentNullException(nameof(sharedParameterListResponseAllOfResult.Entities), "Property is required for class SharedParameterListResponseAllOfResult.");
-
             writer.WriteNumber("total", sharedParameterListResponseAllOfResult.Total);
 
             writer.WritePropertyName("entities");

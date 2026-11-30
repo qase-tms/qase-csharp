@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public User? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<User?>(value); } }
+        public User? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<User?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="UserResponse" />
     /// </summary>
-    public class UserResponseJsonConverter : JsonConverter<UserResponse>
+    public partial class UserResponseJsonConverter : JsonConverter<UserResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserResponseJsonConverter" /> class.
+        /// </summary>
+        public UserResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="UserResponse" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class UserResponse.");
+                throw new JsonException("Property is not nullable for class UserResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class UserResponse.");
+                throw new JsonException("Property is not nullable for class UserResponse: result.");
 
             return new UserResponse(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="userResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, UserResponse userResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="userResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, UserResponse userResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (userResponse.StatusOption.IsSet && userResponse.Status == null)
+                throw new JsonException("Cannot write null property UserResponse.Status to non-nullable JSON property 'status'.");
+
             if (userResponse.ResultOption.IsSet && userResponse.Result == null)
-                throw new ArgumentNullException(nameof(userResponse.Result), "Property is required for class UserResponse.");
+                throw new JsonException("Cannot write null property UserResponse.Result to non-nullable JSON property 'result'.");
 
             if (userResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", userResponse.StatusOption.Value!.Value);

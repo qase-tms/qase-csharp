@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Total
         /// </summary>
         [JsonPropertyName("total")]
-        public int? Total { get { return this.TotalOption; } set { this.TotalOption = new Option<int?>(value); } }
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Open
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Open
         /// </summary>
         [JsonPropertyName("open")]
-        public int? Open { get { return this.OpenOption; } set { this.OpenOption = new Option<int?>(value); } }
+        public int? Open { get { return this.OpenOption.Value; } set { this.OpenOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ProjectCountsDefects" />
     /// </summary>
-    public class ProjectCountsDefectsJsonConverter : JsonConverter<ProjectCountsDefects>
+    public partial class ProjectCountsDefectsJsonConverter : JsonConverter<ProjectCountsDefects>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProjectCountsDefectsJsonConverter" /> class.
+        /// </summary>
+        public ProjectCountsDefectsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ProjectCountsDefects" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class ProjectCountsDefects.");
+                throw new JsonException("Property is not nullable for class ProjectCountsDefects: total.");
 
             if (open.IsSet && open.Value == null)
-                throw new ArgumentNullException(nameof(open), "Property is not nullable for class ProjectCountsDefects.");
+                throw new JsonException("Property is not nullable for class ProjectCountsDefects: open.");
 
             return new ProjectCountsDefects(total, open);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCountsDefects"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ProjectCountsDefects projectCountsDefects, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,9 +195,14 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCountsDefects"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ProjectCountsDefects projectCountsDefects, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (projectCountsDefects.TotalOption.IsSet && projectCountsDefects.Total == null)
+                throw new JsonException("Cannot write null property ProjectCountsDefects.Total to non-nullable JSON property 'total'.");
+
+            if (projectCountsDefects.OpenOption.IsSet && projectCountsDefects.Open == null)
+                throw new JsonException("Cannot write null property ProjectCountsDefects.Open to non-nullable JSON property 'open'.");
+
             if (projectCountsDefects.TotalOption.IsSet)
                 writer.WriteNumber("total", projectCountsDefects.TotalOption.Value!.Value);
 

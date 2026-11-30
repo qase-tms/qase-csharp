@@ -67,7 +67,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>ID of the reviewed test case. When present an &#x60;edit&#x60; review is created, otherwise a &#x60;create&#x60; review with a new-case draft.</value>
         [JsonPropertyName("case_id")]
-        public long? CaseId { get { return this.CaseIdOption; } set { this.CaseIdOption = new Option<long?>(value); } }
+        public long? CaseId { get { return this.CaseIdOption.Value; } set { this.CaseIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Reviewers
@@ -81,7 +81,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Author UUIDs of team members to assign as reviewers (see &#x60;GET /author&#x60;).</value>
         [JsonPropertyName("reviewers")]
-        public List<Guid>? Reviewers { get { return this.ReviewersOption; } set { this.ReviewersOption = new Option<List<Guid>?>(value); } }
+        public List<Guid>? Reviewers { get { return this.ReviewersOption.Value; } set { this.ReviewersOption = new Option<List<Guid>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -110,7 +110,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -119,8 +119,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ReviewCreate" />
     /// </summary>
-    public class ReviewCreateJsonConverter : JsonConverter<ReviewCreate>
+    public partial class ReviewCreateJsonConverter : JsonConverter<ReviewCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReviewCreateJsonConverter" /> class.
+        /// </summary>
+        public ReviewCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ReviewCreate" />
         /// </summary>
@@ -173,13 +183,13 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!proposedCase.IsSet)
-                throw new ArgumentException("Property is required for class ReviewCreate.", nameof(proposedCase));
+                throw new JsonException("Property is required for class ReviewCreate: proposed_case.");
 
             if (proposedCase.IsSet && proposedCase.Value == null)
-                throw new ArgumentNullException(nameof(proposedCase), "Property is not nullable for class ReviewCreate.");
+                throw new JsonException("Property is not nullable for class ReviewCreate: proposed_case.");
 
             if (reviewers.IsSet && reviewers.Value == null)
-                throw new ArgumentNullException(nameof(reviewers), "Property is not nullable for class ReviewCreate.");
+                throw new JsonException("Property is not nullable for class ReviewCreate: reviewers.");
 
             return new ReviewCreate(proposedCase.Value!, caseId, reviewers);
         }
@@ -190,7 +200,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ReviewCreate reviewCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -205,14 +214,10 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ReviewCreate reviewCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (reviewCreate.ProposedCase == null)
-                throw new ArgumentNullException(nameof(reviewCreate.ProposedCase), "Property is required for class ReviewCreate.");
-
             if (reviewCreate.ReviewersOption.IsSet && reviewCreate.Reviewers == null)
-                throw new ArgumentNullException(nameof(reviewCreate.Reviewers), "Property is required for class ReviewCreate.");
+                throw new JsonException("Cannot write null property ReviewCreate.Reviewers to non-nullable JSON property 'reviewers'.");
 
             writer.WritePropertyName("proposed_case");
             JsonSerializer.Serialize(writer, reviewCreate.ProposedCase, jsonSerializerOptions);

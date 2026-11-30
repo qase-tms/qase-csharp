@@ -67,7 +67,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Slug
@@ -80,7 +80,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Slug
         /// </summary>
         [JsonPropertyName("slug")]
-        public string? Slug { get { return this.SlugOption; } set { this.SlugOption = new Option<string?>(value); } }
+        public string? Slug { get { return this.SlugOption.Value; } set { this.SlugOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of DefaultValue
@@ -93,7 +93,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets DefaultValue
         /// </summary>
         [JsonPropertyName("default_value")]
-        public string? DefaultValue { get { return this.DefaultValueOption; } set { this.DefaultValueOption = new Option<string?>(value); } }
+        public string? DefaultValue { get { return this.DefaultValueOption.Value; } set { this.DefaultValueOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsRequired
@@ -106,7 +106,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsRequired
         /// </summary>
         [JsonPropertyName("is_required")]
-        public bool? IsRequired { get { return this.IsRequiredOption; } set { this.IsRequiredOption = new Option<bool?>(value); } }
+        public bool? IsRequired { get { return this.IsRequiredOption.Value; } set { this.IsRequiredOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Entity
@@ -119,7 +119,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Entity
         /// </summary>
         [JsonPropertyName("entity")]
-        public long? Entity { get { return this.EntityOption; } set { this.EntityOption = new Option<long?>(value); } }
+        public long? Entity { get { return this.EntityOption.Value; } set { this.EntityOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Type
@@ -132,7 +132,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Type
         /// </summary>
         [JsonPropertyName("type")]
-        public long? Type { get { return this.TypeOption; } set { this.TypeOption = new Option<long?>(value); } }
+        public long? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Options
@@ -145,7 +145,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Options
         /// </summary>
         [JsonPropertyName("options")]
-        public List<SystemFieldOption>? Options { get { return this.OptionsOption; } set { this.OptionsOption = new Option<List<SystemFieldOption>?>(value); } }
+        public List<SystemFieldOption>? Options { get { return this.OptionsOption.Value; } set { this.OptionsOption = new Option<List<SystemFieldOption>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -178,7 +178,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -187,8 +187,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SystemField" />
     /// </summary>
-    public class SystemFieldJsonConverter : JsonConverter<SystemField>
+    public partial class SystemFieldJsonConverter : JsonConverter<SystemField>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SystemFieldJsonConverter" /> class.
+        /// </summary>
+        public SystemFieldJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SystemField" />
         /// </summary>
@@ -257,19 +267,19 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SystemField.");
+                throw new JsonException("Property is not nullable for class SystemField: title.");
 
             if (slug.IsSet && slug.Value == null)
-                throw new ArgumentNullException(nameof(slug), "Property is not nullable for class SystemField.");
+                throw new JsonException("Property is not nullable for class SystemField: slug.");
 
             if (isRequired.IsSet && isRequired.Value == null)
-                throw new ArgumentNullException(nameof(isRequired), "Property is not nullable for class SystemField.");
+                throw new JsonException("Property is not nullable for class SystemField: is_required.");
 
             if (entity.IsSet && entity.Value == null)
-                throw new ArgumentNullException(nameof(entity), "Property is not nullable for class SystemField.");
+                throw new JsonException("Property is not nullable for class SystemField: entity.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class SystemField.");
+                throw new JsonException("Property is not nullable for class SystemField: type.");
 
             return new SystemField(title, slug, defaultValue, isRequired, entity, type, options);
         }
@@ -280,7 +290,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="systemField"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SystemField systemField, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -295,14 +304,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="systemField"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SystemField systemField, JsonSerializerOptions jsonSerializerOptions)
         {
             if (systemField.TitleOption.IsSet && systemField.Title == null)
-                throw new ArgumentNullException(nameof(systemField.Title), "Property is required for class SystemField.");
+                throw new JsonException("Cannot write null property SystemField.Title to non-nullable JSON property 'title'.");
 
             if (systemField.SlugOption.IsSet && systemField.Slug == null)
-                throw new ArgumentNullException(nameof(systemField.Slug), "Property is required for class SystemField.");
+                throw new JsonException("Cannot write null property SystemField.Slug to non-nullable JSON property 'slug'.");
+
+            if (systemField.IsRequiredOption.IsSet && systemField.IsRequired == null)
+                throw new JsonException("Cannot write null property SystemField.IsRequired to non-nullable JSON property 'is_required'.");
+
+            if (systemField.EntityOption.IsSet && systemField.Entity == null)
+                throw new JsonException("Cannot write null property SystemField.Entity to non-nullable JSON property 'entity'.");
+
+            if (systemField.TypeOption.IsSet && systemField.Type == null)
+                throw new JsonException("Cannot write null property SystemField.Type to non-nullable JSON property 'type'.");
 
             if (systemField.TitleOption.IsSet)
                 writer.WriteString("title", systemField.Title);

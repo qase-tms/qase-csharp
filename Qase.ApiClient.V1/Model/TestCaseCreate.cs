@@ -171,7 +171,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Determines the format of the steps field. When \&quot;classic\&quot;, steps use the standard action/expected_result/data format. When \&quot;gherkin\&quot;, steps use the {value: \&quot;Given...\\nWhen...\\nThen...\&quot;} format.</value>
         [JsonPropertyName("steps_type")]
-        public StepsTypeEnum? StepsType { get { return this.StepsTypeOption; } set { this.StepsTypeOption = new Option<StepsTypeEnum?>(value); } }
+        public StepsTypeEnum? StepsType { get { return this.StepsTypeOption.Value; } set { this.StepsTypeOption = new Option<StepsTypeEnum?>(value); } }
 
         /// <summary>
         /// Gets or Sets Title
@@ -190,7 +190,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Preconditions
@@ -203,7 +203,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Preconditions
         /// </summary>
         [JsonPropertyName("preconditions")]
-        public string? Preconditions { get { return this.PreconditionsOption; } set { this.PreconditionsOption = new Option<string?>(value); } }
+        public string? Preconditions { get { return this.PreconditionsOption.Value; } set { this.PreconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Postconditions
@@ -216,7 +216,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Postconditions
         /// </summary>
         [JsonPropertyName("postconditions")]
-        public string? Postconditions { get { return this.PostconditionsOption; } set { this.PostconditionsOption = new Option<string?>(value); } }
+        public string? Postconditions { get { return this.PostconditionsOption.Value; } set { this.PostconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Severity
@@ -229,7 +229,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Severity
         /// </summary>
         [JsonPropertyName("severity")]
-        public int? Severity { get { return this.SeverityOption; } set { this.SeverityOption = new Option<int?>(value); } }
+        public int? Severity { get { return this.SeverityOption.Value; } set { this.SeverityOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Priority
@@ -242,7 +242,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Priority
         /// </summary>
         [JsonPropertyName("priority")]
-        public int? Priority { get { return this.PriorityOption; } set { this.PriorityOption = new Option<int?>(value); } }
+        public int? Priority { get { return this.PriorityOption.Value; } set { this.PriorityOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Behavior
@@ -255,7 +255,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Behavior
         /// </summary>
         [JsonPropertyName("behavior")]
-        public int? Behavior { get { return this.BehaviorOption; } set { this.BehaviorOption = new Option<int?>(value); } }
+        public int? Behavior { get { return this.BehaviorOption.Value; } set { this.BehaviorOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Type
@@ -268,7 +268,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Type
         /// </summary>
         [JsonPropertyName("type")]
-        public int? Type { get { return this.TypeOption; } set { this.TypeOption = new Option<int?>(value); } }
+        public int? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Layer
@@ -281,7 +281,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Layer
         /// </summary>
         [JsonPropertyName("layer")]
-        public int? Layer { get { return this.LayerOption; } set { this.LayerOption = new Option<int?>(value); } }
+        public int? Layer { get { return this.LayerOption.Value; } set { this.LayerOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsFlaky
@@ -294,7 +294,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsFlaky
         /// </summary>
         [JsonPropertyName("is_flaky")]
-        public int? IsFlaky { get { return this.IsFlakyOption; } set { this.IsFlakyOption = new Option<int?>(value); } }
+        public int? IsFlaky { get { return this.IsFlakyOption.Value; } set { this.IsFlakyOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of SuiteId
@@ -307,7 +307,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets SuiteId
         /// </summary>
         [JsonPropertyName("suite_id")]
-        public long? SuiteId { get { return this.SuiteIdOption; } set { this.SuiteIdOption = new Option<long?>(value); } }
+        public long? SuiteId { get { return this.SuiteIdOption.Value; } set { this.SuiteIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of MilestoneId
@@ -320,7 +320,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets MilestoneId
         /// </summary>
         [JsonPropertyName("milestone_id")]
-        public long? MilestoneId { get { return this.MilestoneIdOption; } set { this.MilestoneIdOption = new Option<long?>(value); } }
+        public long? MilestoneId { get { return this.MilestoneIdOption.Value; } set { this.MilestoneIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Automation
@@ -335,7 +335,7 @@ namespace Qase.ApiClient.V1.Model
         /// <value>Deprecated, use &#x60;isManual&#x60; and &#x60;isToBeAutomated&#x60; instead. Encodes the test case automation state as a single integer: &#x60;0&#x60; &#x3D; manual, &#x60;1&#x60; &#x3D; manual planned to be automated, &#x60;2&#x60; &#x3D; automated. If both &#x60;automation&#x60; and &#x60;isManual&#x60;/&#x60;isToBeAutomated&#x60; are provided, &#x60;isManual&#x60; and &#x60;isToBeAutomated&#x60; take precedence.</value>
         [JsonPropertyName("automation")]
         [Obsolete]
-        public int? Automation { get { return this.AutomationOption; } set { this.AutomationOption = new Option<int?>(value); } }
+        public int? Automation { get { return this.AutomationOption.Value; } set { this.AutomationOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsManual
@@ -349,7 +349,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>&#x60;true&#x60; if the case is manual, &#x60;false&#x60; if it is automated. Combined with &#x60;isToBeAutomated&#x60;, replaces the deprecated &#x60;automation&#x60; field.</value>
         [JsonPropertyName("isManual")]
-        public bool? IsManual { get { return this.IsManualOption; } set { this.IsManualOption = new Option<bool?>(value); } }
+        public bool? IsManual { get { return this.IsManualOption.Value; } set { this.IsManualOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsToBeAutomated
@@ -363,7 +363,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>&#x60;true&#x60; if a manual case is planned to be automated, &#x60;false&#x60; otherwise. Only meaningful when &#x60;isManual&#x60; is &#x60;true&#x60;; ignored when &#x60;isManual&#x60; is &#x60;false&#x60;.</value>
         [JsonPropertyName("isToBeAutomated")]
-        public bool? IsToBeAutomated { get { return this.IsToBeAutomatedOption; } set { this.IsToBeAutomatedOption = new Option<bool?>(value); } }
+        public bool? IsToBeAutomated { get { return this.IsToBeAutomatedOption.Value; } set { this.IsToBeAutomatedOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Status
@@ -376,7 +376,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public int? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<int?>(value); } }
+        public int? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -390,7 +390,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>A list of Attachment hashes.</value>
         [JsonPropertyName("attachments")]
-        public List<string>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
+        public List<string>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -403,7 +403,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Steps
         /// </summary>
         [JsonPropertyName("steps")]
-        public List<TestStepCreate>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<TestStepCreate>?>(value); } }
+        public List<TestStepCreate>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<TestStepCreate>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Tags
@@ -416,7 +416,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Tags
         /// </summary>
         [JsonPropertyName("tags")]
-        public List<string>? Tags { get { return this.TagsOption; } set { this.TagsOption = new Option<List<string>?>(value); } }
+        public List<string>? Tags { get { return this.TagsOption.Value; } set { this.TagsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Params
@@ -431,7 +431,7 @@ namespace Qase.ApiClient.V1.Model
         /// <value>Deprecated, use &#x60;parameters&#x60; instead.</value>
         [JsonPropertyName("params")]
         [Obsolete]
-        public Dictionary<string, List<string>>? Params { get { return this.ParamsOption; } set { this.ParamsOption = new Option<Dictionary<string, List<string>>?>(value); } }
+        public Dictionary<string, List<string>>? Params { get { return this.ParamsOption.Value; } set { this.ParamsOption = new Option<Dictionary<string, List<string>>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Parameters
@@ -444,7 +444,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Parameters
         /// </summary>
         [JsonPropertyName("parameters")]
-        public List<TestCaseParameterCreate>? Parameters { get { return this.ParametersOption; } set { this.ParametersOption = new Option<List<TestCaseParameterCreate>?>(value); } }
+        public List<TestCaseParameterCreate>? Parameters { get { return this.ParametersOption.Value; } set { this.ParametersOption = new Option<List<TestCaseParameterCreate>?>(value); } }
 
         /// <summary>
         /// Used to track the state of CustomField
@@ -458,7 +458,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Custom field values keyed by the field&#39;s project-scoped &#x60;internal_id&#x60; (see &#x60;GET /custom_field&#x60;). Values are always **scalar strings**; arrays, objects or non-scalars are rejected.  | Field type           | Value format                              | Example                 | |- -- -- -- -- -- -- -- -- -- -- -|- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --|- -- -- -- -- -- -- -- -- -- -- -- --| | &#x60;string&#x60;, &#x60;text&#x60;     | Plain string                              | &#x60;\&quot;hello\&quot;&#x60;               | | &#x60;number&#x60;             | Numeric string                            | &#x60;\&quot;42\&quot;&#x60;                  | | &#x60;url&#x60;                | Valid URL                                 | &#x60;\&quot;https://qase.io\&quot;&#x60;     | | &#x60;datetime&#x60;           | Absolute date (ISO 8601 recommended)      | &#x60;\&quot;2026-04-29T15:00:00Z\&quot;&#x60;| | &#x60;selectbox&#x60;, &#x60;radio&#x60; | Option &#x60;id&#x60; as string                     | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;multiselect&#x60;        | Comma-separated option &#x60;id&#x60;s (no spaces)  | &#x60;\&quot;1,2,3\&quot;&#x60;               | | &#x60;checkbox&#x60;           | &#x60;\&quot;1\&quot;&#x60; to check, &#x60;\&quot;\&quot;&#x60; to uncheck           | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;user&#x60;               | Team member &#x60;internal_id&#x60; as string       | &#x60;\&quot;42\&quot;&#x60;                  |  Validation: all required fields without a default value must be present and non-empty; unknown &#x60;internal_id&#x60;s are rejected; option-based values must reference an existing option.  Note: a &#x60;required&#x60; checkbox without a default cannot be unchecked via the API — set a default or clear &#x60;required&#x60; in workspace settings. </value>
         [JsonPropertyName("custom_field")]
-        public Dictionary<string, string>? CustomField { get { return this.CustomFieldOption; } set { this.CustomFieldOption = new Option<Dictionary<string, string>?>(value); } }
+        public Dictionary<string, string>? CustomField { get { return this.CustomFieldOption.Value; } set { this.CustomFieldOption = new Option<Dictionary<string, string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of CreatedAt
@@ -471,7 +471,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CreatedAt
         /// </summary>
         [JsonPropertyName("created_at")]
-        public string? CreatedAt { get { return this.CreatedAtOption; } set { this.CreatedAtOption = new Option<string?>(value); } }
+        public string? CreatedAt { get { return this.CreatedAtOption.Value; } set { this.CreatedAtOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of UpdatedAt
@@ -484,7 +484,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets UpdatedAt
         /// </summary>
         [JsonPropertyName("updated_at")]
-        public string? UpdatedAt { get { return this.UpdatedAtOption; } set { this.UpdatedAtOption = new Option<string?>(value); } }
+        public string? UpdatedAt { get { return this.UpdatedAtOption.Value; } set { this.UpdatedAtOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -535,12 +535,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -550,8 +550,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCaseCreate" />
     /// </summary>
-    public class TestCaseCreateJsonConverter : JsonConverter<TestCaseCreate>
+    public partial class TestCaseCreateJsonConverter : JsonConverter<TestCaseCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCaseCreateJsonConverter" /> class.
+        /// </summary>
+        public TestCaseCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCaseCreate" />
         /// </summary>
@@ -661,7 +671,12 @@ namespace Qase.ApiClient.V1.Model
                         case "steps_type":
                             string? stepsTypeRawValue = utf8JsonReader.GetString();
                             if (stepsTypeRawValue != null)
-                                stepsType = new Option<TestCaseCreate.StepsTypeEnum?>(TestCaseCreate.StepsTypeEnumFromStringOrDefault(stepsTypeRawValue));
+                            {
+                                TestCaseCreate.StepsTypeEnum? stepsTypeValue = TestCaseCreate.StepsTypeEnumFromStringOrDefault(stepsTypeRawValue);
+                                if (stepsTypeValue == null)
+                                    throw new JsonException();
+                                stepsType = new Option<TestCaseCreate.StepsTypeEnum?>(stepsTypeValue);
+                            }
                             break;
                         case "attachments":
                             attachments = new Option<List<string>?>(JsonSerializer.Deserialize<List<string>>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -694,76 +709,76 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseCreate.", nameof(title));
+                throw new JsonException("Property is required for class TestCaseCreate: title.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: title.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: description.");
 
             if (preconditions.IsSet && preconditions.Value == null)
-                throw new ArgumentNullException(nameof(preconditions), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: preconditions.");
 
             if (postconditions.IsSet && postconditions.Value == null)
-                throw new ArgumentNullException(nameof(postconditions), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: postconditions.");
 
             if (severity.IsSet && severity.Value == null)
-                throw new ArgumentNullException(nameof(severity), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: severity.");
 
             if (priority.IsSet && priority.Value == null)
-                throw new ArgumentNullException(nameof(priority), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: priority.");
 
             if (behavior.IsSet && behavior.Value == null)
-                throw new ArgumentNullException(nameof(behavior), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: behavior.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: type.");
 
             if (layer.IsSet && layer.Value == null)
-                throw new ArgumentNullException(nameof(layer), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: layer.");
 
             if (isFlaky.IsSet && isFlaky.Value == null)
-                throw new ArgumentNullException(nameof(isFlaky), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: is_flaky.");
 
             if (suiteId.IsSet && suiteId.Value == null)
-                throw new ArgumentNullException(nameof(suiteId), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: suite_id.");
 
             if (milestoneId.IsSet && milestoneId.Value == null)
-                throw new ArgumentNullException(nameof(milestoneId), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: milestone_id.");
 
             if (automation.IsSet && automation.Value == null)
-                throw new ArgumentNullException(nameof(automation), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: automation.");
 
             if (isManual.IsSet && isManual.Value == null)
-                throw new ArgumentNullException(nameof(isManual), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: isManual.");
 
             if (isToBeAutomated.IsSet && isToBeAutomated.Value == null)
-                throw new ArgumentNullException(nameof(isToBeAutomated), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: isToBeAutomated.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: status.");
 
             if (stepsType.IsSet && stepsType.Value == null)
-                throw new ArgumentNullException(nameof(stepsType), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: steps_type.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: attachments.");
 
             if (steps.IsSet && steps.Value == null)
-                throw new ArgumentNullException(nameof(steps), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: steps.");
 
             if (tags.IsSet && tags.Value == null)
-                throw new ArgumentNullException(nameof(tags), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: tags.");
 
             if (customField.IsSet && customField.Value == null)
-                throw new ArgumentNullException(nameof(customField), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: custom_field.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: created_at.");
 
             if (updatedAt.IsSet && updatedAt.Value == null)
-                throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class TestCaseCreate.");
+                throw new JsonException("Property is not nullable for class TestCaseCreate: updated_at.");
 
             return new TestCaseCreate(title.Value!, description, preconditions, postconditions, severity, priority, behavior, type, layer, isFlaky, suiteId, milestoneId, automation, isManual, isToBeAutomated, status, stepsType, attachments, steps, tags, varParams, parameters, customField, createdAt, updatedAt);
         }
@@ -774,7 +789,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCaseCreate testCaseCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -789,38 +803,73 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCaseCreate testCaseCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (testCaseCreate.Title == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.Title), "Property is required for class TestCaseCreate.");
-
             if (testCaseCreate.DescriptionOption.IsSet && testCaseCreate.Description == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.Description), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.Description to non-nullable JSON property 'description'.");
 
             if (testCaseCreate.PreconditionsOption.IsSet && testCaseCreate.Preconditions == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.Preconditions), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.Preconditions to non-nullable JSON property 'preconditions'.");
 
             if (testCaseCreate.PostconditionsOption.IsSet && testCaseCreate.Postconditions == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.Postconditions), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.Postconditions to non-nullable JSON property 'postconditions'.");
+
+            if (testCaseCreate.SeverityOption.IsSet && testCaseCreate.Severity == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.Severity to non-nullable JSON property 'severity'.");
+
+            if (testCaseCreate.PriorityOption.IsSet && testCaseCreate.Priority == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.Priority to non-nullable JSON property 'priority'.");
+
+            if (testCaseCreate.BehaviorOption.IsSet && testCaseCreate.Behavior == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.Behavior to non-nullable JSON property 'behavior'.");
+
+            if (testCaseCreate.TypeOption.IsSet && testCaseCreate.Type == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.Type to non-nullable JSON property 'type'.");
+
+            if (testCaseCreate.LayerOption.IsSet && testCaseCreate.Layer == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.Layer to non-nullable JSON property 'layer'.");
+
+            if (testCaseCreate.IsFlakyOption.IsSet && testCaseCreate.IsFlaky == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.IsFlaky to non-nullable JSON property 'is_flaky'.");
+
+            if (testCaseCreate.SuiteIdOption.IsSet && testCaseCreate.SuiteId == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.SuiteId to non-nullable JSON property 'suite_id'.");
+
+            if (testCaseCreate.MilestoneIdOption.IsSet && testCaseCreate.MilestoneId == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.MilestoneId to non-nullable JSON property 'milestone_id'.");
+
+            if (testCaseCreate.AutomationOption.IsSet && testCaseCreate.Automation == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.Automation to non-nullable JSON property 'automation'.");
+
+            if (testCaseCreate.IsManualOption.IsSet && testCaseCreate.IsManual == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.IsManual to non-nullable JSON property 'isManual'.");
+
+            if (testCaseCreate.IsToBeAutomatedOption.IsSet && testCaseCreate.IsToBeAutomated == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.IsToBeAutomated to non-nullable JSON property 'isToBeAutomated'.");
+
+            if (testCaseCreate.StatusOption.IsSet && testCaseCreate.Status == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.Status to non-nullable JSON property 'status'.");
+
+            if (testCaseCreate.StepsTypeOption.IsSet && testCaseCreate.StepsType == null)
+                throw new JsonException("Cannot write null property TestCaseCreate.StepsType to non-nullable JSON property 'steps_type'.");
 
             if (testCaseCreate.AttachmentsOption.IsSet && testCaseCreate.Attachments == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.Attachments), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.Attachments to non-nullable JSON property 'attachments'.");
 
             if (testCaseCreate.StepsOption.IsSet && testCaseCreate.Steps == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.Steps), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.Steps to non-nullable JSON property 'steps'.");
 
             if (testCaseCreate.TagsOption.IsSet && testCaseCreate.Tags == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.Tags), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.Tags to non-nullable JSON property 'tags'.");
 
             if (testCaseCreate.CustomFieldOption.IsSet && testCaseCreate.CustomField == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.CustomField), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.CustomField to non-nullable JSON property 'custom_field'.");
 
             if (testCaseCreate.CreatedAtOption.IsSet && testCaseCreate.CreatedAt == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.CreatedAt), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.CreatedAt to non-nullable JSON property 'created_at'.");
 
             if (testCaseCreate.UpdatedAtOption.IsSet && testCaseCreate.UpdatedAt == null)
-                throw new ArgumentNullException(nameof(testCaseCreate.UpdatedAt), "Property is required for class TestCaseCreate.");
+                throw new JsonException("Cannot write null property TestCaseCreate.UpdatedAt to non-nullable JSON property 'updated_at'.");
 
             writer.WriteString("title", testCaseCreate.Title);
 
@@ -869,8 +918,11 @@ namespace Qase.ApiClient.V1.Model
             if (testCaseCreate.StatusOption.IsSet)
                 writer.WriteNumber("status", testCaseCreate.StatusOption.Value!.Value);
 
-            var stepsTypeRawValue = TestCaseCreate.StepsTypeEnumToJsonValue(testCaseCreate.StepsTypeOption.Value!.Value);
-            writer.WriteString("steps_type", stepsTypeRawValue);
+            if (testCaseCreate.StepsTypeOption.IsSet)
+            {
+                var stepsTypeRawValue = TestCaseCreate.StepsTypeEnumToJsonValue(testCaseCreate.StepsTypeOption.Value!.Value);
+                writer.WriteString("steps_type", stepsTypeRawValue);
+            }
             if (testCaseCreate.AttachmentsOption.IsSet)
             {
                 writer.WritePropertyName("attachments");

@@ -67,7 +67,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ActualResult
@@ -80,7 +80,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ActualResult
         /// </summary>
         [JsonPropertyName("actual_result")]
-        public string? ActualResult { get { return this.ActualResultOption; } set { this.ActualResultOption = new Option<string?>(value); } }
+        public string? ActualResult { get { return this.ActualResultOption.Value; } set { this.ActualResultOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Severity
@@ -93,7 +93,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Severity
         /// </summary>
         [JsonPropertyName("severity")]
-        public int? Severity { get { return this.SeverityOption; } set { this.SeverityOption = new Option<int?>(value); } }
+        public int? Severity { get { return this.SeverityOption.Value; } set { this.SeverityOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of MilestoneId
@@ -106,7 +106,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets MilestoneId
         /// </summary>
         [JsonPropertyName("milestone_id")]
-        public long? MilestoneId { get { return this.MilestoneIdOption; } set { this.MilestoneIdOption = new Option<long?>(value); } }
+        public long? MilestoneId { get { return this.MilestoneIdOption.Value; } set { this.MilestoneIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -119,7 +119,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<string>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
+        public List<string>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of CustomField
@@ -133,7 +133,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Custom field values keyed by the field&#39;s project-scoped &#x60;internal_id&#x60; (see &#x60;GET /custom_field&#x60;). Values are always **scalar strings**; arrays, objects or non-scalars are rejected.  | Field type           | Value format                              | Example                 | |- -- -- -- -- -- -- -- -- -- -- -|- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --|- -- -- -- -- -- -- -- -- -- -- -- --| | &#x60;string&#x60;, &#x60;text&#x60;     | Plain string                              | &#x60;\&quot;hello\&quot;&#x60;               | | &#x60;number&#x60;             | Numeric string                            | &#x60;\&quot;42\&quot;&#x60;                  | | &#x60;url&#x60;                | Valid URL                                 | &#x60;\&quot;https://qase.io\&quot;&#x60;     | | &#x60;datetime&#x60;           | Absolute date (ISO 8601 recommended)      | &#x60;\&quot;2026-04-29T15:00:00Z\&quot;&#x60;| | &#x60;selectbox&#x60;, &#x60;radio&#x60; | Option &#x60;id&#x60; as string                     | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;multiselect&#x60;        | Comma-separated option &#x60;id&#x60;s (no spaces)  | &#x60;\&quot;1,2,3\&quot;&#x60;               | | &#x60;checkbox&#x60;           | &#x60;\&quot;1\&quot;&#x60; to check, &#x60;\&quot;\&quot;&#x60; to uncheck           | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;user&#x60;               | Team member &#x60;internal_id&#x60; as string       | &#x60;\&quot;42\&quot;&#x60;                  |  Partial update: only fields present in the payload are validated; required fields not included are not enforced. Send &#x60;\&quot;\&quot;&#x60; to clear a value. Unknown &#x60;internal_id&#x60;s are rejected; option-based values must reference an existing option.  Note: a &#x60;required&#x60; checkbox without a default cannot be unchecked via the API — set a default or clear &#x60;required&#x60; in workspace settings. </value>
         [JsonPropertyName("custom_field")]
-        public Dictionary<string, string>? CustomField { get { return this.CustomFieldOption; } set { this.CustomFieldOption = new Option<Dictionary<string, string>?>(value); } }
+        public Dictionary<string, string>? CustomField { get { return this.CustomFieldOption.Value; } set { this.CustomFieldOption = new Option<Dictionary<string, string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Tags
@@ -146,7 +146,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Tags
         /// </summary>
         [JsonPropertyName("tags")]
-        public List<string>? Tags { get { return this.TagsOption; } set { this.TagsOption = new Option<List<string>?>(value); } }
+        public List<string>? Tags { get { return this.TagsOption.Value; } set { this.TagsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -179,7 +179,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -188,8 +188,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="DefectUpdate" />
     /// </summary>
-    public class DefectUpdateJsonConverter : JsonConverter<DefectUpdate>
+    public partial class DefectUpdateJsonConverter : JsonConverter<DefectUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DefectUpdateJsonConverter" /> class.
+        /// </summary>
+        public DefectUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="DefectUpdate" />
         /// </summary>
@@ -258,22 +268,22 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class DefectUpdate.");
+                throw new JsonException("Property is not nullable for class DefectUpdate: title.");
 
             if (actualResult.IsSet && actualResult.Value == null)
-                throw new ArgumentNullException(nameof(actualResult), "Property is not nullable for class DefectUpdate.");
+                throw new JsonException("Property is not nullable for class DefectUpdate: actual_result.");
 
             if (severity.IsSet && severity.Value == null)
-                throw new ArgumentNullException(nameof(severity), "Property is not nullable for class DefectUpdate.");
+                throw new JsonException("Property is not nullable for class DefectUpdate: severity.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class DefectUpdate.");
+                throw new JsonException("Property is not nullable for class DefectUpdate: attachments.");
 
             if (customField.IsSet && customField.Value == null)
-                throw new ArgumentNullException(nameof(customField), "Property is not nullable for class DefectUpdate.");
+                throw new JsonException("Property is not nullable for class DefectUpdate: custom_field.");
 
             if (tags.IsSet && tags.Value == null)
-                throw new ArgumentNullException(nameof(tags), "Property is not nullable for class DefectUpdate.");
+                throw new JsonException("Property is not nullable for class DefectUpdate: tags.");
 
             return new DefectUpdate(title, actualResult, severity, milestoneId, attachments, customField, tags);
         }
@@ -284,7 +294,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="defectUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, DefectUpdate defectUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -299,23 +308,25 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="defectUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, DefectUpdate defectUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             if (defectUpdate.TitleOption.IsSet && defectUpdate.Title == null)
-                throw new ArgumentNullException(nameof(defectUpdate.Title), "Property is required for class DefectUpdate.");
+                throw new JsonException("Cannot write null property DefectUpdate.Title to non-nullable JSON property 'title'.");
 
             if (defectUpdate.ActualResultOption.IsSet && defectUpdate.ActualResult == null)
-                throw new ArgumentNullException(nameof(defectUpdate.ActualResult), "Property is required for class DefectUpdate.");
+                throw new JsonException("Cannot write null property DefectUpdate.ActualResult to non-nullable JSON property 'actual_result'.");
+
+            if (defectUpdate.SeverityOption.IsSet && defectUpdate.Severity == null)
+                throw new JsonException("Cannot write null property DefectUpdate.Severity to non-nullable JSON property 'severity'.");
 
             if (defectUpdate.AttachmentsOption.IsSet && defectUpdate.Attachments == null)
-                throw new ArgumentNullException(nameof(defectUpdate.Attachments), "Property is required for class DefectUpdate.");
+                throw new JsonException("Cannot write null property DefectUpdate.Attachments to non-nullable JSON property 'attachments'.");
 
             if (defectUpdate.CustomFieldOption.IsSet && defectUpdate.CustomField == null)
-                throw new ArgumentNullException(nameof(defectUpdate.CustomField), "Property is required for class DefectUpdate.");
+                throw new JsonException("Cannot write null property DefectUpdate.CustomField to non-nullable JSON property 'custom_field'.");
 
             if (defectUpdate.TagsOption.IsSet && defectUpdate.Tags == null)
-                throw new ArgumentNullException(nameof(defectUpdate.Tags), "Property is required for class DefectUpdate.");
+                throw new JsonException("Cannot write null property DefectUpdate.Tags to non-nullable JSON property 'tags'.");
 
             if (defectUpdate.TitleOption.IsSet)
                 writer.WriteString("title", defectUpdate.Title);

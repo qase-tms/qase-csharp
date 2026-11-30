@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public SuiteListResponseAllOfResult? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<SuiteListResponseAllOfResult?>(value); } }
+        public SuiteListResponseAllOfResult? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<SuiteListResponseAllOfResult?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SuiteListResponse" />
     /// </summary>
-    public class SuiteListResponseJsonConverter : JsonConverter<SuiteListResponse>
+    public partial class SuiteListResponseJsonConverter : JsonConverter<SuiteListResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SuiteListResponseJsonConverter" /> class.
+        /// </summary>
+        public SuiteListResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SuiteListResponse" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class SuiteListResponse.");
+                throw new JsonException("Property is not nullable for class SuiteListResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class SuiteListResponse.");
+                throw new JsonException("Property is not nullable for class SuiteListResponse: result.");
 
             return new SuiteListResponse(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SuiteListResponse suiteListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SuiteListResponse suiteListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (suiteListResponse.StatusOption.IsSet && suiteListResponse.Status == null)
+                throw new JsonException("Cannot write null property SuiteListResponse.Status to non-nullable JSON property 'status'.");
+
             if (suiteListResponse.ResultOption.IsSet && suiteListResponse.Result == null)
-                throw new ArgumentNullException(nameof(suiteListResponse.Result), "Property is required for class SuiteListResponse.");
+                throw new JsonException("Cannot write null property SuiteListResponse.Result to non-nullable JSON property 'result'.");
 
             if (suiteListResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", suiteListResponse.StatusOption.Value!.Value);

@@ -125,7 +125,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public StatusEnum? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
+        public StatusEnum? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -138,7 +138,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -151,7 +151,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -180,7 +180,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -189,8 +189,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="MilestoneUpdate" />
     /// </summary>
-    public class MilestoneUpdateJsonConverter : JsonConverter<MilestoneUpdate>
+    public partial class MilestoneUpdateJsonConverter : JsonConverter<MilestoneUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilestoneUpdateJsonConverter" /> class.
+        /// </summary>
+        public MilestoneUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="MilestoneUpdate" />
         /// </summary>
@@ -236,7 +246,12 @@ namespace Qase.ApiClient.V1.Model
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<MilestoneUpdate.StatusEnum?>(MilestoneUpdate.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                MilestoneUpdate.StatusEnum? statusValue = MilestoneUpdate.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<MilestoneUpdate.StatusEnum?>(statusValue);
+                            }
                             break;
                         default:
                             break;
@@ -245,13 +260,13 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class MilestoneUpdate.");
+                throw new JsonException("Property is not nullable for class MilestoneUpdate: title.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class MilestoneUpdate.");
+                throw new JsonException("Property is not nullable for class MilestoneUpdate: description.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class MilestoneUpdate.");
+                throw new JsonException("Property is not nullable for class MilestoneUpdate: status.");
 
             return new MilestoneUpdate(title, description, status);
         }
@@ -262,7 +277,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, MilestoneUpdate milestoneUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -277,14 +291,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, MilestoneUpdate milestoneUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             if (milestoneUpdate.TitleOption.IsSet && milestoneUpdate.Title == null)
-                throw new ArgumentNullException(nameof(milestoneUpdate.Title), "Property is required for class MilestoneUpdate.");
+                throw new JsonException("Cannot write null property MilestoneUpdate.Title to non-nullable JSON property 'title'.");
 
             if (milestoneUpdate.DescriptionOption.IsSet && milestoneUpdate.Description == null)
-                throw new ArgumentNullException(nameof(milestoneUpdate.Description), "Property is required for class MilestoneUpdate.");
+                throw new JsonException("Cannot write null property MilestoneUpdate.Description to non-nullable JSON property 'description'.");
+
+            if (milestoneUpdate.StatusOption.IsSet && milestoneUpdate.Status == null)
+                throw new JsonException("Cannot write null property MilestoneUpdate.Status to non-nullable JSON property 'status'.");
 
             if (milestoneUpdate.TitleOption.IsSet)
                 writer.WriteString("title", milestoneUpdate.Title);
@@ -292,8 +308,11 @@ namespace Qase.ApiClient.V1.Model
             if (milestoneUpdate.DescriptionOption.IsSet)
                 writer.WriteString("description", milestoneUpdate.Description);
 
-            var statusRawValue = MilestoneUpdate.StatusEnumToJsonValue(milestoneUpdate.StatusOption.Value!.Value);
-            writer.WriteString("status", statusRawValue);
+            if (milestoneUpdate.StatusOption.IsSet)
+            {
+                var statusRawValue = MilestoneUpdate.StatusEnumToJsonValue(milestoneUpdate.StatusOption.Value!.Value);
+                writer.WriteString("status", statusRawValue);
+            }
         }
     }
 }

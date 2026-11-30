@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -84,8 +84,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ParameterGroup" />
     /// </summary>
-    public class ParameterGroupJsonConverter : JsonConverter<ParameterGroup>
+    public partial class ParameterGroupJsonConverter : JsonConverter<ParameterGroup>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ParameterGroupJsonConverter" /> class.
+        /// </summary>
+        public ParameterGroupJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ParameterGroup" />
         /// </summary>
@@ -130,10 +140,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!items.IsSet)
-                throw new ArgumentException("Property is required for class ParameterGroup.", nameof(items));
+                throw new JsonException("Property is required for class ParameterGroup: items.");
 
             if (items.IsSet && items.Value == null)
-                throw new ArgumentNullException(nameof(items), "Property is not nullable for class ParameterGroup.");
+                throw new JsonException("Property is not nullable for class ParameterGroup: items.");
 
             return new ParameterGroup(items.Value!);
         }
@@ -144,7 +154,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="parameterGroup"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ParameterGroup parameterGroup, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -159,12 +168,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="parameterGroup"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ParameterGroup parameterGroup, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (parameterGroup.Items == null)
-                throw new ArgumentNullException(nameof(parameterGroup.Items), "Property is required for class ParameterGroup.");
-
             writer.WritePropertyName("items");
             JsonSerializer.Serialize(writer, parameterGroup.Items, jsonSerializerOptions);
         }

@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,12 +98,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -113,8 +113,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="CustomFieldCreateValueInner" />
     /// </summary>
-    public class CustomFieldCreateValueInnerJsonConverter : JsonConverter<CustomFieldCreateValueInner>
+    public partial class CustomFieldCreateValueInnerJsonConverter : JsonConverter<CustomFieldCreateValueInner>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CustomFieldCreateValueInnerJsonConverter" /> class.
+        /// </summary>
+        public CustomFieldCreateValueInnerJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="CustomFieldCreateValueInner" />
         /// </summary>
@@ -163,10 +173,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class CustomFieldCreateValueInner.");
+                throw new JsonException("Property is not nullable for class CustomFieldCreateValueInner: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class CustomFieldCreateValueInner.");
+                throw new JsonException("Property is not nullable for class CustomFieldCreateValueInner: title.");
 
             return new CustomFieldCreateValueInner(id, title);
         }
@@ -177,7 +187,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="customFieldCreateValueInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, CustomFieldCreateValueInner customFieldCreateValueInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -192,11 +201,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="customFieldCreateValueInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, CustomFieldCreateValueInner customFieldCreateValueInner, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (customFieldCreateValueInner.IdOption.IsSet && customFieldCreateValueInner.Id == null)
+                throw new JsonException("Cannot write null property CustomFieldCreateValueInner.Id to non-nullable JSON property 'id'.");
+
             if (customFieldCreateValueInner.TitleOption.IsSet && customFieldCreateValueInner.Title == null)
-                throw new ArgumentNullException(nameof(customFieldCreateValueInner.Title), "Property is required for class CustomFieldCreateValueInner.");
+                throw new JsonException("Cannot write null property CustomFieldCreateValueInner.Title to non-nullable JSON property 'title'.");
 
             if (customFieldCreateValueInner.IdOption.IsSet)
                 writer.WriteNumber("id", customFieldCreateValueInner.IdOption.Value!.Value);

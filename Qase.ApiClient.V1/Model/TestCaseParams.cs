@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V1.Model
         /// <summary>
         /// Gets or Sets List
         /// </summary>
-        public List<Object>? List { get { return this.ListOption; } set { this.ListOption = new Option<List<Object>?>(value); } }
+        public List<Object>? List { get { return this.ListOption.Value; } set { this.ListOption = new Option<List<Object>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Object
@@ -67,7 +67,7 @@ namespace Qase.ApiClient.V1.Model
         /// <summary>
         /// Gets or Sets Object
         /// </summary>
-        public Object? Object { get { return this.ObjectOption; } set { this.ObjectOption = new Option<Object?>(value); } }
+        public Object? Object { get { return this.ObjectOption.Value; } set { this.ObjectOption = new Option<Object?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -93,7 +93,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -102,8 +102,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCaseParams" />
     /// </summary>
-    public class TestCaseParamsJsonConverter : JsonConverter<TestCaseParams>
+    public partial class TestCaseParamsJsonConverter : JsonConverter<TestCaseParams>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCaseParamsJsonConverter" /> class.
+        /// </summary>
+        public TestCaseParamsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCaseParams" />
         /// </summary>
@@ -116,34 +126,28 @@ namespace Qase.ApiClient.V1.Model
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
-            if (utf8JsonReader.TokenType != JsonTokenType.StartObject && utf8JsonReader.TokenType != JsonTokenType.StartArray)
-                throw new JsonException();
-
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
+            bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
             List<Object>? list = default;
             Object? varObject = default;
 
-            Utf8JsonReader utf8JsonReaderAnyOf = utf8JsonReader;
-            while (utf8JsonReaderAnyOf.Read())
+            if (startingTokenType == JsonTokenType.StartArray)
             {
-                if (startingTokenType == JsonTokenType.StartObject && utf8JsonReaderAnyOf.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReaderAnyOf.CurrentDepth)
-                    break;
-
-                if (startingTokenType == JsonTokenType.StartArray && utf8JsonReaderAnyOf.TokenType == JsonTokenType.EndArray && currentDepth == utf8JsonReaderAnyOf.CurrentDepth)
-                    break;
-
-                if (utf8JsonReaderAnyOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderAnyOf.CurrentDepth - 1)
-                {
-                    Utf8JsonReader utf8JsonReaderList = utf8JsonReader;
-                    ClientUtils.TryDeserialize<List<Object>?>(ref utf8JsonReaderList, jsonSerializerOptions, out list);
-
-                    Utf8JsonReader utf8JsonReaderObject = utf8JsonReader;
-                    ClientUtils.TryDeserialize<Object?>(ref utf8JsonReaderObject, jsonSerializerOptions, out varObject);
-                }
+                Utf8JsonReader utf8JsonReaderList = utf8JsonReader;
+                ClientUtils.TryDeserialize<List<Object>?>(ref utf8JsonReaderList, jsonSerializerOptions, out list);
             }
 
-            while (utf8JsonReader.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderObject = utf8JsonReader;
+                ClientUtils.TryDeserialize<Object?>(ref utf8JsonReaderObject, jsonSerializerOptions, out varObject);
+            }
+
+            if (list == null && varObject == null)
+                throw new JsonException();
+
+            while (!isScalarToken && utf8JsonReader.Read())
             {
                 if (startingTokenType == JsonTokenType.StartObject && utf8JsonReader.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReader.CurrentDepth)
                     break;
@@ -180,14 +184,21 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParams"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCaseParams testCaseParams, JsonSerializerOptions jsonSerializerOptions)
         {
-            writer.WriteStartObject();
-
             if (testCaseParams.ListOption.IsSet && testCaseParams.ListOption.Value != null)
+            {
+                JsonSerializer.Serialize(writer, testCaseParams.ListOption.Value, jsonSerializerOptions);
+                return;
+            }
 
             if (testCaseParams.ObjectOption.IsSet && testCaseParams.ObjectOption.Value != null)
+            {
+                JsonSerializer.Serialize(writer, testCaseParams.ObjectOption.Value, jsonSerializerOptions);
+                return;
+            }
+
+            writer.WriteStartObject();
 
             WriteProperties(writer, testCaseParams, jsonSerializerOptions);
             writer.WriteEndObject();
@@ -199,7 +210,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseParams"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCaseParams testCaseParams, JsonSerializerOptions jsonSerializerOptions)
         {
 

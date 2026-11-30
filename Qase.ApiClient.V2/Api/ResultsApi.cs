@@ -22,6 +22,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using Qase.ApiClient.V2.Client;
+using Qase.ApiClient.V2.Logging;
 using Qase.ApiClient.V2.Model;
 
 namespace Qase.ApiClient.V2.Api
@@ -236,11 +237,6 @@ namespace Qase.ApiClient.V2.Api
         private JsonSerializerOptions _jsonSerializerOptions;
 
         /// <summary>
-        /// The logger factory
-        /// </summary>
-        public ILoggerFactory LoggerFactory { get; }
-
-        /// <summary>
         /// The logger
         /// </summary>
         public ILogger<ResultsApi> Logger { get; }
@@ -264,12 +260,11 @@ namespace Qase.ApiClient.V2.Api
         /// Initializes a new instance of the <see cref="ResultsApi"/> class.
         /// </summary>
         /// <returns></returns>
-        public ResultsApi(ILogger<ResultsApi> logger, ILoggerFactory loggerFactory, HttpClient httpClient, JsonSerializerOptionsProvider jsonSerializerOptionsProvider, ResultsApiEvents resultsApiEvents,
+        public ResultsApi(ILogger<ResultsApi> logger, HttpClient httpClient, JsonSerializerOptionsProvider jsonSerializerOptionsProvider, ResultsApiEvents resultsApiEvents,
             TokenProvider<ApiKeyToken> apiKeyProvider)
         {
             _jsonSerializerOptions = jsonSerializerOptionsProvider.Options;
-            LoggerFactory = loggerFactory;
-            Logger = LoggerFactory.CreateLogger<ResultsApi>();
+            Logger = logger;
             HttpClient = httpClient;
             Events = resultsApiEvents;
             ApiKeyProvider = apiKeyProvider;
@@ -304,7 +299,7 @@ namespace Qase.ApiClient.V2.Api
             bool suppressDefaultLog = false;
             AfterCreateResultV2(ref suppressDefaultLog, apiResponseLocalVar, projectCode, runId, resultCreate);
             if (!suppressDefaultLog)
-                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
 
         /// <summary>
@@ -331,7 +326,7 @@ namespace Qase.ApiClient.V2.Api
             bool suppressDefaultLogLocalVar = false;
             OnErrorCreateResultV2(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, projectCode, runId, resultCreate);
             if (!suppressDefaultLogLocalVar)
-                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
 
         /// <summary>
@@ -392,12 +387,12 @@ namespace Qase.ApiClient.V2.Api
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
                         ? "/{project_code}/run/{run_id}/result"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/{project_code}/run/{run_id}/result");
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/{project_code}/run/{run_id}/result");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bproject_code%7D", Uri.EscapeDataString(projectCode.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Brun_id%7D", Uri.EscapeDataString(runId.ToString()));
 
-                    httpRequestMessageLocalVar.Content = (resultCreate as object) is System.IO.Stream stream
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                    httpRequestMessageLocalVar.Content = (resultCreate as object) is Qase.ApiClient.V2.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
                         : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(resultCreate, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
@@ -430,13 +425,12 @@ namespace Qase.ApiClient.V2.Api
 
                     using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
                     {
-                        ILogger<CreateResultV2ApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<CreateResultV2ApiResponse>();
                         CreateResultV2ApiResponse apiResponseLocalVar;
 
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
-                                apiResponseLocalVar = new CreateResultV2ApiResponse(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/{project_code}/run/{run_id}/result", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new CreateResultV2ApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/{project_code}/run/{run_id}/result", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -470,7 +464,7 @@ namespace Qase.ApiClient.V2.Api
             /// <summary>
             /// The logger
             /// </summary>
-            public ILogger<CreateResultV2ApiResponse> Logger { get; }
+            public ILogger<ResultsApi> Logger { get; }
 
             /// <summary>
             /// The <see cref="CreateResultV2ApiResponse"/>
@@ -482,7 +476,7 @@ namespace Qase.ApiClient.V2.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public CreateResultV2ApiResponse(ILogger<CreateResultV2ApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            public CreateResultV2ApiResponse(ILogger<ResultsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -498,7 +492,7 @@ namespace Qase.ApiClient.V2.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public CreateResultV2ApiResponse(ILogger<CreateResultV2ApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            public CreateResultV2ApiResponse(ILogger<ResultsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -518,11 +512,23 @@ namespace Qase.ApiClient.V2.Api
             /// <returns></returns>
             public Qase.ApiClient.V2.Model.ResultCreateResponse? Accepted()
             {
-                // This logic may be modified with the AsModel.mustache template
+                bool suppressDefault = false;
+                Qase.ApiClient.V2.Model.ResultCreateResponse? result = default;
+                OnAccepted(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultAccepted();
+                return result;
+            }
+
+            private Qase.ApiClient.V2.Model.ResultCreateResponse? DefaultAccepted()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
                 return IsAccepted
                     ? System.Text.Json.JsonSerializer.Deserialize<Qase.ApiClient.V2.Model.ResultCreateResponse>(RawContent, _jsonSerializerOptions)
                     : default;
             }
+
+            partial void OnAccepted(ref bool suppressDefault, ref Qase.ApiClient.V2.Model.ResultCreateResponse? result);
 
             /// <summary>
             /// Returns true if the response is 202 Accepted and the deserialized response is not null
@@ -579,7 +585,7 @@ namespace Qase.ApiClient.V2.Api
                 bool suppressDefaultLog = false;
                 OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
                 if (!suppressDefaultLog)
-                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
             }
 
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
@@ -614,7 +620,7 @@ namespace Qase.ApiClient.V2.Api
             bool suppressDefaultLog = false;
             AfterCreateResultsV2(ref suppressDefaultLog, apiResponseLocalVar, projectCode, runId, createResultsRequestV2);
             if (!suppressDefaultLog)
-                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
 
         /// <summary>
@@ -641,7 +647,7 @@ namespace Qase.ApiClient.V2.Api
             bool suppressDefaultLogLocalVar = false;
             OnErrorCreateResultsV2(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, projectCode, runId, createResultsRequestV2);
             if (!suppressDefaultLogLocalVar)
-                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
 
         /// <summary>
@@ -702,12 +708,12 @@ namespace Qase.ApiClient.V2.Api
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
                         ? "/{project_code}/run/{run_id}/results"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/{project_code}/run/{run_id}/results");
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/{project_code}/run/{run_id}/results");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bproject_code%7D", Uri.EscapeDataString(projectCode.ToString()));
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Brun_id%7D", Uri.EscapeDataString(runId.ToString()));
 
-                    httpRequestMessageLocalVar.Content = (createResultsRequestV2 as object) is System.IO.Stream stream
-                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                    httpRequestMessageLocalVar.Content = (createResultsRequestV2 as object) is Qase.ApiClient.V2.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
                         : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(createResultsRequestV2, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
@@ -740,13 +746,12 @@ namespace Qase.ApiClient.V2.Api
 
                     using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
                     {
-                        ILogger<CreateResultsV2ApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<CreateResultsV2ApiResponse>();
                         CreateResultsV2ApiResponse apiResponseLocalVar;
 
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
-                                apiResponseLocalVar = new CreateResultsV2ApiResponse(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/{project_code}/run/{run_id}/results", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new CreateResultsV2ApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/{project_code}/run/{run_id}/results", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
@@ -780,7 +785,7 @@ namespace Qase.ApiClient.V2.Api
             /// <summary>
             /// The logger
             /// </summary>
-            public ILogger<CreateResultsV2ApiResponse> Logger { get; }
+            public ILogger<ResultsApi> Logger { get; }
 
             /// <summary>
             /// The <see cref="CreateResultsV2ApiResponse"/>
@@ -792,7 +797,7 @@ namespace Qase.ApiClient.V2.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public CreateResultsV2ApiResponse(ILogger<CreateResultsV2ApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            public CreateResultsV2ApiResponse(ILogger<ResultsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -808,7 +813,7 @@ namespace Qase.ApiClient.V2.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public CreateResultsV2ApiResponse(ILogger<CreateResultsV2ApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            public CreateResultsV2ApiResponse(ILogger<ResultsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -828,11 +833,23 @@ namespace Qase.ApiClient.V2.Api
             /// <returns></returns>
             public Qase.ApiClient.V2.Model.ResultCreateBulkResponse? Accepted()
             {
-                // This logic may be modified with the AsModel.mustache template
+                bool suppressDefault = false;
+                Qase.ApiClient.V2.Model.ResultCreateBulkResponse? result = default;
+                OnAccepted(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultAccepted();
+                return result;
+            }
+
+            private Qase.ApiClient.V2.Model.ResultCreateBulkResponse? DefaultAccepted()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
                 return IsAccepted
                     ? System.Text.Json.JsonSerializer.Deserialize<Qase.ApiClient.V2.Model.ResultCreateBulkResponse>(RawContent, _jsonSerializerOptions)
                     : default;
             }
+
+            partial void OnAccepted(ref bool suppressDefault, ref Qase.ApiClient.V2.Model.ResultCreateBulkResponse? result);
 
             /// <summary>
             /// Returns true if the response is 202 Accepted and the deserialized response is not null
@@ -895,7 +912,7 @@ namespace Qase.ApiClient.V2.Api
                 bool suppressDefaultLog = false;
                 OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
                 if (!suppressDefaultLog)
-                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
             }
 
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);

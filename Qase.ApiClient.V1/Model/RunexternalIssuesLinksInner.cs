@@ -64,7 +64,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>An external issue identifier, e.g. \&quot;PROJ-1234\&quot;. Or null if you want to remove the link.</value>
         [JsonPropertyName("external_issue")]
-        public string? ExternalIssue { get { return this.ExternalIssueOption; } set { this.ExternalIssueOption = new Option<string?>(value); } }
+        public string? ExternalIssue { get { return this.ExternalIssueOption.Value; } set { this.ExternalIssueOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -92,12 +92,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // ExternalIssue (string) minLength
             if (this.ExternalIssue != null && this.ExternalIssue.Length < 1)
             {
-                yield return new ValidationResult("Invalid value for ExternalIssue, length must be greater than 1.", new [] { "ExternalIssue" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExternalIssue, length must be greater than 1.", new [] { "ExternalIssue" });
             }
 
             yield break;
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunExternalIssuesLinksInner" />
     /// </summary>
-    public class RunExternalIssuesLinksInnerJsonConverter : JsonConverter<RunExternalIssuesLinksInner>
+    public partial class RunExternalIssuesLinksInnerJsonConverter : JsonConverter<RunExternalIssuesLinksInner>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunExternalIssuesLinksInnerJsonConverter" /> class.
+        /// </summary>
+        public RunExternalIssuesLinksInnerJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunExternalIssuesLinksInner" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!runId.IsSet)
-                throw new ArgumentException("Property is required for class RunExternalIssuesLinksInner.", nameof(runId));
+                throw new JsonException("Property is required for class RunExternalIssuesLinksInner: run_id.");
 
             if (runId.IsSet && runId.Value == null)
-                throw new ArgumentNullException(nameof(runId), "Property is not nullable for class RunExternalIssuesLinksInner.");
+                throw new JsonException("Property is not nullable for class RunExternalIssuesLinksInner: run_id.");
 
             return new RunExternalIssuesLinksInner(runId.Value!.Value!, externalIssue);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runExternalIssuesLinksInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunExternalIssuesLinksInner runExternalIssuesLinksInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,7 +195,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runExternalIssuesLinksInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunExternalIssuesLinksInner runExternalIssuesLinksInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteNumber("run_id", runExternalIssuesLinksInner.RunId);

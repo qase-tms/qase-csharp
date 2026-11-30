@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>Unix epoch time in seconds (whole part) and milliseconds (fractional part).</value>
         [JsonPropertyName("start_time")]
-        public double? StartTime { get { return this.StartTimeOption; } set { this.StartTimeOption = new Option<double?>(value); } }
+        public double? StartTime { get { return this.StartTimeOption.Value; } set { this.StartTimeOption = new Option<double?>(value); } }
 
         /// <summary>
         /// Used to track the state of EndTime
@@ -89,7 +89,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>Unix epoch time in seconds (whole part) and milliseconds (fractional part).</value>
         [JsonPropertyName("end_time")]
-        public double? EndTime { get { return this.EndTimeOption; } set { this.EndTimeOption = new Option<double?>(value); } }
+        public double? EndTime { get { return this.EndTimeOption.Value; } set { this.EndTimeOption = new Option<double?>(value); } }
 
         /// <summary>
         /// Used to track the state of Duration
@@ -103,7 +103,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>Duration of the test execution in milliseconds.</value>
         [JsonPropertyName("duration")]
-        public long? Duration { get { return this.DurationOption; } set { this.DurationOption = new Option<long?>(value); } }
+        public long? Duration { get { return this.DurationOption.Value; } set { this.DurationOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Stacktrace
@@ -116,7 +116,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Stacktrace
         /// </summary>
         [JsonPropertyName("stacktrace")]
-        public string? Stacktrace { get { return this.StacktraceOption; } set { this.StacktraceOption = new Option<string?>(value); } }
+        public string? Stacktrace { get { return this.StacktraceOption.Value; } set { this.StacktraceOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ErrorContext
@@ -130,7 +130,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>Free-form failure context captured by the reporter. For Playwright this is the content of error-context.md (test info, error details, page snapshot), so it may include rendered page content. Stored verbatim so it can be copied as raw text. Values longer than 262144 characters are silently truncated by Qase and the request still succeeds. Write-only — not returned by the result read endpoints.</value>
         [JsonPropertyName("error_context")]
-        public string? ErrorContext { get { return this.ErrorContextOption; } set { this.ErrorContextOption = new Option<string?>(value); } }
+        public string? ErrorContext { get { return this.ErrorContextOption.Value; } set { this.ErrorContextOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Thread
@@ -143,7 +143,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Thread
         /// </summary>
         [JsonPropertyName("thread")]
-        public string? Thread { get { return this.ThreadOption; } set { this.ThreadOption = new Option<string?>(value); } }
+        public string? Thread { get { return this.ThreadOption.Value; } set { this.ThreadOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -176,7 +176,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -185,8 +185,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultExecution" />
     /// </summary>
-    public class ResultExecutionJsonConverter : JsonConverter<ResultExecution>
+    public partial class ResultExecutionJsonConverter : JsonConverter<ResultExecution>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultExecutionJsonConverter" /> class.
+        /// </summary>
+        public ResultExecutionJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultExecution" />
         /// </summary>
@@ -255,10 +265,10 @@ namespace Qase.ApiClient.V2.Model
             }
 
             if (!status.IsSet)
-                throw new ArgumentException("Property is required for class ResultExecution.", nameof(status));
+                throw new JsonException("Property is required for class ResultExecution: status.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class ResultExecution.");
+                throw new JsonException("Property is not nullable for class ResultExecution: status.");
 
             return new ResultExecution(status.Value!, startTime, endTime, duration, stacktrace, errorContext, thread);
         }
@@ -269,7 +279,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultExecution"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultExecution resultExecution, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -284,12 +293,8 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultExecution"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultExecution resultExecution, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (resultExecution.Status == null)
-                throw new ArgumentNullException(nameof(resultExecution.Status), "Property is required for class ResultExecution.");
-
             writer.WriteString("status", resultExecution.Status);
 
             if (resultExecution.StartTimeOption.IsSet)

@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CaseId
         /// </summary>
         [JsonPropertyName("case_id")]
-        public long? CaseId { get { return this.CaseIdOption; } set { this.CaseIdOption = new Option<long?>(value); } }
+        public long? CaseId { get { return this.CaseIdOption.Value; } set { this.CaseIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Hash
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Hash
         /// </summary>
         [JsonPropertyName("hash")]
-        public string? Hash { get { return this.HashOption; } set { this.HashOption = new Option<string?>(value); } }
+        public string? Hash { get { return this.HashOption.Value; } set { this.HashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultCreateResponseAllOfResult" />
     /// </summary>
-    public class ResultCreateResponseAllOfResultJsonConverter : JsonConverter<ResultCreateResponseAllOfResult>
+    public partial class ResultCreateResponseAllOfResultJsonConverter : JsonConverter<ResultCreateResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultCreateResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public ResultCreateResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultCreateResponseAllOfResult" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (caseId.IsSet && caseId.Value == null)
-                throw new ArgumentNullException(nameof(caseId), "Property is not nullable for class ResultCreateResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class ResultCreateResponseAllOfResult: case_id.");
 
             if (hash.IsSet && hash.Value == null)
-                throw new ArgumentNullException(nameof(hash), "Property is not nullable for class ResultCreateResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class ResultCreateResponseAllOfResult: hash.");
 
             return new ResultCreateResponseAllOfResult(caseId, hash);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultCreateResponseAllOfResult resultCreateResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultCreateResponseAllOfResult resultCreateResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (resultCreateResponseAllOfResult.CaseIdOption.IsSet && resultCreateResponseAllOfResult.CaseId == null)
+                throw new JsonException("Cannot write null property ResultCreateResponseAllOfResult.CaseId to non-nullable JSON property 'case_id'.");
+
             if (resultCreateResponseAllOfResult.HashOption.IsSet && resultCreateResponseAllOfResult.Hash == null)
-                throw new ArgumentNullException(nameof(resultCreateResponseAllOfResult.Hash), "Property is required for class ResultCreateResponseAllOfResult.");
+                throw new JsonException("Cannot write null property ResultCreateResponseAllOfResult.Hash to non-nullable JSON property 'hash'.");
 
             if (resultCreateResponseAllOfResult.CaseIdOption.IsSet)
                 writer.WriteNumber("case_id", resultCreateResponseAllOfResult.CaseIdOption.Value!.Value);

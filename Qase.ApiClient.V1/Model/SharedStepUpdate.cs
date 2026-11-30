@@ -71,7 +71,7 @@ namespace Qase.ApiClient.V1.Model
         /// <value>Deprecated, use the &#x60;steps&#x60; property instead.</value>
         [JsonPropertyName("action")]
         [Obsolete]
-        public string? Action { get { return this.ActionOption; } set { this.ActionOption = new Option<string?>(value); } }
+        public string? Action { get { return this.ActionOption.Value; } set { this.ActionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ExpectedResult
@@ -86,7 +86,7 @@ namespace Qase.ApiClient.V1.Model
         /// <value>Deprecated, use the &#x60;steps&#x60; property instead.</value>
         [JsonPropertyName("expected_result")]
         [Obsolete]
-        public string? ExpectedResult { get { return this.ExpectedResultOption; } set { this.ExpectedResultOption = new Option<string?>(value); } }
+        public string? ExpectedResult { get { return this.ExpectedResultOption.Value; } set { this.ExpectedResultOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Data
@@ -101,7 +101,7 @@ namespace Qase.ApiClient.V1.Model
         /// <value>Deprecated, use the &#x60;steps&#x60; property instead.</value>
         [JsonPropertyName("data")]
         [Obsolete]
-        public string? Data { get { return this.DataOption; } set { this.DataOption = new Option<string?>(value); } }
+        public string? Data { get { return this.DataOption.Value; } set { this.DataOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -114,7 +114,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Steps
         /// </summary>
         [JsonPropertyName("steps")]
-        public List<SharedStepContentCreate>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<SharedStepContentCreate>?>(value); } }
+        public List<SharedStepContentCreate>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<SharedStepContentCreate>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -145,12 +145,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -160,8 +160,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedStepUpdate" />
     /// </summary>
-    public class SharedStepUpdateJsonConverter : JsonConverter<SharedStepUpdate>
+    public partial class SharedStepUpdateJsonConverter : JsonConverter<SharedStepUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharedStepUpdateJsonConverter" /> class.
+        /// </summary>
+        public SharedStepUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SharedStepUpdate" />
         /// </summary>
@@ -222,22 +232,22 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class SharedStepUpdate.", nameof(title));
+                throw new JsonException("Property is required for class SharedStepUpdate: title.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SharedStepUpdate.");
+                throw new JsonException("Property is not nullable for class SharedStepUpdate: title.");
 
             if (action.IsSet && action.Value == null)
-                throw new ArgumentNullException(nameof(action), "Property is not nullable for class SharedStepUpdate.");
+                throw new JsonException("Property is not nullable for class SharedStepUpdate: action.");
 
             if (expectedResult.IsSet && expectedResult.Value == null)
-                throw new ArgumentNullException(nameof(expectedResult), "Property is not nullable for class SharedStepUpdate.");
+                throw new JsonException("Property is not nullable for class SharedStepUpdate: expected_result.");
 
             if (data.IsSet && data.Value == null)
-                throw new ArgumentNullException(nameof(data), "Property is not nullable for class SharedStepUpdate.");
+                throw new JsonException("Property is not nullable for class SharedStepUpdate: data.");
 
             if (steps.IsSet && steps.Value == null)
-                throw new ArgumentNullException(nameof(steps), "Property is not nullable for class SharedStepUpdate.");
+                throw new JsonException("Property is not nullable for class SharedStepUpdate: steps.");
 
             return new SharedStepUpdate(title.Value!, action, expectedResult, data, steps);
         }
@@ -248,7 +258,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStepUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedStepUpdate sharedStepUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -263,23 +272,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStepUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedStepUpdate sharedStepUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (sharedStepUpdate.Title == null)
-                throw new ArgumentNullException(nameof(sharedStepUpdate.Title), "Property is required for class SharedStepUpdate.");
-
             if (sharedStepUpdate.ActionOption.IsSet && sharedStepUpdate.Action == null)
-                throw new ArgumentNullException(nameof(sharedStepUpdate.Action), "Property is required for class SharedStepUpdate.");
+                throw new JsonException("Cannot write null property SharedStepUpdate.Action to non-nullable JSON property 'action'.");
 
             if (sharedStepUpdate.ExpectedResultOption.IsSet && sharedStepUpdate.ExpectedResult == null)
-                throw new ArgumentNullException(nameof(sharedStepUpdate.ExpectedResult), "Property is required for class SharedStepUpdate.");
+                throw new JsonException("Cannot write null property SharedStepUpdate.ExpectedResult to non-nullable JSON property 'expected_result'.");
 
             if (sharedStepUpdate.DataOption.IsSet && sharedStepUpdate.Data == null)
-                throw new ArgumentNullException(nameof(sharedStepUpdate.Data), "Property is required for class SharedStepUpdate.");
+                throw new JsonException("Cannot write null property SharedStepUpdate.Data to non-nullable JSON property 'data'.");
 
             if (sharedStepUpdate.StepsOption.IsSet && sharedStepUpdate.Steps == null)
-                throw new ArgumentNullException(nameof(sharedStepUpdate.Steps), "Property is required for class SharedStepUpdate.");
+                throw new JsonException("Cannot write null property SharedStepUpdate.Steps to non-nullable JSON property 'steps'.");
 
             writer.WriteString("title", sharedStepUpdate.Title);
 

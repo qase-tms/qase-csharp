@@ -59,7 +59,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -72,7 +72,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Configurations
@@ -85,7 +85,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Configurations
         /// </summary>
         [JsonPropertyName("configurations")]
-        public List<ModelConfiguration>? Configurations { get { return this.ConfigurationsOption; } set { this.ConfigurationsOption = new Option<List<ModelConfiguration>?>(value); } }
+        public List<ModelConfiguration>? Configurations { get { return this.ConfigurationsOption.Value; } set { this.ConfigurationsOption = new Option<List<ModelConfiguration>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -114,7 +114,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -123,8 +123,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ConfigurationGroup" />
     /// </summary>
-    public class ConfigurationGroupJsonConverter : JsonConverter<ConfigurationGroup>
+    public partial class ConfigurationGroupJsonConverter : JsonConverter<ConfigurationGroup>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConfigurationGroupJsonConverter" /> class.
+        /// </summary>
+        public ConfigurationGroupJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ConfigurationGroup" />
         /// </summary>
@@ -177,13 +187,13 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class ConfigurationGroup.");
+                throw new JsonException("Property is not nullable for class ConfigurationGroup: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ConfigurationGroup.");
+                throw new JsonException("Property is not nullable for class ConfigurationGroup: title.");
 
             if (configurations.IsSet && configurations.Value == null)
-                throw new ArgumentNullException(nameof(configurations), "Property is not nullable for class ConfigurationGroup.");
+                throw new JsonException("Property is not nullable for class ConfigurationGroup: configurations.");
 
             return new ConfigurationGroup(id, title, configurations);
         }
@@ -194,7 +204,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="configurationGroup"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ConfigurationGroup configurationGroup, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -209,14 +218,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="configurationGroup"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ConfigurationGroup configurationGroup, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (configurationGroup.IdOption.IsSet && configurationGroup.Id == null)
+                throw new JsonException("Cannot write null property ConfigurationGroup.Id to non-nullable JSON property 'id'.");
+
             if (configurationGroup.TitleOption.IsSet && configurationGroup.Title == null)
-                throw new ArgumentNullException(nameof(configurationGroup.Title), "Property is required for class ConfigurationGroup.");
+                throw new JsonException("Cannot write null property ConfigurationGroup.Title to non-nullable JSON property 'title'.");
 
             if (configurationGroup.ConfigurationsOption.IsSet && configurationGroup.Configurations == null)
-                throw new ArgumentNullException(nameof(configurationGroup.Configurations), "Property is required for class ConfigurationGroup.");
+                throw new JsonException("Cannot write null property ConfigurationGroup.Configurations to non-nullable JSON property 'configurations'.");
 
             if (configurationGroup.IdOption.IsSet)
                 writer.WriteNumber("id", configurationGroup.IdOption.Value!.Value);

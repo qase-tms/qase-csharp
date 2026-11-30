@@ -71,7 +71,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Hash
         /// </summary>
         [JsonPropertyName("hash")]
-        public string? Hash { get { return this.HashOption; } set { this.HashOption = new Option<string?>(value); } }
+        public string? Hash { get { return this.HashOption.Value; } set { this.HashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ExpectedResult
@@ -84,7 +84,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ExpectedResult
         /// </summary>
         [JsonPropertyName("expected_result")]
-        public string? ExpectedResult { get { return this.ExpectedResultOption; } set { this.ExpectedResultOption = new Option<string?>(value); } }
+        public string? ExpectedResult { get { return this.ExpectedResultOption.Value; } set { this.ExpectedResultOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Data
@@ -97,7 +97,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Data
         /// </summary>
         [JsonPropertyName("data")]
-        public string? Data { get { return this.DataOption; } set { this.DataOption = new Option<string?>(value); } }
+        public string? Data { get { return this.DataOption.Value; } set { this.DataOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -111,7 +111,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>A list of Attachment hashes.</value>
         [JsonPropertyName("attachments")]
-        public List<string>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
+        public List<string>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -125,7 +125,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Nested steps will be here. The same structure is used for them.</value>
         [JsonPropertyName("steps")]
-        public List<Object>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<Object>?>(value); } }
+        public List<Object>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<Object>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -157,7 +157,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -166,8 +166,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedStepContentCreate" />
     /// </summary>
-    public class SharedStepContentCreateJsonConverter : JsonConverter<SharedStepContentCreate>
+    public partial class SharedStepContentCreateJsonConverter : JsonConverter<SharedStepContentCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharedStepContentCreateJsonConverter" /> class.
+        /// </summary>
+        public SharedStepContentCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SharedStepContentCreate" />
         /// </summary>
@@ -232,25 +242,25 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!action.IsSet)
-                throw new ArgumentException("Property is required for class SharedStepContentCreate.", nameof(action));
+                throw new JsonException("Property is required for class SharedStepContentCreate: action.");
 
             if (action.IsSet && action.Value == null)
-                throw new ArgumentNullException(nameof(action), "Property is not nullable for class SharedStepContentCreate.");
+                throw new JsonException("Property is not nullable for class SharedStepContentCreate: action.");
 
             if (hash.IsSet && hash.Value == null)
-                throw new ArgumentNullException(nameof(hash), "Property is not nullable for class SharedStepContentCreate.");
+                throw new JsonException("Property is not nullable for class SharedStepContentCreate: hash.");
 
             if (expectedResult.IsSet && expectedResult.Value == null)
-                throw new ArgumentNullException(nameof(expectedResult), "Property is not nullable for class SharedStepContentCreate.");
+                throw new JsonException("Property is not nullable for class SharedStepContentCreate: expected_result.");
 
             if (data.IsSet && data.Value == null)
-                throw new ArgumentNullException(nameof(data), "Property is not nullable for class SharedStepContentCreate.");
+                throw new JsonException("Property is not nullable for class SharedStepContentCreate: data.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class SharedStepContentCreate.");
+                throw new JsonException("Property is not nullable for class SharedStepContentCreate: attachments.");
 
             if (steps.IsSet && steps.Value == null)
-                throw new ArgumentNullException(nameof(steps), "Property is not nullable for class SharedStepContentCreate.");
+                throw new JsonException("Property is not nullable for class SharedStepContentCreate: steps.");
 
             return new SharedStepContentCreate(action.Value!, hash, expectedResult, data, attachments, steps);
         }
@@ -261,7 +271,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStepContentCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedStepContentCreate sharedStepContentCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -276,26 +285,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStepContentCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedStepContentCreate sharedStepContentCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (sharedStepContentCreate.Action == null)
-                throw new ArgumentNullException(nameof(sharedStepContentCreate.Action), "Property is required for class SharedStepContentCreate.");
-
             if (sharedStepContentCreate.HashOption.IsSet && sharedStepContentCreate.Hash == null)
-                throw new ArgumentNullException(nameof(sharedStepContentCreate.Hash), "Property is required for class SharedStepContentCreate.");
+                throw new JsonException("Cannot write null property SharedStepContentCreate.Hash to non-nullable JSON property 'hash'.");
 
             if (sharedStepContentCreate.ExpectedResultOption.IsSet && sharedStepContentCreate.ExpectedResult == null)
-                throw new ArgumentNullException(nameof(sharedStepContentCreate.ExpectedResult), "Property is required for class SharedStepContentCreate.");
+                throw new JsonException("Cannot write null property SharedStepContentCreate.ExpectedResult to non-nullable JSON property 'expected_result'.");
 
             if (sharedStepContentCreate.DataOption.IsSet && sharedStepContentCreate.Data == null)
-                throw new ArgumentNullException(nameof(sharedStepContentCreate.Data), "Property is required for class SharedStepContentCreate.");
+                throw new JsonException("Cannot write null property SharedStepContentCreate.Data to non-nullable JSON property 'data'.");
 
             if (sharedStepContentCreate.AttachmentsOption.IsSet && sharedStepContentCreate.Attachments == null)
-                throw new ArgumentNullException(nameof(sharedStepContentCreate.Attachments), "Property is required for class SharedStepContentCreate.");
+                throw new JsonException("Cannot write null property SharedStepContentCreate.Attachments to non-nullable JSON property 'attachments'.");
 
             if (sharedStepContentCreate.StepsOption.IsSet && sharedStepContentCreate.Steps == null)
-                throw new ArgumentNullException(nameof(sharedStepContentCreate.Steps), "Property is required for class SharedStepContentCreate.");
+                throw new JsonException("Cannot write null property SharedStepContentCreate.Steps to non-nullable JSON property 'steps'.");
 
             writer.WriteString("action", sharedStepContentCreate.Action);
 

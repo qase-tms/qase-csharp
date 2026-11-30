@@ -175,6 +175,8 @@ namespace Qase.ApiClient.V1.Client
                 return ReviewProposedCase.StepsTypeEnumToJsonValue(reviewProposedCaseStepsTypeEnum);
             if (obj is ReviewReviewersInner.StatusEnum reviewReviewersInnerStatusEnum)
                 return ReviewReviewersInner.StatusEnumToJsonValue(reviewReviewersInnerStatusEnum);
+            if (obj is RunCompleteResponseAllOfResult.CompletionEnum runCompleteResponseAllOfResultCompletionEnum)
+                return RunCompleteResponseAllOfResult.CompletionEnumToJsonValue(runCompleteResponseAllOfResultCompletionEnum);
             if (obj is RunCreateCloudRunConfig.BrowserEnum runCreateCloudRunConfigBrowserEnum)
                 return RunCreateCloudRunConfig.BrowserEnumToJsonValue(runCreateCloudRunConfigBrowserEnum);
             if (obj is RunExternalIssues.TypeEnum runExternalIssuesTypeEnum)
@@ -382,12 +384,49 @@ namespace Qase.ApiClient.V1.Client
                     utf8JsonReader.Read();
 
                     if (localVarJsonPropertyName != null && localVarJsonPropertyName.Equals(discriminator))
-                        return utf8JsonReader.GetString();
+                        return GetDiscriminatorValue(utf8JsonReader, discriminator);
                 }
             }
 
             throw new JsonException("The specified discriminator was not found.");
         }
+
+        internal static string? GetDiscriminatorValue(Utf8JsonReader utf8JsonReader, string discriminator)
+        {
+            if (utf8JsonReader.TokenType != JsonTokenType.String)
+                throw new JsonException($"The discriminator property '{discriminator}' must contain a JSON string, but found {utf8JsonReader.TokenType}.");
+
+            return utf8JsonReader.GetString();
+        }
+
+        /// <summary>
+        /// Determines if the provided header is a content header
+        /// </summary>
+        /// <param name="header">The header to check</param>
+        /// <returns>True if a content header; False otherwise</returns>
+        public static bool IsContentHeader(string header)
+        {
+            return ContentHeaders.Contains(header.ToLowerInvariant());
+        }
+
+        /// <summary>
+        /// The collection of content headers as per
+        /// https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httpcontent.headers
+        /// </summary>
+        private static readonly string[] ContentHeaders = new String[] 
+        {
+            "allow",
+            "content-encoding",
+            "content-disposition",
+            "content-language",
+            "content-length",
+            "content-location",
+            "content-md5",
+            "content-range",
+            "content-type",
+            "expires",
+            "last-modified"
+        };
 
         /// <summary>
         /// The base path of the API

@@ -75,12 +75,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -90,8 +90,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ConfigurationGroupCreate" />
     /// </summary>
-    public class ConfigurationGroupCreateJsonConverter : JsonConverter<ConfigurationGroupCreate>
+    public partial class ConfigurationGroupCreateJsonConverter : JsonConverter<ConfigurationGroupCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConfigurationGroupCreateJsonConverter" /> class.
+        /// </summary>
+        public ConfigurationGroupCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ConfigurationGroupCreate" />
         /// </summary>
@@ -136,10 +146,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class ConfigurationGroupCreate.", nameof(title));
+                throw new JsonException("Property is required for class ConfigurationGroupCreate: title.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ConfigurationGroupCreate.");
+                throw new JsonException("Property is not nullable for class ConfigurationGroupCreate: title.");
 
             return new ConfigurationGroupCreate(title.Value!);
         }
@@ -150,7 +160,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="configurationGroupCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ConfigurationGroupCreate configurationGroupCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -165,12 +174,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="configurationGroupCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ConfigurationGroupCreate configurationGroupCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (configurationGroupCreate.Title == null)
-                throw new ArgumentNullException(nameof(configurationGroupCreate.Title), "Property is required for class ConfigurationGroupCreate.");
-
             writer.WriteString("title", configurationGroupCreate.Title);
         }
     }

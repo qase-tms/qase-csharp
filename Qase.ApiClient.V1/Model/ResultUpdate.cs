@@ -175,7 +175,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public StatusEnum? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
+        public StatusEnum? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
 
         /// <summary>
         /// Used to track the state of TimeMs
@@ -188,7 +188,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets TimeMs
         /// </summary>
         [JsonPropertyName("time_ms")]
-        public long? TimeMs { get { return this.TimeMsOption; } set { this.TimeMsOption = new Option<long?>(value); } }
+        public long? TimeMs { get { return this.TimeMsOption.Value; } set { this.TimeMsOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Defect
@@ -201,7 +201,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Defect
         /// </summary>
         [JsonPropertyName("defect")]
-        public bool? Defect { get { return this.DefectOption; } set { this.DefectOption = new Option<bool?>(value); } }
+        public bool? Defect { get { return this.DefectOption.Value; } set { this.DefectOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -214,7 +214,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<string>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
+        public List<string>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Stacktrace
@@ -227,7 +227,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Stacktrace
         /// </summary>
         [JsonPropertyName("stacktrace")]
-        public string? Stacktrace { get { return this.StacktraceOption; } set { this.StacktraceOption = new Option<string?>(value); } }
+        public string? Stacktrace { get { return this.StacktraceOption.Value; } set { this.StacktraceOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Comment
@@ -240,7 +240,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Comment
         /// </summary>
         [JsonPropertyName("comment")]
-        public string? Comment { get { return this.CommentOption; } set { this.CommentOption = new Option<string?>(value); } }
+        public string? Comment { get { return this.CommentOption.Value; } set { this.CommentOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -253,7 +253,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Steps
         /// </summary>
         [JsonPropertyName("steps")]
-        public List<TestStepResultCreate>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<TestStepResultCreate>?>(value); } }
+        public List<TestStepResultCreate>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<TestStepResultCreate>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -286,18 +286,18 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // TimeMs (long) maximum
             if (this.TimeMsOption.IsSet && this.TimeMsOption.Value > (long)31536000000)
             {
-                yield return new ValidationResult("Invalid value for TimeMs, must be a value less than or equal to 31536000000.", new [] { "TimeMs" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeMs, must be a value less than or equal to 31536000000.", new [] { "TimeMs" });
             }
 
             // TimeMs (long) minimum
             if (this.TimeMsOption.IsSet && this.TimeMsOption.Value < (long)0)
             {
-                yield return new ValidationResult("Invalid value for TimeMs, must be a value greater than or equal to 0.", new [] { "TimeMs" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeMs, must be a value greater than or equal to 0.", new [] { "TimeMs" });
             }
 
             yield break;
@@ -307,8 +307,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultUpdate" />
     /// </summary>
-    public class ResultUpdateJsonConverter : JsonConverter<ResultUpdate>
+    public partial class ResultUpdateJsonConverter : JsonConverter<ResultUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultUpdateJsonConverter" /> class.
+        /// </summary>
+        public ResultUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultUpdate" />
         /// </summary>
@@ -352,7 +362,12 @@ namespace Qase.ApiClient.V1.Model
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<ResultUpdate.StatusEnum?>(ResultUpdate.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                ResultUpdate.StatusEnum? statusValue = ResultUpdate.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<ResultUpdate.StatusEnum?>(statusValue);
+                            }
                             break;
                         case "time_ms":
                             timeMs = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
@@ -379,7 +394,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class ResultUpdate.");
+                throw new JsonException("Property is not nullable for class ResultUpdate: status.");
 
             return new ResultUpdate(status, timeMs, defect, attachments, stacktrace, comment, steps);
         }
@@ -390,7 +405,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultUpdate resultUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -405,11 +419,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultUpdate resultUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
-            var statusRawValue = ResultUpdate.StatusEnumToJsonValue(resultUpdate.StatusOption.Value!.Value);
-            writer.WriteString("status", statusRawValue);
+            if (resultUpdate.StatusOption.IsSet && resultUpdate.Status == null)
+                throw new JsonException("Cannot write null property ResultUpdate.Status to non-nullable JSON property 'status'.");
+
+            if (resultUpdate.StatusOption.IsSet)
+            {
+                var statusRawValue = ResultUpdate.StatusEnumToJsonValue(resultUpdate.StatusOption.Value!.Value);
+                writer.WriteString("status", statusRawValue);
+            }
             if (resultUpdate.TimeMsOption.IsSet)
                 if (resultUpdate.TimeMsOption.Value != null)
                     writer.WriteNumber("time_ms", resultUpdate.TimeMsOption.Value!.Value);

@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Suite
         /// </summary>
         [JsonPropertyName("suite")]
-        public RelationSuite? Suite { get { return this.SuiteOption; } set { this.SuiteOption = new Option<RelationSuite?>(value); } }
+        public RelationSuite? Suite { get { return this.SuiteOption.Value; } set { this.SuiteOption = new Option<RelationSuite?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultRelations" />
     /// </summary>
-    public class ResultRelationsJsonConverter : JsonConverter<ResultRelations>
+    public partial class ResultRelationsJsonConverter : JsonConverter<ResultRelations>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultRelationsJsonConverter" /> class.
+        /// </summary>
+        public ResultRelationsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultRelations" />
         /// </summary>
@@ -145,7 +155,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultRelations"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultRelations resultRelations, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -160,7 +169,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultRelations"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultRelations resultRelations, JsonSerializerOptions jsonSerializerOptions)
         {
             if (resultRelations.SuiteOption.IsSet)

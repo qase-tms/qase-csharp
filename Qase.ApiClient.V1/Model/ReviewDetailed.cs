@@ -141,7 +141,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>&#x60;create&#x60; — the review proposes a new test case; &#x60;edit&#x60; — the review proposes changes to an existing test case.</value>
         [JsonPropertyName("type")]
-        public TypeEnum? Type { get { return this.TypeOption; } set { this.TypeOption = new Option<TypeEnum?>(value); } }
+        public TypeEnum? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<TypeEnum?>(value); } }
 
         /// <summary>
         /// Defines Status
@@ -234,7 +234,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public StatusEnum? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
+        public StatusEnum? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
 
         /// <summary>
         /// Used to track the state of Id
@@ -248,7 +248,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Review ID, unique within the project.</value>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -261,7 +261,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of CaseId
@@ -275,7 +275,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>ID of the reviewed test case. Null for new-case draft reviews.</value>
         [JsonPropertyName("case_id")]
-        public long? CaseId { get { return this.CaseIdOption; } set { this.CaseIdOption = new Option<long?>(value); } }
+        public long? CaseId { get { return this.CaseIdOption.Value; } set { this.CaseIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of AuthorUuid
@@ -289,7 +289,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Author UUID of the review creator (see &#x60;GET /author&#x60;).</value>
         [JsonPropertyName("author_uuid")]
-        public Guid? AuthorUuid { get { return this.AuthorUuidOption; } set { this.AuthorUuidOption = new Option<Guid?>(value); } }
+        public Guid? AuthorUuid { get { return this.AuthorUuidOption.Value; } set { this.AuthorUuidOption = new Option<Guid?>(value); } }
 
         /// <summary>
         /// Used to track the state of Reviewers
@@ -302,7 +302,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Reviewers
         /// </summary>
         [JsonPropertyName("reviewers")]
-        public List<ReviewReviewersInner>? Reviewers { get { return this.ReviewersOption; } set { this.ReviewersOption = new Option<List<ReviewReviewersInner>?>(value); } }
+        public List<ReviewReviewersInner>? Reviewers { get { return this.ReviewersOption.Value; } set { this.ReviewersOption = new Option<List<ReviewReviewersInner>?>(value); } }
 
         /// <summary>
         /// Used to track the state of CreatedAt
@@ -316,7 +316,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("created_at")]
-        public DateTime? CreatedAt { get { return this.CreatedAtOption; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? CreatedAt { get { return this.CreatedAtOption.Value; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of UpdatedAt
@@ -330,7 +330,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("updated_at")]
-        public DateTime? UpdatedAt { get { return this.UpdatedAtOption; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? UpdatedAt { get { return this.UpdatedAtOption.Value; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of ProposedCase
@@ -344,7 +344,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>The proposed test case state. Merging the review applies it to the test case.</value>
         [JsonPropertyName("proposed_case")]
-        public Object? ProposedCase { get { return this.ProposedCaseOption; } set { this.ProposedCaseOption = new Option<Object?>(value); } }
+        public Object? ProposedCase { get { return this.ProposedCaseOption.Value; } set { this.ProposedCaseOption = new Option<Object?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -380,7 +380,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -389,17 +389,17 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ReviewDetailed" />
     /// </summary>
-    public class ReviewDetailedJsonConverter : JsonConverter<ReviewDetailed>
+    public partial class ReviewDetailedJsonConverter : JsonConverter<ReviewDetailed>
     {
-        /// <summary>
-        /// The format to use to serialize CreatedAt
-        /// </summary>
-        public static string CreatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        partial void OnCreated();
 
         /// <summary>
-        /// The format to use to serialize UpdatedAt
+        /// Initializes a new instance of the <see cref="ReviewDetailedJsonConverter" /> class.
         /// </summary>
-        public static string UpdatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        public ReviewDetailedJsonConverter()
+        {
+            OnCreated();
+        }
 
         /// <summary>
         /// Deserializes json to <see cref="ReviewDetailed" />
@@ -453,12 +453,22 @@ namespace Qase.ApiClient.V1.Model
                         case "type":
                             string? typeRawValue = utf8JsonReader.GetString();
                             if (typeRawValue != null)
-                                type = new Option<ReviewDetailed.TypeEnum?>(ReviewDetailed.TypeEnumFromStringOrDefault(typeRawValue));
+                            {
+                                ReviewDetailed.TypeEnum? typeValue = ReviewDetailed.TypeEnumFromStringOrDefault(typeRawValue);
+                                if (typeValue == null)
+                                    throw new JsonException();
+                                type = new Option<ReviewDetailed.TypeEnum?>(typeValue);
+                            }
                             break;
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<ReviewDetailed.StatusEnum?>(ReviewDetailed.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                ReviewDetailed.StatusEnum? statusValue = ReviewDetailed.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<ReviewDetailed.StatusEnum?>(statusValue);
+                            }
                             break;
                         case "case_id":
                             caseId = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
@@ -485,22 +495,22 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class ReviewDetailed.");
+                throw new JsonException("Property is not nullable for class ReviewDetailed: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ReviewDetailed.");
+                throw new JsonException("Property is not nullable for class ReviewDetailed: title.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class ReviewDetailed.");
+                throw new JsonException("Property is not nullable for class ReviewDetailed: type.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class ReviewDetailed.");
+                throw new JsonException("Property is not nullable for class ReviewDetailed: status.");
 
             if (reviewers.IsSet && reviewers.Value == null)
-                throw new ArgumentNullException(nameof(reviewers), "Property is not nullable for class ReviewDetailed.");
+                throw new JsonException("Property is not nullable for class ReviewDetailed: reviewers.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class ReviewDetailed.");
+                throw new JsonException("Property is not nullable for class ReviewDetailed: created_at.");
 
             return new ReviewDetailed(id, title, type, status, caseId, authorUuid, reviewers, createdAt, updatedAt, proposedCase);
         }
@@ -511,7 +521,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewDetailed"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ReviewDetailed reviewDetailed, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -526,14 +535,25 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewDetailed"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ReviewDetailed reviewDetailed, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (reviewDetailed.IdOption.IsSet && reviewDetailed.Id == null)
+                throw new JsonException("Cannot write null property ReviewDetailed.Id to non-nullable JSON property 'id'.");
+
             if (reviewDetailed.TitleOption.IsSet && reviewDetailed.Title == null)
-                throw new ArgumentNullException(nameof(reviewDetailed.Title), "Property is required for class ReviewDetailed.");
+                throw new JsonException("Cannot write null property ReviewDetailed.Title to non-nullable JSON property 'title'.");
+
+            if (reviewDetailed.TypeOption.IsSet && reviewDetailed.Type == null)
+                throw new JsonException("Cannot write null property ReviewDetailed.Type to non-nullable JSON property 'type'.");
+
+            if (reviewDetailed.StatusOption.IsSet && reviewDetailed.Status == null)
+                throw new JsonException("Cannot write null property ReviewDetailed.Status to non-nullable JSON property 'status'.");
 
             if (reviewDetailed.ReviewersOption.IsSet && reviewDetailed.Reviewers == null)
-                throw new ArgumentNullException(nameof(reviewDetailed.Reviewers), "Property is required for class ReviewDetailed.");
+                throw new JsonException("Cannot write null property ReviewDetailed.Reviewers to non-nullable JSON property 'reviewers'.");
+
+            if (reviewDetailed.CreatedAtOption.IsSet && reviewDetailed.CreatedAt == null)
+                throw new JsonException("Cannot write null property ReviewDetailed.CreatedAt to non-nullable JSON property 'created_at'.");
 
             if (reviewDetailed.IdOption.IsSet)
                 writer.WriteNumber("id", reviewDetailed.IdOption.Value!.Value);
@@ -541,10 +561,16 @@ namespace Qase.ApiClient.V1.Model
             if (reviewDetailed.TitleOption.IsSet)
                 writer.WriteString("title", reviewDetailed.Title);
 
-            var typeRawValue = ReviewDetailed.TypeEnumToJsonValue(reviewDetailed.TypeOption.Value!.Value);
-            writer.WriteString("type", typeRawValue);
-            var statusRawValue = ReviewDetailed.StatusEnumToJsonValue(reviewDetailed.StatusOption.Value!.Value);
-            writer.WriteString("status", statusRawValue);
+            if (reviewDetailed.TypeOption.IsSet)
+            {
+                var typeRawValue = ReviewDetailed.TypeEnumToJsonValue(reviewDetailed.TypeOption.Value!.Value);
+                writer.WriteString("type", typeRawValue);
+            }
+            if (reviewDetailed.StatusOption.IsSet)
+            {
+                var statusRawValue = ReviewDetailed.StatusEnumToJsonValue(reviewDetailed.StatusOption.Value!.Value);
+                writer.WriteString("status", statusRawValue);
+            }
             if (reviewDetailed.CaseIdOption.IsSet)
                 if (reviewDetailed.CaseIdOption.Value != null)
                     writer.WriteNumber("case_id", reviewDetailed.CaseIdOption.Value!.Value);
@@ -563,11 +589,17 @@ namespace Qase.ApiClient.V1.Model
                 JsonSerializer.Serialize(writer, reviewDetailed.Reviewers, jsonSerializerOptions);
             }
             if (reviewDetailed.CreatedAtOption.IsSet)
-                writer.WriteString("created_at", reviewDetailed.CreatedAtOption.Value!.Value.ToString(CreatedAtFormat));
+            {
+                writer.WritePropertyName("created_at");
+                JsonSerializer.Serialize(writer, reviewDetailed.CreatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (reviewDetailed.UpdatedAtOption.IsSet)
                 if (reviewDetailed.UpdatedAtOption.Value != null)
-                    writer.WriteString("updated_at", reviewDetailed.UpdatedAtOption.Value!.Value.ToString(UpdatedAtFormat));
+                {
+                    writer.WritePropertyName("updated_at");
+                    JsonSerializer.Serialize(writer, reviewDetailed.UpdatedAtOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("updated_at");
 

@@ -59,7 +59,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -72,7 +72,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Cases
@@ -85,7 +85,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Cases
         /// </summary>
         [JsonPropertyName("cases")]
-        public List<long>? Cases { get { return this.CasesOption; } set { this.CasesOption = new Option<List<long>?>(value); } }
+        public List<long>? Cases { get { return this.CasesOption.Value; } set { this.CasesOption = new Option<List<long>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -114,12 +114,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -129,8 +129,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="PlanUpdate" />
     /// </summary>
-    public class PlanUpdateJsonConverter : JsonConverter<PlanUpdate>
+    public partial class PlanUpdateJsonConverter : JsonConverter<PlanUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PlanUpdateJsonConverter" /> class.
+        /// </summary>
+        public PlanUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="PlanUpdate" />
         /// </summary>
@@ -183,10 +193,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class PlanUpdate.");
+                throw new JsonException("Property is not nullable for class PlanUpdate: title.");
 
             if (cases.IsSet && cases.Value == null)
-                throw new ArgumentNullException(nameof(cases), "Property is not nullable for class PlanUpdate.");
+                throw new JsonException("Property is not nullable for class PlanUpdate: cases.");
 
             return new PlanUpdate(title, description, cases);
         }
@@ -197,7 +207,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, PlanUpdate planUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -212,14 +221,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, PlanUpdate planUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             if (planUpdate.TitleOption.IsSet && planUpdate.Title == null)
-                throw new ArgumentNullException(nameof(planUpdate.Title), "Property is required for class PlanUpdate.");
+                throw new JsonException("Cannot write null property PlanUpdate.Title to non-nullable JSON property 'title'.");
 
             if (planUpdate.CasesOption.IsSet && planUpdate.Cases == null)
-                throw new ArgumentNullException(nameof(planUpdate.Cases), "Property is required for class PlanUpdate.");
+                throw new JsonException("Cannot write null property PlanUpdate.Cases to non-nullable JSON property 'cases'.");
 
             if (planUpdate.TitleOption.IsSet)
                 writer.WriteString("title", planUpdate.Title);

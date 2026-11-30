@@ -60,7 +60,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>ID of the created review. Null when the item failed.</value>
         [JsonPropertyName("review_id")]
-        public long? ReviewId { get { return this.ReviewIdOption; } set { this.ReviewIdOption = new Option<long?>(value); } }
+        public long? ReviewId { get { return this.ReviewIdOption.Value; } set { this.ReviewIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of CaseId
@@ -74,7 +74,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>The &#x60;case_id&#x60; submitted with the item, echoed back for correlation. Null for new-case draft reviews.</value>
         [JsonPropertyName("case_id")]
-        public long? CaseId { get { return this.CaseIdOption; } set { this.CaseIdOption = new Option<long?>(value); } }
+        public long? CaseId { get { return this.CaseIdOption.Value; } set { this.CaseIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Error
@@ -88,7 +88,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Failure reason. Null when the item was created.</value>
         [JsonPropertyName("error")]
-        public string? Error { get { return this.ErrorOption; } set { this.ErrorOption = new Option<string?>(value); } }
+        public string? Error { get { return this.ErrorOption.Value; } set { this.ErrorOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -117,7 +117,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -126,8 +126,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ReviewBulkResponseAllOfResultItems" />
     /// </summary>
-    public class ReviewBulkResponseAllOfResultItemsJsonConverter : JsonConverter<ReviewBulkResponseAllOfResultItems>
+    public partial class ReviewBulkResponseAllOfResultItemsJsonConverter : JsonConverter<ReviewBulkResponseAllOfResultItems>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReviewBulkResponseAllOfResultItemsJsonConverter" /> class.
+        /// </summary>
+        public ReviewBulkResponseAllOfResultItemsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ReviewBulkResponseAllOfResultItems" />
         /// </summary>
@@ -188,7 +198,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewBulkResponseAllOfResultItems"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ReviewBulkResponseAllOfResultItems reviewBulkResponseAllOfResultItems, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -203,7 +212,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewBulkResponseAllOfResultItems"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ReviewBulkResponseAllOfResultItems reviewBulkResponseAllOfResultItems, JsonSerializerOptions jsonSerializerOptions)
         {
             if (reviewBulkResponseAllOfResultItems.ReviewIdOption.IsSet)

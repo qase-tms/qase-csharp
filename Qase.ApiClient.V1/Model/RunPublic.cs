@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -84,8 +84,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunPublic" />
     /// </summary>
-    public class RunPublicJsonConverter : JsonConverter<RunPublic>
+    public partial class RunPublicJsonConverter : JsonConverter<RunPublic>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunPublicJsonConverter" /> class.
+        /// </summary>
+        public RunPublicJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunPublic" />
         /// </summary>
@@ -130,10 +140,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!status.IsSet)
-                throw new ArgumentException("Property is required for class RunPublic.", nameof(status));
+                throw new JsonException("Property is required for class RunPublic: status.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class RunPublic.");
+                throw new JsonException("Property is not nullable for class RunPublic: status.");
 
             return new RunPublic(status.Value!.Value!);
         }
@@ -144,7 +154,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runPublic"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunPublic runPublic, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -159,7 +168,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runPublic"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunPublic runPublic, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteBoolean("status", runPublic.Status);

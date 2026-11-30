@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public Bulk200ResponseAllOfResult? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<Bulk200ResponseAllOfResult?>(value); } }
+        public Bulk200ResponseAllOfResult? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<Bulk200ResponseAllOfResult?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="Bulk200Response" />
     /// </summary>
-    public class Bulk200ResponseJsonConverter : JsonConverter<Bulk200Response>
+    public partial class Bulk200ResponseJsonConverter : JsonConverter<Bulk200Response>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Bulk200ResponseJsonConverter" /> class.
+        /// </summary>
+        public Bulk200ResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="Bulk200Response" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class Bulk200Response.");
+                throw new JsonException("Property is not nullable for class Bulk200Response: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class Bulk200Response.");
+                throw new JsonException("Property is not nullable for class Bulk200Response: result.");
 
             return new Bulk200Response(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="bulk200Response"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, Bulk200Response bulk200Response, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="bulk200Response"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, Bulk200Response bulk200Response, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (bulk200Response.StatusOption.IsSet && bulk200Response.Status == null)
+                throw new JsonException("Cannot write null property Bulk200Response.Status to non-nullable JSON property 'status'.");
+
             if (bulk200Response.ResultOption.IsSet && bulk200Response.Result == null)
-                throw new ArgumentNullException(nameof(bulk200Response.Result), "Property is required for class Bulk200Response.");
+                throw new JsonException("Cannot write null property Bulk200Response.Result to non-nullable JSON property 'result'.");
 
             if (bulk200Response.StatusOption.IsSet)
                 writer.WriteBoolean("status", bulk200Response.StatusOption.Value!.Value);

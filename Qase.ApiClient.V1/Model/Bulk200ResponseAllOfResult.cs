@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Ids
         /// </summary>
         [JsonPropertyName("ids")]
-        public List<int>? Ids { get { return this.IdsOption; } set { this.IdsOption = new Option<List<int>?>(value); } }
+        public List<int>? Ids { get { return this.IdsOption.Value; } set { this.IdsOption = new Option<List<int>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="Bulk200ResponseAllOfResult" />
     /// </summary>
-    public class Bulk200ResponseAllOfResultJsonConverter : JsonConverter<Bulk200ResponseAllOfResult>
+    public partial class Bulk200ResponseAllOfResultJsonConverter : JsonConverter<Bulk200ResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Bulk200ResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public Bulk200ResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="Bulk200ResponseAllOfResult" />
         /// </summary>
@@ -137,7 +147,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (ids.IsSet && ids.Value == null)
-                throw new ArgumentNullException(nameof(ids), "Property is not nullable for class Bulk200ResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class Bulk200ResponseAllOfResult: ids.");
 
             return new Bulk200ResponseAllOfResult(ids);
         }
@@ -148,7 +158,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="bulk200ResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, Bulk200ResponseAllOfResult bulk200ResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -163,11 +172,10 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="bulk200ResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, Bulk200ResponseAllOfResult bulk200ResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             if (bulk200ResponseAllOfResult.IdsOption.IsSet && bulk200ResponseAllOfResult.Ids == null)
-                throw new ArgumentNullException(nameof(bulk200ResponseAllOfResult.Ids), "Property is required for class Bulk200ResponseAllOfResult.");
+                throw new JsonException("Cannot write null property Bulk200ResponseAllOfResult.Ids to non-nullable JSON property 'ids'.");
 
             if (bulk200ResponseAllOfResult.IdsOption.IsSet)
             {

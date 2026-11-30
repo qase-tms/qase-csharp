@@ -72,7 +72,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("hash")]
         [Obsolete]
-        public string? Hash { get { return this.HashOption; } set { this.HashOption = new Option<string?>(value); } }
+        public string? Hash { get { return this.HashOption.Value; } set { this.HashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of SharedStepHash
@@ -85,7 +85,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets SharedStepHash
         /// </summary>
         [JsonPropertyName("shared_step_hash")]
-        public string? SharedStepHash { get { return this.SharedStepHashOption; } set { this.SharedStepHashOption = new Option<string?>(value); } }
+        public string? SharedStepHash { get { return this.SharedStepHashOption.Value; } set { this.SharedStepHashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of SharedStepNestedHash
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets SharedStepNestedHash
         /// </summary>
         [JsonPropertyName("shared_step_nested_hash")]
-        public string? SharedStepNestedHash { get { return this.SharedStepNestedHashOption; } set { this.SharedStepNestedHashOption = new Option<string?>(value); } }
+        public string? SharedStepNestedHash { get { return this.SharedStepNestedHashOption.Value; } set { this.SharedStepNestedHashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Position
@@ -112,7 +112,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("position")]
         [Obsolete]
-        public int? Position { get { return this.PositionOption; } set { this.PositionOption = new Option<int?>(value); } }
+        public int? Position { get { return this.PositionOption.Value; } set { this.PositionOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Action
@@ -125,7 +125,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Action
         /// </summary>
         [JsonPropertyName("action")]
-        public string? Action { get { return this.ActionOption; } set { this.ActionOption = new Option<string?>(value); } }
+        public string? Action { get { return this.ActionOption.Value; } set { this.ActionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ExpectedResult
@@ -138,7 +138,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ExpectedResult
         /// </summary>
         [JsonPropertyName("expected_result")]
-        public string? ExpectedResult { get { return this.ExpectedResultOption; } set { this.ExpectedResultOption = new Option<string?>(value); } }
+        public string? ExpectedResult { get { return this.ExpectedResultOption.Value; } set { this.ExpectedResultOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Data
@@ -151,7 +151,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Data
         /// </summary>
         [JsonPropertyName("data")]
-        public string? Data { get { return this.DataOption; } set { this.DataOption = new Option<string?>(value); } }
+        public string? Data { get { return this.DataOption.Value; } set { this.DataOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -164,7 +164,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<Attachment>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<Attachment>?>(value); } }
+        public List<Attachment>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<Attachment>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -178,7 +178,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Nested steps will be here. The same structure is used for them.</value>
         [JsonPropertyName("steps")]
-        public List<Object>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<Object>?>(value); } }
+        public List<Object>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<Object>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -213,7 +213,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -222,8 +222,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestStep" />
     /// </summary>
-    public class TestStepJsonConverter : JsonConverter<TestStep>
+    public partial class TestStepJsonConverter : JsonConverter<TestStep>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestStepJsonConverter" /> class.
+        /// </summary>
+        public TestStepJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestStep" />
         /// </summary>
@@ -300,19 +310,19 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (hash.IsSet && hash.Value == null)
-                throw new ArgumentNullException(nameof(hash), "Property is not nullable for class TestStep.");
+                throw new JsonException("Property is not nullable for class TestStep: hash.");
 
             if (position.IsSet && position.Value == null)
-                throw new ArgumentNullException(nameof(position), "Property is not nullable for class TestStep.");
+                throw new JsonException("Property is not nullable for class TestStep: position.");
 
             if (action.IsSet && action.Value == null)
-                throw new ArgumentNullException(nameof(action), "Property is not nullable for class TestStep.");
+                throw new JsonException("Property is not nullable for class TestStep: action.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class TestStep.");
+                throw new JsonException("Property is not nullable for class TestStep: attachments.");
 
             if (steps.IsSet && steps.Value == null)
-                throw new ArgumentNullException(nameof(steps), "Property is not nullable for class TestStep.");
+                throw new JsonException("Property is not nullable for class TestStep: steps.");
 
             return new TestStep(hash, sharedStepHash, sharedStepNestedHash, position, action, expectedResult, data, attachments, steps);
         }
@@ -323,7 +333,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testStep"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestStep testStep, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -338,20 +347,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testStep"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestStep testStep, JsonSerializerOptions jsonSerializerOptions)
         {
             if (testStep.HashOption.IsSet && testStep.Hash == null)
-                throw new ArgumentNullException(nameof(testStep.Hash), "Property is required for class TestStep.");
+                throw new JsonException("Cannot write null property TestStep.Hash to non-nullable JSON property 'hash'.");
+
+            if (testStep.PositionOption.IsSet && testStep.Position == null)
+                throw new JsonException("Cannot write null property TestStep.Position to non-nullable JSON property 'position'.");
 
             if (testStep.ActionOption.IsSet && testStep.Action == null)
-                throw new ArgumentNullException(nameof(testStep.Action), "Property is required for class TestStep.");
+                throw new JsonException("Cannot write null property TestStep.Action to non-nullable JSON property 'action'.");
 
             if (testStep.AttachmentsOption.IsSet && testStep.Attachments == null)
-                throw new ArgumentNullException(nameof(testStep.Attachments), "Property is required for class TestStep.");
+                throw new JsonException("Cannot write null property TestStep.Attachments to non-nullable JSON property 'attachments'.");
 
             if (testStep.StepsOption.IsSet && testStep.Steps == null)
-                throw new ArgumentNullException(nameof(testStep.Steps), "Property is required for class TestStep.");
+                throw new JsonException("Cannot write null property TestStep.Steps to non-nullable JSON property 'steps'.");
 
             if (testStep.HashOption.IsSet)
                 writer.WriteString("hash", testStep.Hash);

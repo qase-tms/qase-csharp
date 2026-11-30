@@ -61,7 +61,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Total
         /// </summary>
         [JsonPropertyName("total")]
-        public int? Total { get { return this.TotalOption; } set { this.TotalOption = new Option<int?>(value); } }
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Filtered
@@ -74,7 +74,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Filtered
         /// </summary>
         [JsonPropertyName("filtered")]
-        public int? Filtered { get { return this.FilteredOption; } set { this.FilteredOption = new Option<int?>(value); } }
+        public int? Filtered { get { return this.FilteredOption.Value; } set { this.FilteredOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Count
@@ -87,7 +87,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Count
         /// </summary>
         [JsonPropertyName("count")]
-        public int? Count { get { return this.CountOption; } set { this.CountOption = new Option<int?>(value); } }
+        public int? Count { get { return this.CountOption.Value; } set { this.CountOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Entities
@@ -100,7 +100,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Entities
         /// </summary>
         [JsonPropertyName("entities")]
-        public List<ModelEnvironment>? Entities { get { return this.EntitiesOption; } set { this.EntitiesOption = new Option<List<ModelEnvironment>?>(value); } }
+        public List<ModelEnvironment>? Entities { get { return this.EntitiesOption.Value; } set { this.EntitiesOption = new Option<List<ModelEnvironment>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -130,7 +130,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -139,8 +139,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="EnvironmentListResponseAllOfResult" />
     /// </summary>
-    public class EnvironmentListResponseAllOfResultJsonConverter : JsonConverter<EnvironmentListResponseAllOfResult>
+    public partial class EnvironmentListResponseAllOfResultJsonConverter : JsonConverter<EnvironmentListResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EnvironmentListResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public EnvironmentListResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="EnvironmentListResponseAllOfResult" />
         /// </summary>
@@ -197,16 +207,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class EnvironmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class EnvironmentListResponseAllOfResult: total.");
 
             if (filtered.IsSet && filtered.Value == null)
-                throw new ArgumentNullException(nameof(filtered), "Property is not nullable for class EnvironmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class EnvironmentListResponseAllOfResult: filtered.");
 
             if (count.IsSet && count.Value == null)
-                throw new ArgumentNullException(nameof(count), "Property is not nullable for class EnvironmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class EnvironmentListResponseAllOfResult: count.");
 
             if (entities.IsSet && entities.Value == null)
-                throw new ArgumentNullException(nameof(entities), "Property is not nullable for class EnvironmentListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class EnvironmentListResponseAllOfResult: entities.");
 
             return new EnvironmentListResponseAllOfResult(total, filtered, count, entities);
         }
@@ -217,7 +227,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="environmentListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, EnvironmentListResponseAllOfResult environmentListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -232,11 +241,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="environmentListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, EnvironmentListResponseAllOfResult environmentListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (environmentListResponseAllOfResult.TotalOption.IsSet && environmentListResponseAllOfResult.Total == null)
+                throw new JsonException("Cannot write null property EnvironmentListResponseAllOfResult.Total to non-nullable JSON property 'total'.");
+
+            if (environmentListResponseAllOfResult.FilteredOption.IsSet && environmentListResponseAllOfResult.Filtered == null)
+                throw new JsonException("Cannot write null property EnvironmentListResponseAllOfResult.Filtered to non-nullable JSON property 'filtered'.");
+
+            if (environmentListResponseAllOfResult.CountOption.IsSet && environmentListResponseAllOfResult.Count == null)
+                throw new JsonException("Cannot write null property EnvironmentListResponseAllOfResult.Count to non-nullable JSON property 'count'.");
+
             if (environmentListResponseAllOfResult.EntitiesOption.IsSet && environmentListResponseAllOfResult.Entities == null)
-                throw new ArgumentNullException(nameof(environmentListResponseAllOfResult.Entities), "Property is required for class EnvironmentListResponseAllOfResult.");
+                throw new JsonException("Cannot write null property EnvironmentListResponseAllOfResult.Entities to non-nullable JSON property 'entities'.");
 
             if (environmentListResponseAllOfResult.TotalOption.IsSet)
                 writer.WriteNumber("total", environmentListResponseAllOfResult.TotalOption.Value!.Value);

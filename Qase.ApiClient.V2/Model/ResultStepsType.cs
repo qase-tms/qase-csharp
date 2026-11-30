@@ -150,6 +150,9 @@ namespace Qase.ApiClient.V2.Model
         /// <returns></returns>
         public override ResultStepsType? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
         {
+            if (reader.TokenType == JsonTokenType.Null)
+                return null;
+
             string? rawValue = reader.GetString();
 
             ResultStepsType? result = rawValue == null
@@ -170,7 +173,10 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="options"></param>
         public override void Write(Utf8JsonWriter writer, ResultStepsType? resultStepsType, JsonSerializerOptions options)
         {
-            writer.WriteStringValue(resultStepsType.HasValue ? ResultStepsTypeValueConverter.ToJsonValue(resultStepsType.Value).ToString() : "null");
+            if (resultStepsType.HasValue)
+                writer.WriteStringValue(ResultStepsTypeValueConverter.ToJsonValue(resultStepsType.Value).ToString());
+            else
+                writer.WriteNullValue();
         }
     }
 }

@@ -137,7 +137,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public StatusEnum? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
+        public StatusEnum? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
 
         /// <summary>
         /// Used to track the state of AuthorUuid
@@ -151,7 +151,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Author UUID of the reviewer (see &#x60;GET /author&#x60;).</value>
         [JsonPropertyName("author_uuid")]
-        public Guid? AuthorUuid { get { return this.AuthorUuidOption; } set { this.AuthorUuidOption = new Option<Guid?>(value); } }
+        public Guid? AuthorUuid { get { return this.AuthorUuidOption.Value; } set { this.AuthorUuidOption = new Option<Guid?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -179,7 +179,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -188,8 +188,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ReviewReviewersInner" />
     /// </summary>
-    public class ReviewReviewersInnerJsonConverter : JsonConverter<ReviewReviewersInner>
+    public partial class ReviewReviewersInnerJsonConverter : JsonConverter<ReviewReviewersInner>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReviewReviewersInnerJsonConverter" /> class.
+        /// </summary>
+        public ReviewReviewersInnerJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ReviewReviewersInner" />
         /// </summary>
@@ -231,7 +241,12 @@ namespace Qase.ApiClient.V1.Model
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<ReviewReviewersInner.StatusEnum?>(ReviewReviewersInner.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                ReviewReviewersInner.StatusEnum? statusValue = ReviewReviewersInner.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<ReviewReviewersInner.StatusEnum?>(statusValue);
+                            }
                             break;
                         default:
                             break;
@@ -240,7 +255,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class ReviewReviewersInner.");
+                throw new JsonException("Property is not nullable for class ReviewReviewersInner: status.");
 
             return new ReviewReviewersInner(authorUuid, status);
         }
@@ -251,7 +266,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewReviewersInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ReviewReviewersInner reviewReviewersInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -266,17 +280,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewReviewersInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ReviewReviewersInner reviewReviewersInner, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (reviewReviewersInner.StatusOption.IsSet && reviewReviewersInner.Status == null)
+                throw new JsonException("Cannot write null property ReviewReviewersInner.Status to non-nullable JSON property 'status'.");
+
             if (reviewReviewersInner.AuthorUuidOption.IsSet)
                 if (reviewReviewersInner.AuthorUuidOption.Value != null)
                     writer.WriteString("author_uuid", reviewReviewersInner.AuthorUuidOption.Value!.Value);
                 else
                     writer.WriteNull("author_uuid");
 
-            var statusRawValue = ReviewReviewersInner.StatusEnumToJsonValue(reviewReviewersInner.StatusOption.Value!.Value);
-            writer.WriteString("status", statusRawValue);
+            if (reviewReviewersInner.StatusOption.IsSet)
+            {
+                var statusRawValue = ReviewReviewersInner.StatusEnumToJsonValue(reviewReviewersInner.StatusOption.Value!.Value);
+                writer.WriteString("status", statusRawValue);
+            }
         }
     }
 }

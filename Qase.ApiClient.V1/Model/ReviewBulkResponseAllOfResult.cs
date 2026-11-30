@@ -56,7 +56,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Per-item outcomes, in request order.</value>
         [JsonPropertyName("items")]
-        public List<ReviewBulkResponseAllOfResultItems>? Items { get { return this.ItemsOption; } set { this.ItemsOption = new Option<List<ReviewBulkResponseAllOfResultItems>?>(value); } }
+        public List<ReviewBulkResponseAllOfResultItems>? Items { get { return this.ItemsOption.Value; } set { this.ItemsOption = new Option<List<ReviewBulkResponseAllOfResultItems>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -83,7 +83,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -92,8 +92,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ReviewBulkResponseAllOfResult" />
     /// </summary>
-    public class ReviewBulkResponseAllOfResultJsonConverter : JsonConverter<ReviewBulkResponseAllOfResult>
+    public partial class ReviewBulkResponseAllOfResultJsonConverter : JsonConverter<ReviewBulkResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReviewBulkResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public ReviewBulkResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ReviewBulkResponseAllOfResult" />
         /// </summary>
@@ -138,7 +148,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (items.IsSet && items.Value == null)
-                throw new ArgumentNullException(nameof(items), "Property is not nullable for class ReviewBulkResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class ReviewBulkResponseAllOfResult: items.");
 
             return new ReviewBulkResponseAllOfResult(items);
         }
@@ -149,7 +159,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewBulkResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ReviewBulkResponseAllOfResult reviewBulkResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -164,11 +173,10 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewBulkResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ReviewBulkResponseAllOfResult reviewBulkResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             if (reviewBulkResponseAllOfResult.ItemsOption.IsSet && reviewBulkResponseAllOfResult.Items == null)
-                throw new ArgumentNullException(nameof(reviewBulkResponseAllOfResult.Items), "Property is required for class ReviewBulkResponseAllOfResult.");
+                throw new JsonException("Cannot write null property ReviewBulkResponseAllOfResult.Items to non-nullable JSON property 'items'.");
 
             if (reviewBulkResponseAllOfResult.ItemsOption.IsSet)
             {

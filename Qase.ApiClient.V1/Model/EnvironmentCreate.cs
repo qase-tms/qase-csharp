@@ -73,7 +73,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Host
@@ -86,7 +86,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Host
         /// </summary>
         [JsonPropertyName("host")]
-        public string? Host { get { return this.HostOption; } set { this.HostOption = new Option<string?>(value); } }
+        public string? Host { get { return this.HostOption.Value; } set { this.HostOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -116,18 +116,18 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             // Slug (string) maxLength
             if (this.Slug != null && this.Slug.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Slug, length must be less than 255.", new [] { "Slug" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Slug, length must be less than 255.", new [] { "Slug" });
             }
 
             yield break;
@@ -137,8 +137,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="EnvironmentCreate" />
     /// </summary>
-    public class EnvironmentCreateJsonConverter : JsonConverter<EnvironmentCreate>
+    public partial class EnvironmentCreateJsonConverter : JsonConverter<EnvironmentCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EnvironmentCreateJsonConverter" /> class.
+        /// </summary>
+        public EnvironmentCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="EnvironmentCreate" />
         /// </summary>
@@ -195,22 +205,22 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class EnvironmentCreate.", nameof(title));
+                throw new JsonException("Property is required for class EnvironmentCreate: title.");
 
             if (!slug.IsSet)
-                throw new ArgumentException("Property is required for class EnvironmentCreate.", nameof(slug));
+                throw new JsonException("Property is required for class EnvironmentCreate: slug.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class EnvironmentCreate.");
+                throw new JsonException("Property is not nullable for class EnvironmentCreate: title.");
 
             if (slug.IsSet && slug.Value == null)
-                throw new ArgumentNullException(nameof(slug), "Property is not nullable for class EnvironmentCreate.");
+                throw new JsonException("Property is not nullable for class EnvironmentCreate: slug.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class EnvironmentCreate.");
+                throw new JsonException("Property is not nullable for class EnvironmentCreate: description.");
 
             if (host.IsSet && host.Value == null)
-                throw new ArgumentNullException(nameof(host), "Property is not nullable for class EnvironmentCreate.");
+                throw new JsonException("Property is not nullable for class EnvironmentCreate: host.");
 
             return new EnvironmentCreate(title.Value!, slug.Value!, description, host);
         }
@@ -221,7 +231,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="environmentCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, EnvironmentCreate environmentCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -236,20 +245,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="environmentCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, EnvironmentCreate environmentCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (environmentCreate.Title == null)
-                throw new ArgumentNullException(nameof(environmentCreate.Title), "Property is required for class EnvironmentCreate.");
-
-            if (environmentCreate.Slug == null)
-                throw new ArgumentNullException(nameof(environmentCreate.Slug), "Property is required for class EnvironmentCreate.");
-
             if (environmentCreate.DescriptionOption.IsSet && environmentCreate.Description == null)
-                throw new ArgumentNullException(nameof(environmentCreate.Description), "Property is required for class EnvironmentCreate.");
+                throw new JsonException("Cannot write null property EnvironmentCreate.Description to non-nullable JSON property 'description'.");
 
             if (environmentCreate.HostOption.IsSet && environmentCreate.Host == null)
-                throw new ArgumentNullException(nameof(environmentCreate.Host), "Property is required for class EnvironmentCreate.");
+                throw new JsonException("Cannot write null property EnvironmentCreate.Host to non-nullable JSON property 'host'.");
 
             writer.WriteString("title", environmentCreate.Title);
 

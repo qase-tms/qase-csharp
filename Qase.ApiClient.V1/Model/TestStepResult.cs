@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>1 - passed, 2 - failed, 3 - blocked, 5 - skipped, 7 - in_progress</value>
         [JsonPropertyName("status")]
-        public int? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<int?>(value); } }
+        public int? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Position
@@ -84,7 +84,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("position")]
         [Obsolete]
-        public int? Position { get { return this.PositionOption; } set { this.PositionOption = new Option<int?>(value); } }
+        public int? Position { get { return this.PositionOption.Value; } set { this.PositionOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Comment
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Comment left for the step.</value>
         [JsonPropertyName("comment")]
-        public string? Comment { get { return this.CommentOption; } set { this.CommentOption = new Option<string?>(value); } }
+        public string? Comment { get { return this.CommentOption.Value; } set { this.CommentOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of StartTime
@@ -112,7 +112,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Unix timestamp of the step start time.</value>
         [JsonPropertyName("start_time")]
-        public long? StartTime { get { return this.StartTimeOption; } set { this.StartTimeOption = new Option<long?>(value); } }
+        public long? StartTime { get { return this.StartTimeOption.Value; } set { this.StartTimeOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of EndTime
@@ -126,7 +126,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Unix timestamp of the step end time.</value>
         [JsonPropertyName("end_time")]
-        public long? EndTime { get { return this.EndTimeOption; } set { this.EndTimeOption = new Option<long?>(value); } }
+        public long? EndTime { get { return this.EndTimeOption.Value; } set { this.EndTimeOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of DurationMs
@@ -140,7 +140,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Step duration in milliseconds.</value>
         [JsonPropertyName("duration_ms")]
-        public long? DurationMs { get { return this.DurationMsOption; } set { this.DurationMsOption = new Option<long?>(value); } }
+        public long? DurationMs { get { return this.DurationMsOption.Value; } set { this.DurationMsOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -153,7 +153,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<Attachment>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<Attachment>?>(value); } }
+        public List<Attachment>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<Attachment>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -167,7 +167,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Nested steps results will be here. The same structure is used for them.</value>
         [JsonPropertyName("steps")]
-        public List<TestStepResult>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<TestStepResult>?>(value); } }
+        public List<TestStepResult>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<TestStepResult>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -201,7 +201,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -210,8 +210,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestStepResult" />
     /// </summary>
-    public class TestStepResultJsonConverter : JsonConverter<TestStepResult>
+    public partial class TestStepResultJsonConverter : JsonConverter<TestStepResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestStepResultJsonConverter" /> class.
+        /// </summary>
+        public TestStepResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestStepResult" />
         /// </summary>
@@ -284,19 +294,19 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class TestStepResult.");
+                throw new JsonException("Property is not nullable for class TestStepResult: status.");
 
             if (position.IsSet && position.Value == null)
-                throw new ArgumentNullException(nameof(position), "Property is not nullable for class TestStepResult.");
+                throw new JsonException("Property is not nullable for class TestStepResult: position.");
 
             if (comment.IsSet && comment.Value == null)
-                throw new ArgumentNullException(nameof(comment), "Property is not nullable for class TestStepResult.");
+                throw new JsonException("Property is not nullable for class TestStepResult: comment.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class TestStepResult.");
+                throw new JsonException("Property is not nullable for class TestStepResult: attachments.");
 
             if (steps.IsSet && steps.Value == null)
-                throw new ArgumentNullException(nameof(steps), "Property is not nullable for class TestStepResult.");
+                throw new JsonException("Property is not nullable for class TestStepResult: steps.");
 
             return new TestStepResult(status, position, comment, startTime, endTime, durationMs, attachments, steps);
         }
@@ -307,7 +317,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testStepResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestStepResult testStepResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -322,17 +331,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testStepResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestStepResult testStepResult, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (testStepResult.StatusOption.IsSet && testStepResult.Status == null)
+                throw new JsonException("Cannot write null property TestStepResult.Status to non-nullable JSON property 'status'.");
+
+            if (testStepResult.PositionOption.IsSet && testStepResult.Position == null)
+                throw new JsonException("Cannot write null property TestStepResult.Position to non-nullable JSON property 'position'.");
+
             if (testStepResult.CommentOption.IsSet && testStepResult.Comment == null)
-                throw new ArgumentNullException(nameof(testStepResult.Comment), "Property is required for class TestStepResult.");
+                throw new JsonException("Cannot write null property TestStepResult.Comment to non-nullable JSON property 'comment'.");
 
             if (testStepResult.AttachmentsOption.IsSet && testStepResult.Attachments == null)
-                throw new ArgumentNullException(nameof(testStepResult.Attachments), "Property is required for class TestStepResult.");
+                throw new JsonException("Cannot write null property TestStepResult.Attachments to non-nullable JSON property 'attachments'.");
 
             if (testStepResult.StepsOption.IsSet && testStepResult.Steps == null)
-                throw new ArgumentNullException(nameof(testStepResult.Steps), "Property is required for class TestStepResult.");
+                throw new JsonException("Cannot write null property TestStepResult.Steps to non-nullable JSON property 'steps'.");
 
             if (testStepResult.StatusOption.IsSet)
                 writer.WriteNumber("status", testStepResult.StatusOption.Value!.Value);

@@ -69,7 +69,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Test suite description.</value>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Preconditions
@@ -83,7 +83,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Test suite preconditions</value>
         [JsonPropertyName("preconditions")]
-        public string? Preconditions { get { return this.PreconditionsOption; } set { this.PreconditionsOption = new Option<string?>(value); } }
+        public string? Preconditions { get { return this.PreconditionsOption.Value; } set { this.PreconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ParentId
@@ -97,7 +97,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Parent suite ID</value>
         [JsonPropertyName("parent_id")]
-        public long? ParentId { get { return this.ParentIdOption; } set { this.ParentIdOption = new Option<long?>(value); } }
+        public long? ParentId { get { return this.ParentIdOption.Value; } set { this.ParentIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -127,7 +127,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -136,8 +136,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SuiteCreate" />
     /// </summary>
-    public class SuiteCreateJsonConverter : JsonConverter<SuiteCreate>
+    public partial class SuiteCreateJsonConverter : JsonConverter<SuiteCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SuiteCreateJsonConverter" /> class.
+        /// </summary>
+        public SuiteCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SuiteCreate" />
         /// </summary>
@@ -194,16 +204,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class SuiteCreate.", nameof(title));
+                throw new JsonException("Property is required for class SuiteCreate: title.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SuiteCreate.");
+                throw new JsonException("Property is not nullable for class SuiteCreate: title.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class SuiteCreate.");
+                throw new JsonException("Property is not nullable for class SuiteCreate: description.");
 
             if (preconditions.IsSet && preconditions.Value == null)
-                throw new ArgumentNullException(nameof(preconditions), "Property is not nullable for class SuiteCreate.");
+                throw new JsonException("Property is not nullable for class SuiteCreate: preconditions.");
 
             return new SuiteCreate(title.Value!, description, preconditions, parentId);
         }
@@ -214,7 +224,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SuiteCreate suiteCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -229,17 +238,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SuiteCreate suiteCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (suiteCreate.Title == null)
-                throw new ArgumentNullException(nameof(suiteCreate.Title), "Property is required for class SuiteCreate.");
-
             if (suiteCreate.DescriptionOption.IsSet && suiteCreate.Description == null)
-                throw new ArgumentNullException(nameof(suiteCreate.Description), "Property is required for class SuiteCreate.");
+                throw new JsonException("Cannot write null property SuiteCreate.Description to non-nullable JSON property 'description'.");
 
             if (suiteCreate.PreconditionsOption.IsSet && suiteCreate.Preconditions == null)
-                throw new ArgumentNullException(nameof(suiteCreate.Preconditions), "Property is required for class SuiteCreate.");
+                throw new JsonException("Cannot write null property SuiteCreate.Preconditions to non-nullable JSON property 'preconditions'.");
 
             writer.WriteString("title", suiteCreate.Title);
 

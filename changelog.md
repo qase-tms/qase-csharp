@@ -1,5 +1,16 @@
 # Changelog
 
+## qase-csharp 2.1.0
+
+Updated API clients to the latest specification, generated with openapi-generator v7.28.0. The reporters are unaffected; code that builds `Qase.ApiClient.V1`/`Qase.ApiClient.V2` types by hand needs these changes:
+
+- `*Api` constructors no longer take an `ILoggerFactory`, and the `LoggerFactory` property is removed
+- `*ApiResponse` constructors take the logger of their API class, e.g. `ILogger<RunsApi>`
+- `IHostBuilder.ConfigureApi` takes `Action<HostBuilderContext, HostConfiguration>` (no `IServiceCollection`)
+- A null value for a non-nullable property throws `JsonException` instead of `ArgumentNullException`
+- `DateTimeJsonConverter`/`DateTimeNullableJsonConverter` are replaced by `DateTimeFormatHelper`
+- `CompleteRun` returns `RunCompleteResponse` with `Result.Completion`; the duplicate `UuidResponse1` model is removed, shared parameter update/delete return `UuidResponse`
+
 ## qase-csharp 2.0.0
 
 **Breaking:** `Qase.MSTest.Reporter` targets MSTest 4 and Microsoft Testing Platform 2. Version 1.2.1 crashed the test host of an MSTest 4 project (`TypeLoadException` for `IDataConsumer`), so no tests ran. MSTest 3 projects should stay on 1.2.x: restoring 2.0.0 there fails with `NU1605`. See the [upgrade guide](Qase.MSTest.Reporter/docs/UPGRADE.md).

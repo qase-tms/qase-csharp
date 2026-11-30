@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public AttachmentGet? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<AttachmentGet?>(value); } }
+        public AttachmentGet? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<AttachmentGet?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="AttachmentResponse" />
     /// </summary>
-    public class AttachmentResponseJsonConverter : JsonConverter<AttachmentResponse>
+    public partial class AttachmentResponseJsonConverter : JsonConverter<AttachmentResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttachmentResponseJsonConverter" /> class.
+        /// </summary>
+        public AttachmentResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="AttachmentResponse" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class AttachmentResponse.");
+                throw new JsonException("Property is not nullable for class AttachmentResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class AttachmentResponse.");
+                throw new JsonException("Property is not nullable for class AttachmentResponse: result.");
 
             return new AttachmentResponse(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="attachmentResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, AttachmentResponse attachmentResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="attachmentResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, AttachmentResponse attachmentResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (attachmentResponse.StatusOption.IsSet && attachmentResponse.Status == null)
+                throw new JsonException("Cannot write null property AttachmentResponse.Status to non-nullable JSON property 'status'.");
+
             if (attachmentResponse.ResultOption.IsSet && attachmentResponse.Result == null)
-                throw new ArgumentNullException(nameof(attachmentResponse.Result), "Property is required for class AttachmentResponse.");
+                throw new JsonException("Cannot write null property AttachmentResponse.Result to non-nullable JSON property 'result'.");
 
             if (attachmentResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", attachmentResponse.StatusOption.Value!.Value);
