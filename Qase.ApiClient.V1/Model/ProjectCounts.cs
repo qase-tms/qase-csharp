@@ -63,7 +63,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Cases
         /// </summary>
         [JsonPropertyName("cases")]
-        public int? Cases { get { return this.CasesOption; } set { this.CasesOption = new Option<int?>(value); } }
+        public int? Cases { get { return this.CasesOption.Value; } set { this.CasesOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Suites
@@ -76,7 +76,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Suites
         /// </summary>
         [JsonPropertyName("suites")]
-        public int? Suites { get { return this.SuitesOption; } set { this.SuitesOption = new Option<int?>(value); } }
+        public int? Suites { get { return this.SuitesOption.Value; } set { this.SuitesOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Milestones
@@ -89,7 +89,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Milestones
         /// </summary>
         [JsonPropertyName("milestones")]
-        public int? Milestones { get { return this.MilestonesOption; } set { this.MilestonesOption = new Option<int?>(value); } }
+        public int? Milestones { get { return this.MilestonesOption.Value; } set { this.MilestonesOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Runs
@@ -102,7 +102,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Runs
         /// </summary>
         [JsonPropertyName("runs")]
-        public ProjectCountsRuns? Runs { get { return this.RunsOption; } set { this.RunsOption = new Option<ProjectCountsRuns?>(value); } }
+        public ProjectCountsRuns? Runs { get { return this.RunsOption.Value; } set { this.RunsOption = new Option<ProjectCountsRuns?>(value); } }
 
         /// <summary>
         /// Used to track the state of Defects
@@ -115,7 +115,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Defects
         /// </summary>
         [JsonPropertyName("defects")]
-        public ProjectCountsDefects? Defects { get { return this.DefectsOption; } set { this.DefectsOption = new Option<ProjectCountsDefects?>(value); } }
+        public ProjectCountsDefects? Defects { get { return this.DefectsOption.Value; } set { this.DefectsOption = new Option<ProjectCountsDefects?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -146,7 +146,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -155,8 +155,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ProjectCounts" />
     /// </summary>
-    public class ProjectCountsJsonConverter : JsonConverter<ProjectCounts>
+    public partial class ProjectCountsJsonConverter : JsonConverter<ProjectCounts>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProjectCountsJsonConverter" /> class.
+        /// </summary>
+        public ProjectCountsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ProjectCounts" />
         /// </summary>
@@ -217,19 +227,19 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (cases.IsSet && cases.Value == null)
-                throw new ArgumentNullException(nameof(cases), "Property is not nullable for class ProjectCounts.");
+                throw new JsonException("Property is not nullable for class ProjectCounts: cases.");
 
             if (suites.IsSet && suites.Value == null)
-                throw new ArgumentNullException(nameof(suites), "Property is not nullable for class ProjectCounts.");
+                throw new JsonException("Property is not nullable for class ProjectCounts: suites.");
 
             if (milestones.IsSet && milestones.Value == null)
-                throw new ArgumentNullException(nameof(milestones), "Property is not nullable for class ProjectCounts.");
+                throw new JsonException("Property is not nullable for class ProjectCounts: milestones.");
 
             if (runs.IsSet && runs.Value == null)
-                throw new ArgumentNullException(nameof(runs), "Property is not nullable for class ProjectCounts.");
+                throw new JsonException("Property is not nullable for class ProjectCounts: runs.");
 
             if (defects.IsSet && defects.Value == null)
-                throw new ArgumentNullException(nameof(defects), "Property is not nullable for class ProjectCounts.");
+                throw new JsonException("Property is not nullable for class ProjectCounts: defects.");
 
             return new ProjectCounts(cases, suites, milestones, runs, defects);
         }
@@ -240,7 +250,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCounts"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ProjectCounts projectCounts, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -255,14 +264,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCounts"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ProjectCounts projectCounts, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (projectCounts.CasesOption.IsSet && projectCounts.Cases == null)
+                throw new JsonException("Cannot write null property ProjectCounts.Cases to non-nullable JSON property 'cases'.");
+
+            if (projectCounts.SuitesOption.IsSet && projectCounts.Suites == null)
+                throw new JsonException("Cannot write null property ProjectCounts.Suites to non-nullable JSON property 'suites'.");
+
+            if (projectCounts.MilestonesOption.IsSet && projectCounts.Milestones == null)
+                throw new JsonException("Cannot write null property ProjectCounts.Milestones to non-nullable JSON property 'milestones'.");
+
             if (projectCounts.RunsOption.IsSet && projectCounts.Runs == null)
-                throw new ArgumentNullException(nameof(projectCounts.Runs), "Property is required for class ProjectCounts.");
+                throw new JsonException("Cannot write null property ProjectCounts.Runs to non-nullable JSON property 'runs'.");
 
             if (projectCounts.DefectsOption.IsSet && projectCounts.Defects == null)
-                throw new ArgumentNullException(nameof(projectCounts.Defects), "Property is required for class ProjectCounts.");
+                throw new JsonException("Cannot write null property ProjectCounts.Defects to non-nullable JSON property 'defects'.");
 
             if (projectCounts.CasesOption.IsSet)
                 writer.WriteNumber("cases", projectCounts.CasesOption.Value!.Value);

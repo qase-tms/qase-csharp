@@ -61,7 +61,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Total
         /// </summary>
         [JsonPropertyName("total")]
-        public int? Total { get { return this.TotalOption; } set { this.TotalOption = new Option<int?>(value); } }
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Filtered
@@ -74,7 +74,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Filtered
         /// </summary>
         [JsonPropertyName("filtered")]
-        public int? Filtered { get { return this.FilteredOption; } set { this.FilteredOption = new Option<int?>(value); } }
+        public int? Filtered { get { return this.FilteredOption.Value; } set { this.FilteredOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Count
@@ -87,7 +87,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Count
         /// </summary>
         [JsonPropertyName("count")]
-        public int? Count { get { return this.CountOption; } set { this.CountOption = new Option<int?>(value); } }
+        public int? Count { get { return this.CountOption.Value; } set { this.CountOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Entities
@@ -100,7 +100,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Entities
         /// </summary>
         [JsonPropertyName("entities")]
-        public List<Milestone>? Entities { get { return this.EntitiesOption; } set { this.EntitiesOption = new Option<List<Milestone>?>(value); } }
+        public List<Milestone>? Entities { get { return this.EntitiesOption.Value; } set { this.EntitiesOption = new Option<List<Milestone>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -130,7 +130,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -139,8 +139,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="MilestoneListResponseAllOfResult" />
     /// </summary>
-    public class MilestoneListResponseAllOfResultJsonConverter : JsonConverter<MilestoneListResponseAllOfResult>
+    public partial class MilestoneListResponseAllOfResultJsonConverter : JsonConverter<MilestoneListResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilestoneListResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public MilestoneListResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="MilestoneListResponseAllOfResult" />
         /// </summary>
@@ -197,16 +207,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class MilestoneListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class MilestoneListResponseAllOfResult: total.");
 
             if (filtered.IsSet && filtered.Value == null)
-                throw new ArgumentNullException(nameof(filtered), "Property is not nullable for class MilestoneListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class MilestoneListResponseAllOfResult: filtered.");
 
             if (count.IsSet && count.Value == null)
-                throw new ArgumentNullException(nameof(count), "Property is not nullable for class MilestoneListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class MilestoneListResponseAllOfResult: count.");
 
             if (entities.IsSet && entities.Value == null)
-                throw new ArgumentNullException(nameof(entities), "Property is not nullable for class MilestoneListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class MilestoneListResponseAllOfResult: entities.");
 
             return new MilestoneListResponseAllOfResult(total, filtered, count, entities);
         }
@@ -217,7 +227,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, MilestoneListResponseAllOfResult milestoneListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -232,11 +241,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestoneListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, MilestoneListResponseAllOfResult milestoneListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (milestoneListResponseAllOfResult.TotalOption.IsSet && milestoneListResponseAllOfResult.Total == null)
+                throw new JsonException("Cannot write null property MilestoneListResponseAllOfResult.Total to non-nullable JSON property 'total'.");
+
+            if (milestoneListResponseAllOfResult.FilteredOption.IsSet && milestoneListResponseAllOfResult.Filtered == null)
+                throw new JsonException("Cannot write null property MilestoneListResponseAllOfResult.Filtered to non-nullable JSON property 'filtered'.");
+
+            if (milestoneListResponseAllOfResult.CountOption.IsSet && milestoneListResponseAllOfResult.Count == null)
+                throw new JsonException("Cannot write null property MilestoneListResponseAllOfResult.Count to non-nullable JSON property 'count'.");
+
             if (milestoneListResponseAllOfResult.EntitiesOption.IsSet && milestoneListResponseAllOfResult.Entities == null)
-                throw new ArgumentNullException(nameof(milestoneListResponseAllOfResult.Entities), "Property is required for class MilestoneListResponseAllOfResult.");
+                throw new JsonException("Cannot write null property MilestoneListResponseAllOfResult.Entities to non-nullable JSON property 'entities'.");
 
             if (milestoneListResponseAllOfResult.TotalOption.IsSet)
                 writer.WriteNumber("total", milestoneListResponseAllOfResult.TotalOption.Value!.Value);

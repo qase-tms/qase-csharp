@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -84,8 +84,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCasebulk" />
     /// </summary>
-    public class TestCasebulkJsonConverter : JsonConverter<TestCasebulk>
+    public partial class TestCasebulkJsonConverter : JsonConverter<TestCasebulk>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCasebulkJsonConverter" /> class.
+        /// </summary>
+        public TestCasebulkJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCasebulk" />
         /// </summary>
@@ -130,10 +140,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!cases.IsSet)
-                throw new ArgumentException("Property is required for class TestCasebulk.", nameof(cases));
+                throw new JsonException("Property is required for class TestCasebulk: cases.");
 
             if (cases.IsSet && cases.Value == null)
-                throw new ArgumentNullException(nameof(cases), "Property is not nullable for class TestCasebulk.");
+                throw new JsonException("Property is not nullable for class TestCasebulk: cases.");
 
             return new TestCasebulk(cases.Value!);
         }
@@ -144,7 +154,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCasebulk"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCasebulk testCasebulk, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -159,12 +168,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCasebulk"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCasebulk testCasebulk, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (testCasebulk.Cases == null)
-                throw new ArgumentNullException(nameof(testCasebulk.Cases), "Property is required for class TestCasebulk.");
-
             writer.WritePropertyName("cases");
             JsonSerializer.Serialize(writer, testCasebulk.Cases, jsonSerializerOptions);
         }

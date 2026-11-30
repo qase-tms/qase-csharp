@@ -63,7 +63,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Size
         /// </summary>
         [JsonPropertyName("size")]
-        public int? Size { get { return this.SizeOption; } set { this.SizeOption = new Option<int?>(value); } }
+        public int? Size { get { return this.SizeOption.Value; } set { this.SizeOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Mime
@@ -76,7 +76,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Mime
         /// </summary>
         [JsonPropertyName("mime")]
-        public string? Mime { get { return this.MimeOption; } set { this.MimeOption = new Option<string?>(value); } }
+        public string? Mime { get { return this.MimeOption.Value; } set { this.MimeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Filename
@@ -89,7 +89,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Filename
         /// </summary>
         [JsonPropertyName("filename")]
-        public string? Filename { get { return this.FilenameOption; } set { this.FilenameOption = new Option<string?>(value); } }
+        public string? Filename { get { return this.FilenameOption.Value; } set { this.FilenameOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Url
@@ -102,7 +102,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Url
         /// </summary>
         [JsonPropertyName("url")]
-        public string? Url { get { return this.UrlOption; } set { this.UrlOption = new Option<string?>(value); } }
+        public string? Url { get { return this.UrlOption.Value; } set { this.UrlOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Hash
@@ -115,7 +115,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Hash
         /// </summary>
         [JsonPropertyName("hash")]
-        public string? Hash { get { return this.HashOption; } set { this.HashOption = new Option<string?>(value); } }
+        public string? Hash { get { return this.HashOption.Value; } set { this.HashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -146,7 +146,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -155,8 +155,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="AttachmentHash" />
     /// </summary>
-    public class AttachmentHashJsonConverter : JsonConverter<AttachmentHash>
+    public partial class AttachmentHashJsonConverter : JsonConverter<AttachmentHash>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttachmentHashJsonConverter" /> class.
+        /// </summary>
+        public AttachmentHashJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="AttachmentHash" />
         /// </summary>
@@ -217,19 +227,19 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (size.IsSet && size.Value == null)
-                throw new ArgumentNullException(nameof(size), "Property is not nullable for class AttachmentHash.");
+                throw new JsonException("Property is not nullable for class AttachmentHash: size.");
 
             if (mime.IsSet && mime.Value == null)
-                throw new ArgumentNullException(nameof(mime), "Property is not nullable for class AttachmentHash.");
+                throw new JsonException("Property is not nullable for class AttachmentHash: mime.");
 
             if (filename.IsSet && filename.Value == null)
-                throw new ArgumentNullException(nameof(filename), "Property is not nullable for class AttachmentHash.");
+                throw new JsonException("Property is not nullable for class AttachmentHash: filename.");
 
             if (url.IsSet && url.Value == null)
-                throw new ArgumentNullException(nameof(url), "Property is not nullable for class AttachmentHash.");
+                throw new JsonException("Property is not nullable for class AttachmentHash: url.");
 
             if (hash.IsSet && hash.Value == null)
-                throw new ArgumentNullException(nameof(hash), "Property is not nullable for class AttachmentHash.");
+                throw new JsonException("Property is not nullable for class AttachmentHash: hash.");
 
             return new AttachmentHash(size, mime, filename, url, hash);
         }
@@ -240,7 +250,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="attachmentHash"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, AttachmentHash attachmentHash, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -255,20 +264,22 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="attachmentHash"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, AttachmentHash attachmentHash, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (attachmentHash.SizeOption.IsSet && attachmentHash.Size == null)
+                throw new JsonException("Cannot write null property AttachmentHash.Size to non-nullable JSON property 'size'.");
+
             if (attachmentHash.MimeOption.IsSet && attachmentHash.Mime == null)
-                throw new ArgumentNullException(nameof(attachmentHash.Mime), "Property is required for class AttachmentHash.");
+                throw new JsonException("Cannot write null property AttachmentHash.Mime to non-nullable JSON property 'mime'.");
 
             if (attachmentHash.FilenameOption.IsSet && attachmentHash.Filename == null)
-                throw new ArgumentNullException(nameof(attachmentHash.Filename), "Property is required for class AttachmentHash.");
+                throw new JsonException("Cannot write null property AttachmentHash.Filename to non-nullable JSON property 'filename'.");
 
             if (attachmentHash.UrlOption.IsSet && attachmentHash.Url == null)
-                throw new ArgumentNullException(nameof(attachmentHash.Url), "Property is required for class AttachmentHash.");
+                throw new JsonException("Cannot write null property AttachmentHash.Url to non-nullable JSON property 'url'.");
 
             if (attachmentHash.HashOption.IsSet && attachmentHash.Hash == null)
-                throw new ArgumentNullException(nameof(attachmentHash.Hash), "Property is required for class AttachmentHash.");
+                throw new JsonException("Cannot write null property AttachmentHash.Hash to non-nullable JSON property 'hash'.");
 
             if (attachmentHash.SizeOption.IsSet)
                 writer.WriteNumber("size", attachmentHash.SizeOption.Value!.Value);

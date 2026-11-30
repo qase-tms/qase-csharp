@@ -83,7 +83,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets StepsType
         /// </summary>
         [JsonPropertyName("steps_type")]
-        public ResultStepsType? StepsType { get { return this.StepsTypeOption; } set { this.StepsTypeOption = new Option<ResultStepsType?>(value); } }
+        public ResultStepsType? StepsType { get { return this.StepsTypeOption.Value; } set { this.StepsTypeOption = new Option<ResultStepsType?>(value); } }
 
         /// <summary>
         /// Gets or Sets Title
@@ -109,7 +109,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>If passed, used as an idempotency key</value>
         [JsonPropertyName("id")]
-        public string? Id { get { return this.IdOption; } set { this.IdOption = new Option<string?>(value); } }
+        public string? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Signature
@@ -122,7 +122,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Signature
         /// </summary>
         [JsonPropertyName("signature")]
-        public string? Signature { get { return this.SignatureOption; } set { this.SignatureOption = new Option<string?>(value); } }
+        public string? Signature { get { return this.SignatureOption.Value; } set { this.SignatureOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of TestopsId
@@ -136,7 +136,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>ID of the test case. Cannot be specified together with testopd_ids.</value>
         [JsonPropertyName("testops_id")]
-        public long? TestopsId { get { return this.TestopsIdOption; } set { this.TestopsIdOption = new Option<long?>(value); } }
+        public long? TestopsId { get { return this.TestopsIdOption.Value; } set { this.TestopsIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of TestopsIds
@@ -150,7 +150,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>IDs of the test cases. Cannot be specified together with testopd_id.</value>
         [JsonPropertyName("testops_ids")]
-        public List<long>? TestopsIds { get { return this.TestopsIdsOption; } set { this.TestopsIdsOption = new Option<List<long>?>(value); } }
+        public List<long>? TestopsIds { get { return this.TestopsIdsOption.Value; } set { this.TestopsIdsOption = new Option<List<long>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Fields
@@ -163,7 +163,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Fields
         /// </summary>
         [JsonPropertyName("fields")]
-        public ResultCreateFields? Fields { get { return this.FieldsOption; } set { this.FieldsOption = new Option<ResultCreateFields?>(value); } }
+        public ResultCreateFields? Fields { get { return this.FieldsOption.Value; } set { this.FieldsOption = new Option<ResultCreateFields?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -176,7 +176,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<string>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
+        public List<string>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -189,7 +189,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Steps
         /// </summary>
         [JsonPropertyName("steps")]
-        public List<ResultStep>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<ResultStep>?>(value); } }
+        public List<ResultStep>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<ResultStep>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Params
@@ -202,7 +202,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Params
         /// </summary>
         [JsonPropertyName("params")]
-        public Dictionary<string, string>? Params { get { return this.ParamsOption; } set { this.ParamsOption = new Option<Dictionary<string, string>?>(value); } }
+        public Dictionary<string, string>? Params { get { return this.ParamsOption.Value; } set { this.ParamsOption = new Option<Dictionary<string, string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of ParamGroups
@@ -216,7 +216,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>List parameter groups by name only. Add their values in the &#39;params&#39; field</value>
         [JsonPropertyName("param_groups")]
-        public List<List<string>>? ParamGroups { get { return this.ParamGroupsOption; } set { this.ParamGroupsOption = new Option<List<List<string>>?>(value); } }
+        public List<List<string>>? ParamGroups { get { return this.ParamGroupsOption.Value; } set { this.ParamGroupsOption = new Option<List<List<string>>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Relations
@@ -229,7 +229,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Relations
         /// </summary>
         [JsonPropertyName("relations")]
-        public ResultRelations? Relations { get { return this.RelationsOption; } set { this.RelationsOption = new Option<ResultRelations?>(value); } }
+        public ResultRelations? Relations { get { return this.RelationsOption.Value; } set { this.RelationsOption = new Option<ResultRelations?>(value); } }
 
         /// <summary>
         /// Used to track the state of Message
@@ -242,7 +242,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Message
         /// </summary>
         [JsonPropertyName("message")]
-        public string? Message { get { return this.MessageOption; } set { this.MessageOption = new Option<string?>(value); } }
+        public string? Message { get { return this.MessageOption.Value; } set { this.MessageOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Defect
@@ -256,7 +256,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>If true and the result is failed, the defect associated with the result will be created</value>
         [JsonPropertyName("defect")]
-        public bool? Defect { get { return this.DefectOption; } set { this.DefectOption = new Option<bool?>(value); } }
+        public bool? Defect { get { return this.DefectOption.Value; } set { this.DefectOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -297,7 +297,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -306,8 +306,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultCreate" />
     /// </summary>
-    public class ResultCreateJsonConverter : JsonConverter<ResultCreate>
+    public partial class ResultCreateJsonConverter : JsonConverter<ResultCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultCreateJsonConverter" /> class.
+        /// </summary>
+        public ResultCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultCreate" />
         /// </summary>
@@ -384,9 +394,7 @@ namespace Qase.ApiClient.V2.Model
                             steps = new Option<List<ResultStep>?>(JsonSerializer.Deserialize<List<ResultStep>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "steps_type":
-                            string? stepsTypeRawValue = utf8JsonReader.GetString();
-                            if (stepsTypeRawValue != null)
-                                stepsType = new Option<ResultStepsType?>(ResultStepsTypeValueConverter.FromStringOrDefault(stepsTypeRawValue));
+                            stepsType = new Option<ResultStepsType?>(JsonSerializer.Deserialize<ResultStepsType?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
                         case "params":
                             varParams = new Option<Dictionary<string, string>?>(JsonSerializer.Deserialize<Dictionary<string, string>>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -410,37 +418,37 @@ namespace Qase.ApiClient.V2.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class ResultCreate.", nameof(title));
+                throw new JsonException("Property is required for class ResultCreate: title.");
 
             if (!execution.IsSet)
-                throw new ArgumentException("Property is required for class ResultCreate.", nameof(execution));
+                throw new JsonException("Property is required for class ResultCreate: execution.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: title.");
 
             if (execution.IsSet && execution.Value == null)
-                throw new ArgumentNullException(nameof(execution), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: execution.");
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: id.");
 
             if (signature.IsSet && signature.Value == null)
-                throw new ArgumentNullException(nameof(signature), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: signature.");
 
             if (fields.IsSet && fields.Value == null)
-                throw new ArgumentNullException(nameof(fields), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: fields.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: attachments.");
 
             if (steps.IsSet && steps.Value == null)
-                throw new ArgumentNullException(nameof(steps), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: steps.");
 
             if (varParams.IsSet && varParams.Value == null)
-                throw new ArgumentNullException(nameof(varParams), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: params.");
 
             if (defect.IsSet && defect.Value == null)
-                throw new ArgumentNullException(nameof(defect), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: defect.");
 
             return new ResultCreate(title.Value!, execution.Value!, id, signature, testopsId, testopsIds, fields, attachments, steps, stepsType, varParams, paramGroups, relations, message, defect);
         }
@@ -451,7 +459,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultCreate resultCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -466,32 +473,28 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultCreate resultCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (resultCreate.Title == null)
-                throw new ArgumentNullException(nameof(resultCreate.Title), "Property is required for class ResultCreate.");
-
-            if (resultCreate.Execution == null)
-                throw new ArgumentNullException(nameof(resultCreate.Execution), "Property is required for class ResultCreate.");
-
             if (resultCreate.IdOption.IsSet && resultCreate.Id == null)
-                throw new ArgumentNullException(nameof(resultCreate.Id), "Property is required for class ResultCreate.");
+                throw new JsonException("Cannot write null property ResultCreate.Id to non-nullable JSON property 'id'.");
 
             if (resultCreate.SignatureOption.IsSet && resultCreate.Signature == null)
-                throw new ArgumentNullException(nameof(resultCreate.Signature), "Property is required for class ResultCreate.");
+                throw new JsonException("Cannot write null property ResultCreate.Signature to non-nullable JSON property 'signature'.");
 
             if (resultCreate.FieldsOption.IsSet && resultCreate.Fields == null)
-                throw new ArgumentNullException(nameof(resultCreate.Fields), "Property is required for class ResultCreate.");
+                throw new JsonException("Cannot write null property ResultCreate.Fields to non-nullable JSON property 'fields'.");
 
             if (resultCreate.AttachmentsOption.IsSet && resultCreate.Attachments == null)
-                throw new ArgumentNullException(nameof(resultCreate.Attachments), "Property is required for class ResultCreate.");
+                throw new JsonException("Cannot write null property ResultCreate.Attachments to non-nullable JSON property 'attachments'.");
 
             if (resultCreate.StepsOption.IsSet && resultCreate.Steps == null)
-                throw new ArgumentNullException(nameof(resultCreate.Steps), "Property is required for class ResultCreate.");
+                throw new JsonException("Cannot write null property ResultCreate.Steps to non-nullable JSON property 'steps'.");
 
             if (resultCreate.ParamsOption.IsSet && resultCreate.Params == null)
-                throw new ArgumentNullException(nameof(resultCreate.Params), "Property is required for class ResultCreate.");
+                throw new JsonException("Cannot write null property ResultCreate.Params to non-nullable JSON property 'params'.");
+
+            if (resultCreate.DefectOption.IsSet && resultCreate.Defect == null)
+                throw new JsonException("Cannot write null property ResultCreate.Defect to non-nullable JSON property 'defect'.");
 
             writer.WriteString("title", resultCreate.Title);
 

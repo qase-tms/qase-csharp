@@ -71,7 +71,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -100,12 +100,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -115,8 +115,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="PlanCreate" />
     /// </summary>
-    public class PlanCreateJsonConverter : JsonConverter<PlanCreate>
+    public partial class PlanCreateJsonConverter : JsonConverter<PlanCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PlanCreateJsonConverter" /> class.
+        /// </summary>
+        public PlanCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="PlanCreate" />
         /// </summary>
@@ -169,16 +179,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class PlanCreate.", nameof(title));
+                throw new JsonException("Property is required for class PlanCreate: title.");
 
             if (!cases.IsSet)
-                throw new ArgumentException("Property is required for class PlanCreate.", nameof(cases));
+                throw new JsonException("Property is required for class PlanCreate: cases.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class PlanCreate.");
+                throw new JsonException("Property is not nullable for class PlanCreate: title.");
 
             if (cases.IsSet && cases.Value == null)
-                throw new ArgumentNullException(nameof(cases), "Property is not nullable for class PlanCreate.");
+                throw new JsonException("Property is not nullable for class PlanCreate: cases.");
 
             return new PlanCreate(title.Value!, cases.Value!, description);
         }
@@ -189,7 +199,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, PlanCreate planCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -204,15 +213,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, PlanCreate planCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (planCreate.Title == null)
-                throw new ArgumentNullException(nameof(planCreate.Title), "Property is required for class PlanCreate.");
-
-            if (planCreate.Cases == null)
-                throw new ArgumentNullException(nameof(planCreate.Cases), "Property is required for class PlanCreate.");
-
             writer.WriteString("title", planCreate.Title);
 
             writer.WritePropertyName("cases");

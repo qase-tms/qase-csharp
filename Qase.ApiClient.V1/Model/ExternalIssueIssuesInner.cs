@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public string? Id { get { return this.IdOption; } set { this.IdOption = new Option<string?>(value); } }
+        public string? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Link
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Link
         /// </summary>
         [JsonPropertyName("link")]
-        public string? Link { get { return this.LinkOption; } set { this.LinkOption = new Option<string?>(value); } }
+        public string? Link { get { return this.LinkOption.Value; } set { this.LinkOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ExternalIssueIssuesInner" />
     /// </summary>
-    public class ExternalIssueIssuesInnerJsonConverter : JsonConverter<ExternalIssueIssuesInner>
+    public partial class ExternalIssueIssuesInnerJsonConverter : JsonConverter<ExternalIssueIssuesInner>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ExternalIssueIssuesInnerJsonConverter" /> class.
+        /// </summary>
+        public ExternalIssueIssuesInnerJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ExternalIssueIssuesInner" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class ExternalIssueIssuesInner.");
+                throw new JsonException("Property is not nullable for class ExternalIssueIssuesInner: id.");
 
             if (link.IsSet && link.Value == null)
-                throw new ArgumentNullException(nameof(link), "Property is not nullable for class ExternalIssueIssuesInner.");
+                throw new JsonException("Property is not nullable for class ExternalIssueIssuesInner: link.");
 
             return new ExternalIssueIssuesInner(id, link);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="externalIssueIssuesInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ExternalIssueIssuesInner externalIssueIssuesInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,14 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="externalIssueIssuesInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ExternalIssueIssuesInner externalIssueIssuesInner, JsonSerializerOptions jsonSerializerOptions)
         {
             if (externalIssueIssuesInner.IdOption.IsSet && externalIssueIssuesInner.Id == null)
-                throw new ArgumentNullException(nameof(externalIssueIssuesInner.Id), "Property is required for class ExternalIssueIssuesInner.");
+                throw new JsonException("Cannot write null property ExternalIssueIssuesInner.Id to non-nullable JSON property 'id'.");
 
             if (externalIssueIssuesInner.LinkOption.IsSet && externalIssueIssuesInner.Link == null)
-                throw new ArgumentNullException(nameof(externalIssueIssuesInner.Link), "Property is required for class ExternalIssueIssuesInner.");
+                throw new JsonException("Cannot write null property ExternalIssueIssuesInner.Link to non-nullable JSON property 'link'.");
 
             if (externalIssueIssuesInner.IdOption.IsSet)
                 writer.WriteString("id", externalIssueIssuesInner.Id);

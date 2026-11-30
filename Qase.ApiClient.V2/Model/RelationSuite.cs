@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -84,8 +84,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="RelationSuite" />
     /// </summary>
-    public class RelationSuiteJsonConverter : JsonConverter<RelationSuite>
+    public partial class RelationSuiteJsonConverter : JsonConverter<RelationSuite>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RelationSuiteJsonConverter" /> class.
+        /// </summary>
+        public RelationSuiteJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RelationSuite" />
         /// </summary>
@@ -130,10 +140,10 @@ namespace Qase.ApiClient.V2.Model
             }
 
             if (!data.IsSet)
-                throw new ArgumentException("Property is required for class RelationSuite.", nameof(data));
+                throw new JsonException("Property is required for class RelationSuite: data.");
 
             if (data.IsSet && data.Value == null)
-                throw new ArgumentNullException(nameof(data), "Property is not nullable for class RelationSuite.");
+                throw new JsonException("Property is not nullable for class RelationSuite: data.");
 
             return new RelationSuite(data.Value!);
         }
@@ -144,7 +154,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="relationSuite"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RelationSuite relationSuite, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -159,12 +168,8 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="relationSuite"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RelationSuite relationSuite, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (relationSuite.Data == null)
-                throw new ArgumentNullException(nameof(relationSuite.Data), "Property is required for class RelationSuite.");
-
             writer.WritePropertyName("data");
             JsonSerializer.Serialize(writer, relationSuite.Data, jsonSerializerOptions);
         }

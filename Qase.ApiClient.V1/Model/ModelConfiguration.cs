@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ModelConfiguration" />
     /// </summary>
-    public class ModelConfigurationJsonConverter : JsonConverter<ModelConfiguration>
+    public partial class ModelConfigurationJsonConverter : JsonConverter<ModelConfiguration>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ModelConfigurationJsonConverter" /> class.
+        /// </summary>
+        public ModelConfigurationJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ModelConfiguration" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class ModelConfiguration.");
+                throw new JsonException("Property is not nullable for class ModelConfiguration: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ModelConfiguration.");
+                throw new JsonException("Property is not nullable for class ModelConfiguration: title.");
 
             return new ModelConfiguration(id, title);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="modelConfiguration"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ModelConfiguration modelConfiguration, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="modelConfiguration"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ModelConfiguration modelConfiguration, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (modelConfiguration.IdOption.IsSet && modelConfiguration.Id == null)
+                throw new JsonException("Cannot write null property ModelConfiguration.Id to non-nullable JSON property 'id'.");
+
             if (modelConfiguration.TitleOption.IsSet && modelConfiguration.Title == null)
-                throw new ArgumentNullException(nameof(modelConfiguration.Title), "Property is required for class ModelConfiguration.");
+                throw new JsonException("Cannot write null property ModelConfiguration.Title to non-nullable JSON property 'title'.");
 
             if (modelConfiguration.IdOption.IsSet)
                 writer.WriteNumber("id", modelConfiguration.IdOption.Value!.Value);

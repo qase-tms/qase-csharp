@@ -155,7 +155,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -164,8 +164,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="DefectStatus" />
     /// </summary>
-    public class DefectStatusJsonConverter : JsonConverter<DefectStatus>
+    public partial class DefectStatusJsonConverter : JsonConverter<DefectStatus>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DefectStatusJsonConverter" /> class.
+        /// </summary>
+        public DefectStatusJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="DefectStatus" />
         /// </summary>
@@ -203,7 +213,12 @@ namespace Qase.ApiClient.V1.Model
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<DefectStatus.StatusEnum?>(DefectStatus.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                DefectStatus.StatusEnum? statusValue = DefectStatus.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<DefectStatus.StatusEnum?>(statusValue);
+                            }
                             break;
                         default:
                             break;
@@ -212,10 +227,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!status.IsSet)
-                throw new ArgumentException("Property is required for class DefectStatus.", nameof(status));
+                throw new JsonException("Property is required for class DefectStatus: status.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class DefectStatus.");
+                throw new JsonException("Property is not nullable for class DefectStatus: status.");
 
             return new DefectStatus(status.Value!.Value!);
         }
@@ -226,7 +241,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="defectStatus"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, DefectStatus defectStatus, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -241,7 +255,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="defectStatus"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, DefectStatus defectStatus, JsonSerializerOptions jsonSerializerOptions)
         {
             var statusRawValue = DefectStatus.StatusEnumToJsonValue(defectStatus.Status);

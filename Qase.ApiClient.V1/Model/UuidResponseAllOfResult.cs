@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public Guid? Id { get { return this.IdOption; } set { this.IdOption = new Option<Guid?>(value); } }
+        public Guid? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<Guid?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="UuidResponseAllOfResult" />
     /// </summary>
-    public class UuidResponseAllOfResultJsonConverter : JsonConverter<UuidResponseAllOfResult>
+    public partial class UuidResponseAllOfResultJsonConverter : JsonConverter<UuidResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UuidResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public UuidResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="UuidResponseAllOfResult" />
         /// </summary>
@@ -137,7 +147,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class UuidResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class UuidResponseAllOfResult: id.");
 
             return new UuidResponseAllOfResult(id);
         }
@@ -148,7 +158,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="uuidResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, UuidResponseAllOfResult uuidResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -163,9 +172,11 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="uuidResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, UuidResponseAllOfResult uuidResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (uuidResponseAllOfResult.IdOption.IsSet && uuidResponseAllOfResult.Id == null)
+                throw new JsonException("Cannot write null property UuidResponseAllOfResult.Id to non-nullable JSON property 'id'.");
+
             if (uuidResponseAllOfResult.IdOption.IsSet)
                 writer.WriteString("id", uuidResponseAllOfResult.IdOption.Value!.Value);
         }

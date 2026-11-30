@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Value
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Value
         /// </summary>
         [JsonPropertyName("value")]
-        public string? Value { get { return this.ValueOption; } set { this.ValueOption = new Option<string?>(value); } }
+        public string? Value { get { return this.ValueOption.Value; } set { this.ValueOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="CustomFieldValue" />
     /// </summary>
-    public class CustomFieldValueJsonConverter : JsonConverter<CustomFieldValue>
+    public partial class CustomFieldValueJsonConverter : JsonConverter<CustomFieldValue>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CustomFieldValueJsonConverter" /> class.
+        /// </summary>
+        public CustomFieldValueJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="CustomFieldValue" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class CustomFieldValue.");
+                throw new JsonException("Property is not nullable for class CustomFieldValue: id.");
 
             if (value.IsSet && value.Value == null)
-                throw new ArgumentNullException(nameof(value), "Property is not nullable for class CustomFieldValue.");
+                throw new JsonException("Property is not nullable for class CustomFieldValue: value.");
 
             return new CustomFieldValue(id, value);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="customFieldValue"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, CustomFieldValue customFieldValue, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="customFieldValue"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, CustomFieldValue customFieldValue, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (customFieldValue.IdOption.IsSet && customFieldValue.Id == null)
+                throw new JsonException("Cannot write null property CustomFieldValue.Id to non-nullable JSON property 'id'.");
+
             if (customFieldValue.ValueOption.IsSet && customFieldValue.Value == null)
-                throw new ArgumentNullException(nameof(customFieldValue.Value), "Property is required for class CustomFieldValue.");
+                throw new JsonException("Cannot write null property CustomFieldValue.Value to non-nullable JSON property 'value'.");
 
             if (customFieldValue.IdOption.IsSet)
                 writer.WriteNumber("id", customFieldValue.IdOption.Value!.Value);

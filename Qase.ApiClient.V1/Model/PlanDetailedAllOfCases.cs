@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CaseId
         /// </summary>
         [JsonPropertyName("case_id")]
-        public long? CaseId { get { return this.CaseIdOption; } set { this.CaseIdOption = new Option<long?>(value); } }
+        public long? CaseId { get { return this.CaseIdOption.Value; } set { this.CaseIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of AssigneeId
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets AssigneeId
         /// </summary>
         [JsonPropertyName("assignee_id")]
-        public long? AssigneeId { get { return this.AssigneeIdOption; } set { this.AssigneeIdOption = new Option<long?>(value); } }
+        public long? AssigneeId { get { return this.AssigneeIdOption.Value; } set { this.AssigneeIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="PlanDetailedAllOfCases" />
     /// </summary>
-    public class PlanDetailedAllOfCasesJsonConverter : JsonConverter<PlanDetailedAllOfCases>
+    public partial class PlanDetailedAllOfCasesJsonConverter : JsonConverter<PlanDetailedAllOfCases>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PlanDetailedAllOfCasesJsonConverter" /> class.
+        /// </summary>
+        public PlanDetailedAllOfCasesJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="PlanDetailedAllOfCases" />
         /// </summary>
@@ -157,7 +167,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (caseId.IsSet && caseId.Value == null)
-                throw new ArgumentNullException(nameof(caseId), "Property is not nullable for class PlanDetailedAllOfCases.");
+                throw new JsonException("Property is not nullable for class PlanDetailedAllOfCases: case_id.");
 
             return new PlanDetailedAllOfCases(caseId, assigneeId);
         }
@@ -168,7 +178,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planDetailedAllOfCases"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, PlanDetailedAllOfCases planDetailedAllOfCases, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -183,9 +192,11 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planDetailedAllOfCases"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, PlanDetailedAllOfCases planDetailedAllOfCases, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (planDetailedAllOfCases.CaseIdOption.IsSet && planDetailedAllOfCases.CaseId == null)
+                throw new JsonException("Cannot write null property PlanDetailedAllOfCases.CaseId to non-nullable JSON property 'case_id'.");
+
             if (planDetailedAllOfCases.CaseIdOption.IsSet)
                 writer.WriteNumber("case_id", planDetailedAllOfCases.CaseIdOption.Value!.Value);
 

@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public PlanListResponseAllOfResult? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<PlanListResponseAllOfResult?>(value); } }
+        public PlanListResponseAllOfResult? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<PlanListResponseAllOfResult?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="PlanListResponse" />
     /// </summary>
-    public class PlanListResponseJsonConverter : JsonConverter<PlanListResponse>
+    public partial class PlanListResponseJsonConverter : JsonConverter<PlanListResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PlanListResponseJsonConverter" /> class.
+        /// </summary>
+        public PlanListResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="PlanListResponse" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class PlanListResponse.");
+                throw new JsonException("Property is not nullable for class PlanListResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class PlanListResponse.");
+                throw new JsonException("Property is not nullable for class PlanListResponse: result.");
 
             return new PlanListResponse(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, PlanListResponse planListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="planListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, PlanListResponse planListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (planListResponse.StatusOption.IsSet && planListResponse.Status == null)
+                throw new JsonException("Cannot write null property PlanListResponse.Status to non-nullable JSON property 'status'.");
+
             if (planListResponse.ResultOption.IsSet && planListResponse.Result == null)
-                throw new ArgumentNullException(nameof(planListResponse.Result), "Property is required for class PlanListResponse.");
+                throw new JsonException("Cannot write null property PlanListResponse.Result to non-nullable JSON property 'result'.");
 
             if (planListResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", planListResponse.StatusOption.Value!.Value);

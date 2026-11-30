@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="BaseResponse" />
     /// </summary>
-    public class BaseResponseJsonConverter : JsonConverter<BaseResponse>
+    public partial class BaseResponseJsonConverter : JsonConverter<BaseResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseResponseJsonConverter" /> class.
+        /// </summary>
+        public BaseResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="BaseResponse" />
         /// </summary>
@@ -137,7 +147,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class BaseResponse.");
+                throw new JsonException("Property is not nullable for class BaseResponse: status.");
 
             return new BaseResponse(status);
         }
@@ -148,7 +158,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="baseResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, BaseResponse baseResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -163,9 +172,11 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="baseResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, BaseResponse baseResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (baseResponse.StatusOption.IsSet && baseResponse.Status == null)
+                throw new JsonException("Cannot write null property BaseResponse.Status to non-nullable JSON property 'status'.");
+
             if (baseResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", baseResponse.StatusOption.Value!.Value);
         }

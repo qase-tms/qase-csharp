@@ -80,7 +80,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>Author of the related test case (member id, name or email). If set and test case auto-creation is enabled, the author will be used to create the test case</value>
         [JsonPropertyName("author")]
-        public string? Author { get { return this.AuthorOption; } set { this.AuthorOption = new Option<string?>(value); } }
+        public string? Author { get { return this.AuthorOption.Value; } set { this.AuthorOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -93,7 +93,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Preconditions
@@ -106,7 +106,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Preconditions
         /// </summary>
         [JsonPropertyName("preconditions")]
-        public string? Preconditions { get { return this.PreconditionsOption; } set { this.PreconditionsOption = new Option<string?>(value); } }
+        public string? Preconditions { get { return this.PreconditionsOption.Value; } set { this.PreconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Postconditions
@@ -119,7 +119,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Postconditions
         /// </summary>
         [JsonPropertyName("postconditions")]
-        public string? Postconditions { get { return this.PostconditionsOption; } set { this.PostconditionsOption = new Option<string?>(value); } }
+        public string? Postconditions { get { return this.PostconditionsOption.Value; } set { this.PostconditionsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Layer
@@ -132,7 +132,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Layer
         /// </summary>
         [JsonPropertyName("layer")]
-        public string? Layer { get { return this.LayerOption; } set { this.LayerOption = new Option<string?>(value); } }
+        public string? Layer { get { return this.LayerOption.Value; } set { this.LayerOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Severity
@@ -145,7 +145,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Severity
         /// </summary>
         [JsonPropertyName("severity")]
-        public string? Severity { get { return this.SeverityOption; } set { this.SeverityOption = new Option<string?>(value); } }
+        public string? Severity { get { return this.SeverityOption.Value; } set { this.SeverityOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Priority
@@ -158,7 +158,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Priority
         /// </summary>
         [JsonPropertyName("priority")]
-        public string? Priority { get { return this.PriorityOption; } set { this.PriorityOption = new Option<string?>(value); } }
+        public string? Priority { get { return this.PriorityOption.Value; } set { this.PriorityOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Behavior
@@ -171,7 +171,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Behavior
         /// </summary>
         [JsonPropertyName("behavior")]
-        public string? Behavior { get { return this.BehaviorOption; } set { this.BehaviorOption = new Option<string?>(value); } }
+        public string? Behavior { get { return this.BehaviorOption.Value; } set { this.BehaviorOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Type
@@ -184,7 +184,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Type
         /// </summary>
         [JsonPropertyName("type")]
-        public string? Type { get { return this.TypeOption; } set { this.TypeOption = new Option<string?>(value); } }
+        public string? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Muted
@@ -197,7 +197,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Muted
         /// </summary>
         [JsonPropertyName("muted")]
-        public string? Muted { get { return this.MutedOption; } set { this.MutedOption = new Option<string?>(value); } }
+        public string? Muted { get { return this.MutedOption.Value; } set { this.MutedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsFlaky
@@ -210,7 +210,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets IsFlaky
         /// </summary>
         [JsonPropertyName("is_flaky")]
-        public string? IsFlaky { get { return this.IsFlakyOption; } set { this.IsFlakyOption = new Option<string?>(value); } }
+        public string? IsFlaky { get { return this.IsFlakyOption.Value; } set { this.IsFlakyOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Tags
@@ -224,7 +224,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>Comma-separated list of tag titles to assign to the test case</value>
         [JsonPropertyName("tags")]
-        public string? Tags { get { return this.TagsOption; } set { this.TagsOption = new Option<string?>(value); } }
+        public string? Tags { get { return this.TagsOption.Value; } set { this.TagsOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ExecutedBy
@@ -238,7 +238,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <value>User who executed the test (member id, name or email)</value>
         [JsonPropertyName("executed_by")]
-        public string? ExecutedBy { get { return this.ExecutedByOption; } set { this.ExecutedByOption = new Option<string?>(value); } }
+        public string? ExecutedBy { get { return this.ExecutedByOption.Value; } set { this.ExecutedByOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -277,7 +277,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -286,8 +286,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultCreateFields" />
     /// </summary>
-    public class ResultCreateFieldsJsonConverter : JsonConverter<ResultCreateFields>
+    public partial class ResultCreateFieldsJsonConverter : JsonConverter<ResultCreateFields>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultCreateFieldsJsonConverter" /> class.
+        /// </summary>
+        public ResultCreateFieldsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultCreateFields" />
         /// </summary>
@@ -380,43 +390,43 @@ namespace Qase.ApiClient.V2.Model
             }
 
             if (author.IsSet && author.Value == null)
-                throw new ArgumentNullException(nameof(author), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: author.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: description.");
 
             if (preconditions.IsSet && preconditions.Value == null)
-                throw new ArgumentNullException(nameof(preconditions), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: preconditions.");
 
             if (postconditions.IsSet && postconditions.Value == null)
-                throw new ArgumentNullException(nameof(postconditions), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: postconditions.");
 
             if (layer.IsSet && layer.Value == null)
-                throw new ArgumentNullException(nameof(layer), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: layer.");
 
             if (severity.IsSet && severity.Value == null)
-                throw new ArgumentNullException(nameof(severity), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: severity.");
 
             if (priority.IsSet && priority.Value == null)
-                throw new ArgumentNullException(nameof(priority), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: priority.");
 
             if (behavior.IsSet && behavior.Value == null)
-                throw new ArgumentNullException(nameof(behavior), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: behavior.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: type.");
 
             if (muted.IsSet && muted.Value == null)
-                throw new ArgumentNullException(nameof(muted), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: muted.");
 
             if (isFlaky.IsSet && isFlaky.Value == null)
-                throw new ArgumentNullException(nameof(isFlaky), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: is_flaky.");
 
             if (tags.IsSet && tags.Value == null)
-                throw new ArgumentNullException(nameof(tags), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: tags.");
 
             if (executedBy.IsSet && executedBy.Value == null)
-                throw new ArgumentNullException(nameof(executedBy), "Property is not nullable for class ResultCreateFields.");
+                throw new JsonException("Property is not nullable for class ResultCreateFields: executed_by.");
 
             return new ResultCreateFields(author, description, preconditions, postconditions, layer, severity, priority, behavior, type, muted, isFlaky, tags, executedBy);
         }
@@ -427,7 +437,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateFields"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultCreateFields resultCreateFields, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -442,47 +451,46 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateFields"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultCreateFields resultCreateFields, JsonSerializerOptions jsonSerializerOptions)
         {
             if (resultCreateFields.AuthorOption.IsSet && resultCreateFields.Author == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Author), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Author to non-nullable JSON property 'author'.");
 
             if (resultCreateFields.DescriptionOption.IsSet && resultCreateFields.Description == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Description), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Description to non-nullable JSON property 'description'.");
 
             if (resultCreateFields.PreconditionsOption.IsSet && resultCreateFields.Preconditions == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Preconditions), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Preconditions to non-nullable JSON property 'preconditions'.");
 
             if (resultCreateFields.PostconditionsOption.IsSet && resultCreateFields.Postconditions == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Postconditions), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Postconditions to non-nullable JSON property 'postconditions'.");
 
             if (resultCreateFields.LayerOption.IsSet && resultCreateFields.Layer == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Layer), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Layer to non-nullable JSON property 'layer'.");
 
             if (resultCreateFields.SeverityOption.IsSet && resultCreateFields.Severity == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Severity), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Severity to non-nullable JSON property 'severity'.");
 
             if (resultCreateFields.PriorityOption.IsSet && resultCreateFields.Priority == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Priority), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Priority to non-nullable JSON property 'priority'.");
 
             if (resultCreateFields.BehaviorOption.IsSet && resultCreateFields.Behavior == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Behavior), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Behavior to non-nullable JSON property 'behavior'.");
 
             if (resultCreateFields.TypeOption.IsSet && resultCreateFields.Type == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Type), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Type to non-nullable JSON property 'type'.");
 
             if (resultCreateFields.MutedOption.IsSet && resultCreateFields.Muted == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Muted), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Muted to non-nullable JSON property 'muted'.");
 
             if (resultCreateFields.IsFlakyOption.IsSet && resultCreateFields.IsFlaky == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.IsFlaky), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.IsFlaky to non-nullable JSON property 'is_flaky'.");
 
             if (resultCreateFields.TagsOption.IsSet && resultCreateFields.Tags == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.Tags), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.Tags to non-nullable JSON property 'tags'.");
 
             if (resultCreateFields.ExecutedByOption.IsSet && resultCreateFields.ExecutedBy == null)
-                throw new ArgumentNullException(nameof(resultCreateFields.ExecutedBy), "Property is required for class ResultCreateFields.");
+                throw new JsonException("Cannot write null property ResultCreateFields.ExecutedBy to non-nullable JSON property 'executed_by'.");
 
             if (resultCreateFields.AuthorOption.IsSet)
                 writer.WriteString("author", resultCreateFields.Author);

@@ -56,7 +56,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Team member id title.</value>
         [JsonPropertyName("member_id")]
-        public long? MemberId { get { return this.MemberIdOption; } set { this.MemberIdOption = new Option<long?>(value); } }
+        public long? MemberId { get { return this.MemberIdOption.Value; } set { this.MemberIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -83,7 +83,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -92,8 +92,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ProjectAccess" />
     /// </summary>
-    public class ProjectAccessJsonConverter : JsonConverter<ProjectAccess>
+    public partial class ProjectAccessJsonConverter : JsonConverter<ProjectAccess>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProjectAccessJsonConverter" /> class.
+        /// </summary>
+        public ProjectAccessJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ProjectAccess" />
         /// </summary>
@@ -138,7 +148,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (memberId.IsSet && memberId.Value == null)
-                throw new ArgumentNullException(nameof(memberId), "Property is not nullable for class ProjectAccess.");
+                throw new JsonException("Property is not nullable for class ProjectAccess: member_id.");
 
             return new ProjectAccess(memberId);
         }
@@ -149,7 +159,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectAccess"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ProjectAccess projectAccess, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -164,9 +173,11 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectAccess"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ProjectAccess projectAccess, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (projectAccess.MemberIdOption.IsSet && projectAccess.MemberId == null)
+                throw new JsonException("Cannot write null property ProjectAccess.MemberId to non-nullable JSON property 'member_id'.");
+
             if (projectAccess.MemberIdOption.IsSet)
                 writer.WriteNumber("member_id", projectAccess.MemberIdOption.Value!.Value);
         }

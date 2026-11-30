@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Total
         /// </summary>
         [JsonPropertyName("total")]
-        public int? Total { get { return this.TotalOption; } set { this.TotalOption = new Option<int?>(value); } }
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Active
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Active
         /// </summary>
         [JsonPropertyName("active")]
-        public int? Active { get { return this.ActiveOption; } set { this.ActiveOption = new Option<int?>(value); } }
+        public int? Active { get { return this.ActiveOption.Value; } set { this.ActiveOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ProjectCountsRuns" />
     /// </summary>
-    public class ProjectCountsRunsJsonConverter : JsonConverter<ProjectCountsRuns>
+    public partial class ProjectCountsRunsJsonConverter : JsonConverter<ProjectCountsRuns>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProjectCountsRunsJsonConverter" /> class.
+        /// </summary>
+        public ProjectCountsRunsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ProjectCountsRuns" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class ProjectCountsRuns.");
+                throw new JsonException("Property is not nullable for class ProjectCountsRuns: total.");
 
             if (active.IsSet && active.Value == null)
-                throw new ArgumentNullException(nameof(active), "Property is not nullable for class ProjectCountsRuns.");
+                throw new JsonException("Property is not nullable for class ProjectCountsRuns: active.");
 
             return new ProjectCountsRuns(total, active);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCountsRuns"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ProjectCountsRuns projectCountsRuns, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,9 +195,14 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCountsRuns"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ProjectCountsRuns projectCountsRuns, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (projectCountsRuns.TotalOption.IsSet && projectCountsRuns.Total == null)
+                throw new JsonException("Cannot write null property ProjectCountsRuns.Total to non-nullable JSON property 'total'.");
+
+            if (projectCountsRuns.ActiveOption.IsSet && projectCountsRuns.Active == null)
+                throw new JsonException("Cannot write null property ProjectCountsRuns.Active to non-nullable JSON property 'active'.");
+
             if (projectCountsRuns.TotalOption.IsSet)
                 writer.WriteNumber("total", projectCountsRuns.TotalOption.Value!.Value);
 

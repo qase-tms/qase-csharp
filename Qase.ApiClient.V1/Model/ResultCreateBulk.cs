@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -84,8 +84,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultCreateBulk" />
     /// </summary>
-    public class ResultCreateBulkJsonConverter : JsonConverter<ResultCreateBulk>
+    public partial class ResultCreateBulkJsonConverter : JsonConverter<ResultCreateBulk>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultCreateBulkJsonConverter" /> class.
+        /// </summary>
+        public ResultCreateBulkJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultCreateBulk" />
         /// </summary>
@@ -130,10 +140,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!results.IsSet)
-                throw new ArgumentException("Property is required for class ResultCreateBulk.", nameof(results));
+                throw new JsonException("Property is required for class ResultCreateBulk: results.");
 
             if (results.IsSet && results.Value == null)
-                throw new ArgumentNullException(nameof(results), "Property is not nullable for class ResultCreateBulk.");
+                throw new JsonException("Property is not nullable for class ResultCreateBulk: results.");
 
             return new ResultCreateBulk(results.Value!);
         }
@@ -144,7 +154,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateBulk"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultCreateBulk resultCreateBulk, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -159,12 +168,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreateBulk"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultCreateBulk resultCreateBulk, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (resultCreateBulk.Results == null)
-                throw new ArgumentNullException(nameof(resultCreateBulk.Results), "Property is required for class ResultCreateBulk.");
-
             writer.WritePropertyName("results");
             JsonSerializer.Serialize(writer, resultCreateBulk.Results, jsonSerializerOptions);
         }

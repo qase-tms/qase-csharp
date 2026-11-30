@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Hash
         /// </summary>
         [JsonPropertyName("hash")]
-        public string? Hash { get { return this.HashOption; } set { this.HashOption = new Option<string?>(value); } }
+        public string? Hash { get { return this.HashOption.Value; } set { this.HashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="HashResponseAllOfResult" />
     /// </summary>
-    public class HashResponseAllOfResultJsonConverter : JsonConverter<HashResponseAllOfResult>
+    public partial class HashResponseAllOfResultJsonConverter : JsonConverter<HashResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HashResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public HashResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="HashResponseAllOfResult" />
         /// </summary>
@@ -137,7 +147,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (hash.IsSet && hash.Value == null)
-                throw new ArgumentNullException(nameof(hash), "Property is not nullable for class HashResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class HashResponseAllOfResult: hash.");
 
             return new HashResponseAllOfResult(hash);
         }
@@ -148,7 +158,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="hashResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, HashResponseAllOfResult hashResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -163,11 +172,10 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="hashResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, HashResponseAllOfResult hashResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             if (hashResponseAllOfResult.HashOption.IsSet && hashResponseAllOfResult.Hash == null)
-                throw new ArgumentNullException(nameof(hashResponseAllOfResult.Hash), "Property is required for class HashResponseAllOfResult.");
+                throw new JsonException("Cannot write null property HashResponseAllOfResult.Hash to non-nullable JSON property 'hash'.");
 
             if (hashResponseAllOfResult.HashOption.IsSet)
                 writer.WriteString("hash", hashResponseAllOfResult.Hash);

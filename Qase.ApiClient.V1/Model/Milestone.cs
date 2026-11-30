@@ -137,7 +137,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public StatusEnum? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
+        public StatusEnum? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<StatusEnum?>(value); } }
 
         /// <summary>
         /// Used to track the state of Id
@@ -150,7 +150,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -163,7 +163,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -176,7 +176,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of DueDate
@@ -190,7 +190,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("due_date")]
-        public DateTime? DueDate { get { return this.DueDateOption; } set { this.DueDateOption = new Option<DateTime?>(value); } }
+        public DateTime? DueDate { get { return this.DueDateOption.Value; } set { this.DueDateOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of Created
@@ -206,7 +206,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("created")]
         [Obsolete]
-        public string? Created { get { return this.CreatedOption; } set { this.CreatedOption = new Option<string?>(value); } }
+        public string? Created { get { return this.CreatedOption.Value; } set { this.CreatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Updated
@@ -222,7 +222,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("updated")]
         [Obsolete]
-        public string? Updated { get { return this.UpdatedOption; } set { this.UpdatedOption = new Option<string?>(value); } }
+        public string? Updated { get { return this.UpdatedOption.Value; } set { this.UpdatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of CreatedAt
@@ -236,7 +236,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("created_at")]
-        public DateTime? CreatedAt { get { return this.CreatedAtOption; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? CreatedAt { get { return this.CreatedAtOption.Value; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of UpdatedAt
@@ -250,7 +250,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("updated_at")]
-        public DateTime? UpdatedAt { get { return this.UpdatedAtOption; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? UpdatedAt { get { return this.UpdatedAtOption.Value; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -285,7 +285,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -294,22 +294,17 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="Milestone" />
     /// </summary>
-    public class MilestoneJsonConverter : JsonConverter<Milestone>
+    public partial class MilestoneJsonConverter : JsonConverter<Milestone>
     {
-        /// <summary>
-        /// The format to use to serialize DueDate
-        /// </summary>
-        public static string DueDateFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        partial void OnCreated();
 
         /// <summary>
-        /// The format to use to serialize CreatedAt
+        /// Initializes a new instance of the <see cref="MilestoneJsonConverter" /> class.
         /// </summary>
-        public static string CreatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
-
-        /// <summary>
-        /// The format to use to serialize UpdatedAt
-        /// </summary>
-        public static string UpdatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        public MilestoneJsonConverter()
+        {
+            OnCreated();
+        }
 
         /// <summary>
         /// Deserializes json to <see cref="Milestone" />
@@ -365,7 +360,12 @@ namespace Qase.ApiClient.V1.Model
                         case "status":
                             string? statusRawValue = utf8JsonReader.GetString();
                             if (statusRawValue != null)
-                                status = new Option<Milestone.StatusEnum?>(Milestone.StatusEnumFromStringOrDefault(statusRawValue));
+                            {
+                                Milestone.StatusEnum? statusValue = Milestone.StatusEnumFromStringOrDefault(statusRawValue);
+                                if (statusValue == null)
+                                    throw new JsonException();
+                                status = new Option<Milestone.StatusEnum?>(statusValue);
+                            }
                             break;
                         case "due_date":
                             dueDate = new Option<DateTime?>(JsonSerializer.Deserialize<DateTime?>(ref utf8JsonReader, jsonSerializerOptions));
@@ -389,22 +389,22 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class Milestone.");
+                throw new JsonException("Property is not nullable for class Milestone: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class Milestone.");
+                throw new JsonException("Property is not nullable for class Milestone: title.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class Milestone.");
+                throw new JsonException("Property is not nullable for class Milestone: status.");
 
             if (created.IsSet && created.Value == null)
-                throw new ArgumentNullException(nameof(created), "Property is not nullable for class Milestone.");
+                throw new JsonException("Property is not nullable for class Milestone: created.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class Milestone.");
+                throw new JsonException("Property is not nullable for class Milestone: created_at.");
 
             if (updatedAt.IsSet && updatedAt.Value == null)
-                throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class Milestone.");
+                throw new JsonException("Property is not nullable for class Milestone: updated_at.");
 
             return new Milestone(id, title, description, status, dueDate, created, updated, createdAt, updatedAt);
         }
@@ -415,7 +415,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestone"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, Milestone milestone, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -430,14 +429,25 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="milestone"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, Milestone milestone, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (milestone.IdOption.IsSet && milestone.Id == null)
+                throw new JsonException("Cannot write null property Milestone.Id to non-nullable JSON property 'id'.");
+
             if (milestone.TitleOption.IsSet && milestone.Title == null)
-                throw new ArgumentNullException(nameof(milestone.Title), "Property is required for class Milestone.");
+                throw new JsonException("Cannot write null property Milestone.Title to non-nullable JSON property 'title'.");
+
+            if (milestone.StatusOption.IsSet && milestone.Status == null)
+                throw new JsonException("Cannot write null property Milestone.Status to non-nullable JSON property 'status'.");
 
             if (milestone.CreatedOption.IsSet && milestone.Created == null)
-                throw new ArgumentNullException(nameof(milestone.Created), "Property is required for class Milestone.");
+                throw new JsonException("Cannot write null property Milestone.Created to non-nullable JSON property 'created'.");
+
+            if (milestone.CreatedAtOption.IsSet && milestone.CreatedAt == null)
+                throw new JsonException("Cannot write null property Milestone.CreatedAt to non-nullable JSON property 'created_at'.");
+
+            if (milestone.UpdatedAtOption.IsSet && milestone.UpdatedAt == null)
+                throw new JsonException("Cannot write null property Milestone.UpdatedAt to non-nullable JSON property 'updated_at'.");
 
             if (milestone.IdOption.IsSet)
                 writer.WriteNumber("id", milestone.IdOption.Value!.Value);
@@ -451,11 +461,17 @@ namespace Qase.ApiClient.V1.Model
                 else
                     writer.WriteNull("description");
 
-            var statusRawValue = Milestone.StatusEnumToJsonValue(milestone.StatusOption.Value!.Value);
-            writer.WriteString("status", statusRawValue);
+            if (milestone.StatusOption.IsSet)
+            {
+                var statusRawValue = Milestone.StatusEnumToJsonValue(milestone.StatusOption.Value!.Value);
+                writer.WriteString("status", statusRawValue);
+            }
             if (milestone.DueDateOption.IsSet)
                 if (milestone.DueDateOption.Value != null)
-                    writer.WriteString("due_date", milestone.DueDateOption.Value!.Value.ToString(DueDateFormat));
+                {
+                    writer.WritePropertyName("due_date");
+                    JsonSerializer.Serialize(writer, milestone.DueDateOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("due_date");
 
@@ -469,10 +485,16 @@ namespace Qase.ApiClient.V1.Model
                     writer.WriteNull("updated");
 
             if (milestone.CreatedAtOption.IsSet)
-                writer.WriteString("created_at", milestone.CreatedAtOption.Value!.Value.ToString(CreatedAtFormat));
+            {
+                writer.WritePropertyName("created_at");
+                JsonSerializer.Serialize(writer, milestone.CreatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (milestone.UpdatedAtOption.IsSet)
-                writer.WriteString("updated_at", milestone.UpdatedAtOption.Value!.Value.ToString(UpdatedAtFormat));
+            {
+                writer.WritePropertyName("updated_at");
+                JsonSerializer.Serialize(writer, milestone.UpdatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
         }
     }
 }

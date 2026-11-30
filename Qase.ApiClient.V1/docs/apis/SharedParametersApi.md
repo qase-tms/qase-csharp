@@ -52,7 +52,7 @@ Create a new shared parameter
 
 <a id="deletesharedparameter"></a>
 # **DeleteSharedParameter**
-> UuidResponse1 DeleteSharedParameter (Guid id)
+> UuidResponse DeleteSharedParameter (Guid id)
 
 Delete shared parameter
 
@@ -67,7 +67,7 @@ Delete shared parameter along with all its usages in test cases and reviews.
 
 ### Return type
 
-[**UuidResponse1**](UuidResponse1.md)
+[**UuidResponse**](UuidResponse.md)
 
 ### Authorization
 
@@ -175,7 +175,7 @@ Get all shared parameters
 
 <a id="updatesharedparameter"></a>
 # **UpdateSharedParameter**
-> UuidResponse1 UpdateSharedParameter (Guid id, SharedParameterUpdate sharedParameterUpdate)
+> UuidResponse UpdateSharedParameter (Guid id, SharedParameterUpdate sharedParameterUpdate)
 
 Update shared parameter
 
@@ -189,7 +189,7 @@ Update shared parameter
 
 ### Return type
 
-[**UuidResponse1**](UuidResponse1.md)
+[**UuidResponse**](UuidResponse.md)
 
 ### Authorization
 

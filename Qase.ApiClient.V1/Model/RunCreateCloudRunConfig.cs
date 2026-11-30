@@ -137,7 +137,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>The browser to be used for the cloud run</value>
         [JsonPropertyName("browser")]
-        public BrowserEnum? Browser { get { return this.BrowserOption; } set { this.BrowserOption = new Option<BrowserEnum?>(value); } }
+        public BrowserEnum? Browser { get { return this.BrowserOption.Value; } set { this.BrowserOption = new Option<BrowserEnum?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -164,7 +164,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -173,8 +173,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunCreateCloudRunConfig" />
     /// </summary>
-    public class RunCreateCloudRunConfigJsonConverter : JsonConverter<RunCreateCloudRunConfig>
+    public partial class RunCreateCloudRunConfigJsonConverter : JsonConverter<RunCreateCloudRunConfig>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunCreateCloudRunConfigJsonConverter" /> class.
+        /// </summary>
+        public RunCreateCloudRunConfigJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunCreateCloudRunConfig" />
         /// </summary>
@@ -212,7 +222,12 @@ namespace Qase.ApiClient.V1.Model
                         case "browser":
                             string? browserRawValue = utf8JsonReader.GetString();
                             if (browserRawValue != null)
-                                browser = new Option<RunCreateCloudRunConfig.BrowserEnum?>(RunCreateCloudRunConfig.BrowserEnumFromStringOrDefault(browserRawValue));
+                            {
+                                RunCreateCloudRunConfig.BrowserEnum? browserValue = RunCreateCloudRunConfig.BrowserEnumFromStringOrDefault(browserRawValue);
+                                if (browserValue == null)
+                                    throw new JsonException();
+                                browser = new Option<RunCreateCloudRunConfig.BrowserEnum?>(browserValue);
+                            }
                             break;
                         default:
                             break;
@@ -221,7 +236,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (browser.IsSet && browser.Value == null)
-                throw new ArgumentNullException(nameof(browser), "Property is not nullable for class RunCreateCloudRunConfig.");
+                throw new JsonException("Property is not nullable for class RunCreateCloudRunConfig: browser.");
 
             return new RunCreateCloudRunConfig(browser);
         }
@@ -232,7 +247,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runCreateCloudRunConfig"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunCreateCloudRunConfig runCreateCloudRunConfig, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -247,11 +261,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runCreateCloudRunConfig"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunCreateCloudRunConfig runCreateCloudRunConfig, JsonSerializerOptions jsonSerializerOptions)
         {
-            var browserRawValue = RunCreateCloudRunConfig.BrowserEnumToJsonValue(runCreateCloudRunConfig.BrowserOption.Value!.Value);
-            writer.WriteString("browser", browserRawValue);
+            if (runCreateCloudRunConfig.BrowserOption.IsSet && runCreateCloudRunConfig.Browser == null)
+                throw new JsonException("Cannot write null property RunCreateCloudRunConfig.Browser to non-nullable JSON property 'browser'.");
+
+            if (runCreateCloudRunConfig.BrowserOption.IsSet)
+            {
+                var browserRawValue = RunCreateCloudRunConfig.BrowserEnumToJsonValue(runCreateCloudRunConfig.BrowserOption.Value!.Value);
+                writer.WriteString("browser", browserRawValue);
+            }
         }
     }
 }

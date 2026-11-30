@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Code
         /// </summary>
         [JsonPropertyName("code")]
-        public string? Code { get { return this.CodeOption; } set { this.CodeOption = new Option<string?>(value); } }
+        public string? Code { get { return this.CodeOption.Value; } set { this.CodeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ProjectCodeResponseAllOfResult" />
     /// </summary>
-    public class ProjectCodeResponseAllOfResultJsonConverter : JsonConverter<ProjectCodeResponseAllOfResult>
+    public partial class ProjectCodeResponseAllOfResultJsonConverter : JsonConverter<ProjectCodeResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProjectCodeResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public ProjectCodeResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ProjectCodeResponseAllOfResult" />
         /// </summary>
@@ -137,7 +147,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (code.IsSet && code.Value == null)
-                throw new ArgumentNullException(nameof(code), "Property is not nullable for class ProjectCodeResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class ProjectCodeResponseAllOfResult: code.");
 
             return new ProjectCodeResponseAllOfResult(code);
         }
@@ -148,7 +158,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCodeResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ProjectCodeResponseAllOfResult projectCodeResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -163,11 +172,10 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCodeResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ProjectCodeResponseAllOfResult projectCodeResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             if (projectCodeResponseAllOfResult.CodeOption.IsSet && projectCodeResponseAllOfResult.Code == null)
-                throw new ArgumentNullException(nameof(projectCodeResponseAllOfResult.Code), "Property is required for class ProjectCodeResponseAllOfResult.");
+                throw new JsonException("Cannot write null property ProjectCodeResponseAllOfResult.Code to non-nullable JSON property 'code'.");
 
             if (projectCodeResponseAllOfResult.CodeOption.IsSet)
                 writer.WriteString("code", projectCodeResponseAllOfResult.Code);

@@ -84,12 +84,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -99,8 +99,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ConfigurationCreate" />
     /// </summary>
-    public class ConfigurationCreateJsonConverter : JsonConverter<ConfigurationCreate>
+    public partial class ConfigurationCreateJsonConverter : JsonConverter<ConfigurationCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConfigurationCreateJsonConverter" /> class.
+        /// </summary>
+        public ConfigurationCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ConfigurationCreate" />
         /// </summary>
@@ -149,16 +159,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class ConfigurationCreate.", nameof(title));
+                throw new JsonException("Property is required for class ConfigurationCreate: title.");
 
             if (!groupId.IsSet)
-                throw new ArgumentException("Property is required for class ConfigurationCreate.", nameof(groupId));
+                throw new JsonException("Property is required for class ConfigurationCreate: group_id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ConfigurationCreate.");
+                throw new JsonException("Property is not nullable for class ConfigurationCreate: title.");
 
             if (groupId.IsSet && groupId.Value == null)
-                throw new ArgumentNullException(nameof(groupId), "Property is not nullable for class ConfigurationCreate.");
+                throw new JsonException("Property is not nullable for class ConfigurationCreate: group_id.");
 
             return new ConfigurationCreate(title.Value!, groupId.Value!.Value!);
         }
@@ -169,7 +179,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="configurationCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ConfigurationCreate configurationCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -184,12 +193,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="configurationCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ConfigurationCreate configurationCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (configurationCreate.Title == null)
-                throw new ArgumentNullException(nameof(configurationCreate.Title), "Property is required for class ConfigurationCreate.");
-
             writer.WriteString("title", configurationCreate.Title);
 
             writer.WriteNumber("group_id", configurationCreate.GroupId);

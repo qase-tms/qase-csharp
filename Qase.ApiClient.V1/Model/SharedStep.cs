@@ -77,7 +77,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Hash
         /// </summary>
         [JsonPropertyName("hash")]
-        public string? Hash { get { return this.HashOption; } set { this.HashOption = new Option<string?>(value); } }
+        public string? Hash { get { return this.HashOption.Value; } set { this.HashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -90,7 +90,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Action
@@ -103,7 +103,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Action
         /// </summary>
         [JsonPropertyName("action")]
-        public string? Action { get { return this.ActionOption; } set { this.ActionOption = new Option<string?>(value); } }
+        public string? Action { get { return this.ActionOption.Value; } set { this.ActionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ExpectedResult
@@ -116,7 +116,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ExpectedResult
         /// </summary>
         [JsonPropertyName("expected_result")]
-        public string? ExpectedResult { get { return this.ExpectedResultOption; } set { this.ExpectedResultOption = new Option<string?>(value); } }
+        public string? ExpectedResult { get { return this.ExpectedResultOption.Value; } set { this.ExpectedResultOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -129,7 +129,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Steps
         /// </summary>
         [JsonPropertyName("steps")]
-        public List<SharedStepContent>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<SharedStepContent>?>(value); } }
+        public List<SharedStepContent>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<SharedStepContent>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Data
@@ -142,7 +142,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Data
         /// </summary>
         [JsonPropertyName("data")]
-        public string? Data { get { return this.DataOption; } set { this.DataOption = new Option<string?>(value); } }
+        public string? Data { get { return this.DataOption.Value; } set { this.DataOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Cases
@@ -155,7 +155,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Cases
         /// </summary>
         [JsonPropertyName("cases")]
-        public List<long>? Cases { get { return this.CasesOption; } set { this.CasesOption = new Option<List<long>?>(value); } }
+        public List<long>? Cases { get { return this.CasesOption.Value; } set { this.CasesOption = new Option<List<long>?>(value); } }
 
         /// <summary>
         /// Used to track the state of CasesCount
@@ -168,7 +168,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CasesCount
         /// </summary>
         [JsonPropertyName("cases_count")]
-        public int? CasesCount { get { return this.CasesCountOption; } set { this.CasesCountOption = new Option<int?>(value); } }
+        public int? CasesCount { get { return this.CasesCountOption.Value; } set { this.CasesCountOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Created
@@ -184,7 +184,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("created")]
         [Obsolete]
-        public string? Created { get { return this.CreatedOption; } set { this.CreatedOption = new Option<string?>(value); } }
+        public string? Created { get { return this.CreatedOption.Value; } set { this.CreatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Updated
@@ -200,7 +200,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("updated")]
         [Obsolete]
-        public string? Updated { get { return this.UpdatedOption; } set { this.UpdatedOption = new Option<string?>(value); } }
+        public string? Updated { get { return this.UpdatedOption.Value; } set { this.UpdatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of CreatedAt
@@ -214,7 +214,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("created_at")]
-        public DateTime? CreatedAt { get { return this.CreatedAtOption; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? CreatedAt { get { return this.CreatedAtOption.Value; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of UpdatedAt
@@ -228,7 +228,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("updated_at")]
-        public DateTime? UpdatedAt { get { return this.UpdatedAtOption; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? UpdatedAt { get { return this.UpdatedAtOption.Value; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -266,7 +266,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -275,17 +275,17 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedStep" />
     /// </summary>
-    public class SharedStepJsonConverter : JsonConverter<SharedStep>
+    public partial class SharedStepJsonConverter : JsonConverter<SharedStep>
     {
-        /// <summary>
-        /// The format to use to serialize CreatedAt
-        /// </summary>
-        public static string CreatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        partial void OnCreated();
 
         /// <summary>
-        /// The format to use to serialize UpdatedAt
+        /// Initializes a new instance of the <see cref="SharedStepJsonConverter" /> class.
         /// </summary>
-        public static string UpdatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        public SharedStepJsonConverter()
+        {
+            OnCreated();
+        }
 
         /// <summary>
         /// Deserializes json to <see cref="SharedStep" />
@@ -375,40 +375,40 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (hash.IsSet && hash.Value == null)
-                throw new ArgumentNullException(nameof(hash), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: hash.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: title.");
 
             if (action.IsSet && action.Value == null)
-                throw new ArgumentNullException(nameof(action), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: action.");
 
             if (expectedResult.IsSet && expectedResult.Value == null)
-                throw new ArgumentNullException(nameof(expectedResult), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: expected_result.");
 
             if (steps.IsSet && steps.Value == null)
-                throw new ArgumentNullException(nameof(steps), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: steps.");
 
             if (data.IsSet && data.Value == null)
-                throw new ArgumentNullException(nameof(data), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: data.");
 
             if (cases.IsSet && cases.Value == null)
-                throw new ArgumentNullException(nameof(cases), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: cases.");
 
             if (casesCount.IsSet && casesCount.Value == null)
-                throw new ArgumentNullException(nameof(casesCount), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: cases_count.");
 
             if (created.IsSet && created.Value == null)
-                throw new ArgumentNullException(nameof(created), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: created.");
 
             if (updated.IsSet && updated.Value == null)
-                throw new ArgumentNullException(nameof(updated), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: updated.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: created_at.");
 
             if (updatedAt.IsSet && updatedAt.Value == null)
-                throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class SharedStep.");
+                throw new JsonException("Property is not nullable for class SharedStep: updated_at.");
 
             return new SharedStep(hash, title, action, expectedResult, steps, data, cases, casesCount, created, updated, createdAt, updatedAt);
         }
@@ -419,7 +419,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStep"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedStep sharedStep, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -434,35 +433,43 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStep"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedStep sharedStep, JsonSerializerOptions jsonSerializerOptions)
         {
             if (sharedStep.HashOption.IsSet && sharedStep.Hash == null)
-                throw new ArgumentNullException(nameof(sharedStep.Hash), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Hash to non-nullable JSON property 'hash'.");
 
             if (sharedStep.TitleOption.IsSet && sharedStep.Title == null)
-                throw new ArgumentNullException(nameof(sharedStep.Title), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Title to non-nullable JSON property 'title'.");
 
             if (sharedStep.ActionOption.IsSet && sharedStep.Action == null)
-                throw new ArgumentNullException(nameof(sharedStep.Action), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Action to non-nullable JSON property 'action'.");
 
             if (sharedStep.ExpectedResultOption.IsSet && sharedStep.ExpectedResult == null)
-                throw new ArgumentNullException(nameof(sharedStep.ExpectedResult), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.ExpectedResult to non-nullable JSON property 'expected_result'.");
 
             if (sharedStep.StepsOption.IsSet && sharedStep.Steps == null)
-                throw new ArgumentNullException(nameof(sharedStep.Steps), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Steps to non-nullable JSON property 'steps'.");
 
             if (sharedStep.DataOption.IsSet && sharedStep.Data == null)
-                throw new ArgumentNullException(nameof(sharedStep.Data), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Data to non-nullable JSON property 'data'.");
 
             if (sharedStep.CasesOption.IsSet && sharedStep.Cases == null)
-                throw new ArgumentNullException(nameof(sharedStep.Cases), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Cases to non-nullable JSON property 'cases'.");
+
+            if (sharedStep.CasesCountOption.IsSet && sharedStep.CasesCount == null)
+                throw new JsonException("Cannot write null property SharedStep.CasesCount to non-nullable JSON property 'cases_count'.");
 
             if (sharedStep.CreatedOption.IsSet && sharedStep.Created == null)
-                throw new ArgumentNullException(nameof(sharedStep.Created), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Created to non-nullable JSON property 'created'.");
 
             if (sharedStep.UpdatedOption.IsSet && sharedStep.Updated == null)
-                throw new ArgumentNullException(nameof(sharedStep.Updated), "Property is required for class SharedStep.");
+                throw new JsonException("Cannot write null property SharedStep.Updated to non-nullable JSON property 'updated'.");
+
+            if (sharedStep.CreatedAtOption.IsSet && sharedStep.CreatedAt == null)
+                throw new JsonException("Cannot write null property SharedStep.CreatedAt to non-nullable JSON property 'created_at'.");
+
+            if (sharedStep.UpdatedAtOption.IsSet && sharedStep.UpdatedAt == null)
+                throw new JsonException("Cannot write null property SharedStep.UpdatedAt to non-nullable JSON property 'updated_at'.");
 
             if (sharedStep.HashOption.IsSet)
                 writer.WriteString("hash", sharedStep.Hash);
@@ -499,10 +506,16 @@ namespace Qase.ApiClient.V1.Model
                 writer.WriteString("updated", sharedStep.Updated);
 
             if (sharedStep.CreatedAtOption.IsSet)
-                writer.WriteString("created_at", sharedStep.CreatedAtOption.Value!.Value.ToString(CreatedAtFormat));
+            {
+                writer.WritePropertyName("created_at");
+                JsonSerializer.Serialize(writer, sharedStep.CreatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (sharedStep.UpdatedAtOption.IsSet)
-                writer.WriteString("updated_at", sharedStep.UpdatedAtOption.Value!.Value.ToString(UpdatedAtFormat));
+            {
+                writer.WritePropertyName("updated_at");
+                JsonSerializer.Serialize(writer, sharedStep.UpdatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
         }
     }
 }

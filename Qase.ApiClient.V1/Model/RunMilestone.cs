@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Description
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunMilestone" />
     /// </summary>
-    public class RunMilestoneJsonConverter : JsonConverter<RunMilestone>
+    public partial class RunMilestoneJsonConverter : JsonConverter<RunMilestone>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunMilestoneJsonConverter" /> class.
+        /// </summary>
+        public RunMilestoneJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunMilestone" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class RunMilestone.");
+                throw new JsonException("Property is not nullable for class RunMilestone: title.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class RunMilestone.");
+                throw new JsonException("Property is not nullable for class RunMilestone: description.");
 
             return new RunMilestone(title, description);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runMilestone"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunMilestone runMilestone, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,14 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runMilestone"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunMilestone runMilestone, JsonSerializerOptions jsonSerializerOptions)
         {
             if (runMilestone.TitleOption.IsSet && runMilestone.Title == null)
-                throw new ArgumentNullException(nameof(runMilestone.Title), "Property is required for class RunMilestone.");
+                throw new JsonException("Cannot write null property RunMilestone.Title to non-nullable JSON property 'title'.");
 
             if (runMilestone.DescriptionOption.IsSet && runMilestone.Description == null)
-                throw new ArgumentNullException(nameof(runMilestone.Description), "Property is required for class RunMilestone.");
+                throw new JsonException("Cannot write null property RunMilestone.Description to non-nullable JSON property 'description'.");
 
             if (runMilestone.TitleOption.IsSet)
                 writer.WriteString("title", runMilestone.Title);

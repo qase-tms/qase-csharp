@@ -88,7 +88,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CaseId
         /// </summary>
         [JsonPropertyName("case_id")]
-        public long? CaseId { get { return this.CaseIdOption; } set { this.CaseIdOption = new Option<long?>(value); } }
+        public long? CaseId { get { return this.CaseIdOption.Value; } set { this.CaseIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Case
@@ -101,7 +101,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Case
         /// </summary>
         [JsonPropertyName("case")]
-        public ResultCreateCase? Case { get { return this.CaseOption; } set { this.CaseOption = new Option<ResultCreateCase?>(value); } }
+        public ResultCreateCase? Case { get { return this.CaseOption.Value; } set { this.CaseOption = new Option<ResultCreateCase?>(value); } }
 
         /// <summary>
         /// Used to track the state of StartTime
@@ -114,7 +114,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets StartTime
         /// </summary>
         [JsonPropertyName("start_time")]
-        public int? StartTime { get { return this.StartTimeOption; } set { this.StartTimeOption = new Option<int?>(value); } }
+        public int? StartTime { get { return this.StartTimeOption.Value; } set { this.StartTimeOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Time
@@ -127,7 +127,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Time
         /// </summary>
         [JsonPropertyName("time")]
-        public long? Time { get { return this.TimeOption; } set { this.TimeOption = new Option<long?>(value); } }
+        public long? Time { get { return this.TimeOption.Value; } set { this.TimeOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of TimeMs
@@ -140,7 +140,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets TimeMs
         /// </summary>
         [JsonPropertyName("time_ms")]
-        public long? TimeMs { get { return this.TimeMsOption; } set { this.TimeMsOption = new Option<long?>(value); } }
+        public long? TimeMs { get { return this.TimeMsOption.Value; } set { this.TimeMsOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Defect
@@ -153,7 +153,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Defect
         /// </summary>
         [JsonPropertyName("defect")]
-        public bool? Defect { get { return this.DefectOption; } set { this.DefectOption = new Option<bool?>(value); } }
+        public bool? Defect { get { return this.DefectOption.Value; } set { this.DefectOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -166,7 +166,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<string>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
+        public List<string>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Stacktrace
@@ -179,7 +179,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Stacktrace
         /// </summary>
         [JsonPropertyName("stacktrace")]
-        public string? Stacktrace { get { return this.StacktraceOption; } set { this.StacktraceOption = new Option<string?>(value); } }
+        public string? Stacktrace { get { return this.StacktraceOption.Value; } set { this.StacktraceOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Comment
@@ -192,7 +192,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Comment
         /// </summary>
         [JsonPropertyName("comment")]
-        public string? Comment { get { return this.CommentOption; } set { this.CommentOption = new Option<string?>(value); } }
+        public string? Comment { get { return this.CommentOption.Value; } set { this.CommentOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Param
@@ -206,7 +206,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>A map of parameters (name &#x3D;&gt; value)</value>
         [JsonPropertyName("param")]
-        public Dictionary<string, string>? Param { get { return this.ParamOption; } set { this.ParamOption = new Option<Dictionary<string, string>?>(value); } }
+        public Dictionary<string, string>? Param { get { return this.ParamOption.Value; } set { this.ParamOption = new Option<Dictionary<string, string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of ParamGroups
@@ -220,7 +220,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>List parameter groups by name only. Add their values in the &#39;param&#39; field</value>
         [JsonPropertyName("param_groups")]
-        public List<List<string>>? ParamGroups { get { return this.ParamGroupsOption; } set { this.ParamGroupsOption = new Option<List<List<string>>?>(value); } }
+        public List<List<string>>? ParamGroups { get { return this.ParamGroupsOption.Value; } set { this.ParamGroupsOption = new Option<List<List<string>>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -233,7 +233,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Steps
         /// </summary>
         [JsonPropertyName("steps")]
-        public List<TestStepResultCreate>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<TestStepResultCreate>?>(value); } }
+        public List<TestStepResultCreate>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<TestStepResultCreate>?>(value); } }
 
         /// <summary>
         /// Used to track the state of AuthorId
@@ -246,7 +246,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets AuthorId
         /// </summary>
         [JsonPropertyName("author_id")]
-        public long? AuthorId { get { return this.AuthorIdOption; } set { this.AuthorIdOption = new Option<long?>(value); } }
+        public long? AuthorId { get { return this.AuthorIdOption.Value; } set { this.AuthorIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -286,36 +286,36 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // StartTime (int) minimum
             if (this.StartTimeOption.IsSet && this.StartTimeOption.Value < (int)0)
             {
-                yield return new ValidationResult("Invalid value for StartTime, must be a value greater than or equal to 0.", new [] { "StartTime" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for StartTime, must be a value greater than or equal to 0.", new [] { "StartTime" });
             }
 
             // Time (long) maximum
             if (this.TimeOption.IsSet && this.TimeOption.Value > (long)31536000)
             {
-                yield return new ValidationResult("Invalid value for Time, must be a value less than or equal to 31536000.", new [] { "Time" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Time, must be a value less than or equal to 31536000.", new [] { "Time" });
             }
 
             // Time (long) minimum
             if (this.TimeOption.IsSet && this.TimeOption.Value < (long)0)
             {
-                yield return new ValidationResult("Invalid value for Time, must be a value greater than or equal to 0.", new [] { "Time" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Time, must be a value greater than or equal to 0.", new [] { "Time" });
             }
 
             // TimeMs (long) maximum
             if (this.TimeMsOption.IsSet && this.TimeMsOption.Value > (long)31536000000)
             {
-                yield return new ValidationResult("Invalid value for TimeMs, must be a value less than or equal to 31536000000.", new [] { "TimeMs" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeMs, must be a value less than or equal to 31536000000.", new [] { "TimeMs" });
             }
 
             // TimeMs (long) minimum
             if (this.TimeMsOption.IsSet && this.TimeMsOption.Value < (long)0)
             {
-                yield return new ValidationResult("Invalid value for TimeMs, must be a value greater than or equal to 0.", new [] { "TimeMs" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for TimeMs, must be a value greater than or equal to 0.", new [] { "TimeMs" });
             }
 
             yield break;
@@ -325,8 +325,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultCreate" />
     /// </summary>
-    public class ResultCreateJsonConverter : JsonConverter<ResultCreate>
+    public partial class ResultCreateJsonConverter : JsonConverter<ResultCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultCreateJsonConverter" /> class.
+        /// </summary>
+        public ResultCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultCreate" />
         /// </summary>
@@ -423,16 +433,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!status.IsSet)
-                throw new ArgumentException("Property is required for class ResultCreate.", nameof(status));
+                throw new JsonException("Property is required for class ResultCreate: status.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: status.");
 
             if (caseId.IsSet && caseId.Value == null)
-                throw new ArgumentNullException(nameof(caseId), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: case_id.");
 
             if (varCase.IsSet && varCase.Value == null)
-                throw new ArgumentNullException(nameof(varCase), "Property is not nullable for class ResultCreate.");
+                throw new JsonException("Property is not nullable for class ResultCreate: case.");
 
             return new ResultCreate(status.Value!, caseId, varCase, startTime, time, timeMs, defect, attachments, stacktrace, comment, param, paramGroups, steps, authorId);
         }
@@ -443,7 +453,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultCreate resultCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -458,14 +467,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="resultCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultCreate resultCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (resultCreate.Status == null)
-                throw new ArgumentNullException(nameof(resultCreate.Status), "Property is required for class ResultCreate.");
+            if (resultCreate.CaseIdOption.IsSet && resultCreate.CaseId == null)
+                throw new JsonException("Cannot write null property ResultCreate.CaseId to non-nullable JSON property 'case_id'.");
 
             if (resultCreate.CaseOption.IsSet && resultCreate.Case == null)
-                throw new ArgumentNullException(nameof(resultCreate.Case), "Property is required for class ResultCreate.");
+                throw new JsonException("Cannot write null property ResultCreate.Case to non-nullable JSON property 'case'.");
 
             writer.WriteString("status", resultCreate.Status);
 

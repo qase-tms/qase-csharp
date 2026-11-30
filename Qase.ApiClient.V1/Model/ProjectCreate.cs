@@ -145,7 +145,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Access
         /// </summary>
         [JsonPropertyName("access")]
-        public AccessEnum? Access { get { return this.AccessOption; } set { this.AccessOption = new Option<AccessEnum?>(value); } }
+        public AccessEnum? Access { get { return this.AccessOption.Value; } set { this.AccessOption = new Option<AccessEnum?>(value); } }
 
         /// <summary>
         /// Project title.
@@ -173,7 +173,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Project description.</value>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Group
@@ -187,7 +187,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Team group hash. Required if access param is set to group.</value>
         [JsonPropertyName("group")]
-        public string? Group { get { return this.GroupOption; } set { this.GroupOption = new Option<string?>(value); } }
+        public string? Group { get { return this.GroupOption.Value; } set { this.GroupOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Settings
@@ -201,7 +201,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Additional project settings.</value>
         [JsonPropertyName("settings")]
-        public Dictionary<string, Object>? Settings { get { return this.SettingsOption; } set { this.SettingsOption = new Option<Dictionary<string, Object>?>(value); } }
+        public Dictionary<string, Object>? Settings { get { return this.SettingsOption.Value; } set { this.SettingsOption = new Option<Dictionary<string, Object>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -233,7 +233,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             if (this.Code != null) {
                 // Code (string) pattern
@@ -252,8 +252,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ProjectCreate" />
     /// </summary>
-    public class ProjectCreateJsonConverter : JsonConverter<ProjectCreate>
+    public partial class ProjectCreateJsonConverter : JsonConverter<ProjectCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProjectCreateJsonConverter" /> class.
+        /// </summary>
+        public ProjectCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ProjectCreate" />
         /// </summary>
@@ -305,7 +315,12 @@ namespace Qase.ApiClient.V1.Model
                         case "access":
                             string? accessRawValue = utf8JsonReader.GetString();
                             if (accessRawValue != null)
-                                access = new Option<ProjectCreate.AccessEnum?>(ProjectCreate.AccessEnumFromStringOrDefault(accessRawValue));
+                            {
+                                ProjectCreate.AccessEnum? accessValue = ProjectCreate.AccessEnumFromStringOrDefault(accessRawValue);
+                                if (accessValue == null)
+                                    throw new JsonException();
+                                access = new Option<ProjectCreate.AccessEnum?>(accessValue);
+                            }
                             break;
                         case "group":
                             group = new Option<string?>(utf8JsonReader.GetString()!);
@@ -320,28 +335,28 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class ProjectCreate.", nameof(title));
+                throw new JsonException("Property is required for class ProjectCreate: title.");
 
             if (!code.IsSet)
-                throw new ArgumentException("Property is required for class ProjectCreate.", nameof(code));
+                throw new JsonException("Property is required for class ProjectCreate: code.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class ProjectCreate.");
+                throw new JsonException("Property is not nullable for class ProjectCreate: title.");
 
             if (code.IsSet && code.Value == null)
-                throw new ArgumentNullException(nameof(code), "Property is not nullable for class ProjectCreate.");
+                throw new JsonException("Property is not nullable for class ProjectCreate: code.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class ProjectCreate.");
+                throw new JsonException("Property is not nullable for class ProjectCreate: description.");
 
             if (access.IsSet && access.Value == null)
-                throw new ArgumentNullException(nameof(access), "Property is not nullable for class ProjectCreate.");
+                throw new JsonException("Property is not nullable for class ProjectCreate: access.");
 
             if (group.IsSet && group.Value == null)
-                throw new ArgumentNullException(nameof(group), "Property is not nullable for class ProjectCreate.");
+                throw new JsonException("Property is not nullable for class ProjectCreate: group.");
 
             if (settings.IsSet && settings.Value == null)
-                throw new ArgumentNullException(nameof(settings), "Property is not nullable for class ProjectCreate.");
+                throw new JsonException("Property is not nullable for class ProjectCreate: settings.");
 
             return new ProjectCreate(title.Value!, code.Value!, description, access, group, settings);
         }
@@ -352,7 +367,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ProjectCreate projectCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -367,23 +381,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="projectCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ProjectCreate projectCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (projectCreate.Title == null)
-                throw new ArgumentNullException(nameof(projectCreate.Title), "Property is required for class ProjectCreate.");
-
-            if (projectCreate.Code == null)
-                throw new ArgumentNullException(nameof(projectCreate.Code), "Property is required for class ProjectCreate.");
-
             if (projectCreate.DescriptionOption.IsSet && projectCreate.Description == null)
-                throw new ArgumentNullException(nameof(projectCreate.Description), "Property is required for class ProjectCreate.");
+                throw new JsonException("Cannot write null property ProjectCreate.Description to non-nullable JSON property 'description'.");
+
+            if (projectCreate.AccessOption.IsSet && projectCreate.Access == null)
+                throw new JsonException("Cannot write null property ProjectCreate.Access to non-nullable JSON property 'access'.");
 
             if (projectCreate.GroupOption.IsSet && projectCreate.Group == null)
-                throw new ArgumentNullException(nameof(projectCreate.Group), "Property is required for class ProjectCreate.");
+                throw new JsonException("Cannot write null property ProjectCreate.Group to non-nullable JSON property 'group'.");
 
             if (projectCreate.SettingsOption.IsSet && projectCreate.Settings == null)
-                throw new ArgumentNullException(nameof(projectCreate.Settings), "Property is required for class ProjectCreate.");
+                throw new JsonException("Cannot write null property ProjectCreate.Settings to non-nullable JSON property 'settings'.");
 
             writer.WriteString("title", projectCreate.Title);
 
@@ -392,8 +402,11 @@ namespace Qase.ApiClient.V1.Model
             if (projectCreate.DescriptionOption.IsSet)
                 writer.WriteString("description", projectCreate.Description);
 
-            var accessRawValue = ProjectCreate.AccessEnumToJsonValue(projectCreate.AccessOption.Value!.Value);
-            writer.WriteString("access", accessRawValue);
+            if (projectCreate.AccessOption.IsSet)
+            {
+                var accessRawValue = ProjectCreate.AccessEnumToJsonValue(projectCreate.AccessOption.Value!.Value);
+                writer.WriteString("access", accessRawValue);
+            }
             if (projectCreate.GroupOption.IsSet)
                 writer.WriteString("group", projectCreate.Group);
 

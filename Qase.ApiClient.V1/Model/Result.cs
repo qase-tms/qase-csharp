@@ -77,7 +77,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Hash
         /// </summary>
         [JsonPropertyName("hash")]
-        public string? Hash { get { return this.HashOption; } set { this.HashOption = new Option<string?>(value); } }
+        public string? Hash { get { return this.HashOption.Value; } set { this.HashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ResultHash
@@ -90,7 +90,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ResultHash
         /// </summary>
         [JsonPropertyName("result_hash")]
-        public string? ResultHash { get { return this.ResultHashOption; } set { this.ResultHashOption = new Option<string?>(value); } }
+        public string? ResultHash { get { return this.ResultHashOption.Value; } set { this.ResultHashOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Comment
@@ -103,7 +103,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Comment
         /// </summary>
         [JsonPropertyName("comment")]
-        public string? Comment { get { return this.CommentOption; } set { this.CommentOption = new Option<string?>(value); } }
+        public string? Comment { get { return this.CommentOption.Value; } set { this.CommentOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Stacktrace
@@ -116,7 +116,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Stacktrace
         /// </summary>
         [JsonPropertyName("stacktrace")]
-        public string? Stacktrace { get { return this.StacktraceOption; } set { this.StacktraceOption = new Option<string?>(value); } }
+        public string? Stacktrace { get { return this.StacktraceOption.Value; } set { this.StacktraceOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of RunId
@@ -129,7 +129,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets RunId
         /// </summary>
         [JsonPropertyName("run_id")]
-        public long? RunId { get { return this.RunIdOption; } set { this.RunIdOption = new Option<long?>(value); } }
+        public long? RunId { get { return this.RunIdOption.Value; } set { this.RunIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of CaseId
@@ -142,7 +142,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CaseId
         /// </summary>
         [JsonPropertyName("case_id")]
-        public long? CaseId { get { return this.CaseIdOption; } set { this.CaseIdOption = new Option<long?>(value); } }
+        public long? CaseId { get { return this.CaseIdOption.Value; } set { this.CaseIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Steps
@@ -155,7 +155,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Steps
         /// </summary>
         [JsonPropertyName("steps")]
-        public List<TestStepResult>? Steps { get { return this.StepsOption; } set { this.StepsOption = new Option<List<TestStepResult>?>(value); } }
+        public List<TestStepResult>? Steps { get { return this.StepsOption.Value; } set { this.StepsOption = new Option<List<TestStepResult>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Status
@@ -168,7 +168,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public string? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<string?>(value); } }
+        public string? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsApiResult
@@ -181,7 +181,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsApiResult
         /// </summary>
         [JsonPropertyName("is_api_result")]
-        public bool? IsApiResult { get { return this.IsApiResultOption; } set { this.IsApiResultOption = new Option<bool?>(value); } }
+        public bool? IsApiResult { get { return this.IsApiResultOption.Value; } set { this.IsApiResultOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of TimeSpentMs
@@ -194,7 +194,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets TimeSpentMs
         /// </summary>
         [JsonPropertyName("time_spent_ms")]
-        public long? TimeSpentMs { get { return this.TimeSpentMsOption; } set { this.TimeSpentMsOption = new Option<long?>(value); } }
+        public long? TimeSpentMs { get { return this.TimeSpentMsOption.Value; } set { this.TimeSpentMsOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of EndTime
@@ -208,7 +208,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("end_time")]
-        public DateTime? EndTime { get { return this.EndTimeOption; } set { this.EndTimeOption = new Option<DateTime?>(value); } }
+        public DateTime? EndTime { get { return this.EndTimeOption.Value; } set { this.EndTimeOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -221,7 +221,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<Attachment>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<Attachment>?>(value); } }
+        public List<Attachment>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<Attachment>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -259,7 +259,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -268,12 +268,17 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="Result" />
     /// </summary>
-    public class ResultJsonConverter : JsonConverter<Result>
+    public partial class ResultJsonConverter : JsonConverter<Result>
     {
+        partial void OnCreated();
+
         /// <summary>
-        /// The format to use to serialize EndTime
+        /// Initializes a new instance of the <see cref="ResultJsonConverter" /> class.
         /// </summary>
-        public static string EndTimeFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        public ResultJsonConverter()
+        {
+            OnCreated();
+        }
 
         /// <summary>
         /// Deserializes json to <see cref="Result" />
@@ -363,28 +368,28 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (hash.IsSet && hash.Value == null)
-                throw new ArgumentNullException(nameof(hash), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: hash.");
 
             if (resultHash.IsSet && resultHash.Value == null)
-                throw new ArgumentNullException(nameof(resultHash), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: result_hash.");
 
             if (runId.IsSet && runId.Value == null)
-                throw new ArgumentNullException(nameof(runId), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: run_id.");
 
             if (caseId.IsSet && caseId.Value == null)
-                throw new ArgumentNullException(nameof(caseId), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: case_id.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: status.");
 
             if (isApiResult.IsSet && isApiResult.Value == null)
-                throw new ArgumentNullException(nameof(isApiResult), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: is_api_result.");
 
             if (timeSpentMs.IsSet && timeSpentMs.Value == null)
-                throw new ArgumentNullException(nameof(timeSpentMs), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: time_spent_ms.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class Result.");
+                throw new JsonException("Property is not nullable for class Result: attachments.");
 
             return new Result(hash, resultHash, comment, stacktrace, runId, caseId, steps, status, isApiResult, timeSpentMs, endTime, attachments);
         }
@@ -395,7 +400,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="result"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, Result result, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -410,20 +414,31 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="result"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, Result result, JsonSerializerOptions jsonSerializerOptions)
         {
             if (result.HashOption.IsSet && result.Hash == null)
-                throw new ArgumentNullException(nameof(result.Hash), "Property is required for class Result.");
+                throw new JsonException("Cannot write null property Result.Hash to non-nullable JSON property 'hash'.");
 
             if (result.ResultHashOption.IsSet && result.ResultHash == null)
-                throw new ArgumentNullException(nameof(result.ResultHash), "Property is required for class Result.");
+                throw new JsonException("Cannot write null property Result.ResultHash to non-nullable JSON property 'result_hash'.");
+
+            if (result.RunIdOption.IsSet && result.RunId == null)
+                throw new JsonException("Cannot write null property Result.RunId to non-nullable JSON property 'run_id'.");
+
+            if (result.CaseIdOption.IsSet && result.CaseId == null)
+                throw new JsonException("Cannot write null property Result.CaseId to non-nullable JSON property 'case_id'.");
 
             if (result.StatusOption.IsSet && result.Status == null)
-                throw new ArgumentNullException(nameof(result.Status), "Property is required for class Result.");
+                throw new JsonException("Cannot write null property Result.Status to non-nullable JSON property 'status'.");
+
+            if (result.IsApiResultOption.IsSet && result.IsApiResult == null)
+                throw new JsonException("Cannot write null property Result.IsApiResult to non-nullable JSON property 'is_api_result'.");
+
+            if (result.TimeSpentMsOption.IsSet && result.TimeSpentMs == null)
+                throw new JsonException("Cannot write null property Result.TimeSpentMs to non-nullable JSON property 'time_spent_ms'.");
 
             if (result.AttachmentsOption.IsSet && result.Attachments == null)
-                throw new ArgumentNullException(nameof(result.Attachments), "Property is required for class Result.");
+                throw new JsonException("Cannot write null property Result.Attachments to non-nullable JSON property 'attachments'.");
 
             if (result.HashOption.IsSet)
                 writer.WriteString("hash", result.Hash);
@@ -468,7 +483,10 @@ namespace Qase.ApiClient.V1.Model
 
             if (result.EndTimeOption.IsSet)
                 if (result.EndTimeOption.Value != null)
-                    writer.WriteString("end_time", result.EndTimeOption.Value!.Value.ToString(EndTimeFormat));
+                {
+                    writer.WritePropertyName("end_time");
+                    JsonSerializer.Serialize(writer, result.EndTimeOption.Value!.Value, jsonSerializerOptions);
+                }
                 else
                     writer.WriteNull("end_time");
 

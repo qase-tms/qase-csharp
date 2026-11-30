@@ -61,7 +61,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of ProjectCodes
@@ -75,7 +75,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>List of project codes to associate with this shared parameter</value>
         [JsonPropertyName("project_codes")]
-        public List<string>? ProjectCodes { get { return this.ProjectCodesOption; } set { this.ProjectCodesOption = new Option<List<string>?>(value); } }
+        public List<string>? ProjectCodes { get { return this.ProjectCodesOption.Value; } set { this.ProjectCodesOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsEnabledForAllProjects
@@ -88,7 +88,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsEnabledForAllProjects
         /// </summary>
         [JsonPropertyName("is_enabled_for_all_projects")]
-        public bool? IsEnabledForAllProjects { get { return this.IsEnabledForAllProjectsOption; } set { this.IsEnabledForAllProjectsOption = new Option<bool?>(value); } }
+        public bool? IsEnabledForAllProjects { get { return this.IsEnabledForAllProjectsOption.Value; } set { this.IsEnabledForAllProjectsOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Parameters
@@ -101,7 +101,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Parameters
         /// </summary>
         [JsonPropertyName("parameters")]
-        public SharedParameterParameter? Parameters { get { return this.ParametersOption; } set { this.ParametersOption = new Option<SharedParameterParameter?>(value); } }
+        public SharedParameterParameter? Parameters { get { return this.ParametersOption.Value; } set { this.ParametersOption = new Option<SharedParameterParameter?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -131,12 +131,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -146,8 +146,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedParameterUpdate" />
     /// </summary>
-    public class SharedParameterUpdateJsonConverter : JsonConverter<SharedParameterUpdate>
+    public partial class SharedParameterUpdateJsonConverter : JsonConverter<SharedParameterUpdate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharedParameterUpdateJsonConverter" /> class.
+        /// </summary>
+        public SharedParameterUpdateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SharedParameterUpdate" />
         /// </summary>
@@ -204,16 +214,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SharedParameterUpdate.");
+                throw new JsonException("Property is not nullable for class SharedParameterUpdate: title.");
 
             if (projectCodes.IsSet && projectCodes.Value == null)
-                throw new ArgumentNullException(nameof(projectCodes), "Property is not nullable for class SharedParameterUpdate.");
+                throw new JsonException("Property is not nullable for class SharedParameterUpdate: project_codes.");
 
             if (isEnabledForAllProjects.IsSet && isEnabledForAllProjects.Value == null)
-                throw new ArgumentNullException(nameof(isEnabledForAllProjects), "Property is not nullable for class SharedParameterUpdate.");
+                throw new JsonException("Property is not nullable for class SharedParameterUpdate: is_enabled_for_all_projects.");
 
             if (parameters.IsSet && parameters.Value == null)
-                throw new ArgumentNullException(nameof(parameters), "Property is not nullable for class SharedParameterUpdate.");
+                throw new JsonException("Property is not nullable for class SharedParameterUpdate: parameters.");
 
             return new SharedParameterUpdate(title, projectCodes, isEnabledForAllProjects, parameters);
         }
@@ -224,7 +234,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedParameterUpdate sharedParameterUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -239,17 +248,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterUpdate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedParameterUpdate sharedParameterUpdate, JsonSerializerOptions jsonSerializerOptions)
         {
             if (sharedParameterUpdate.TitleOption.IsSet && sharedParameterUpdate.Title == null)
-                throw new ArgumentNullException(nameof(sharedParameterUpdate.Title), "Property is required for class SharedParameterUpdate.");
+                throw new JsonException("Cannot write null property SharedParameterUpdate.Title to non-nullable JSON property 'title'.");
 
             if (sharedParameterUpdate.ProjectCodesOption.IsSet && sharedParameterUpdate.ProjectCodes == null)
-                throw new ArgumentNullException(nameof(sharedParameterUpdate.ProjectCodes), "Property is required for class SharedParameterUpdate.");
+                throw new JsonException("Cannot write null property SharedParameterUpdate.ProjectCodes to non-nullable JSON property 'project_codes'.");
+
+            if (sharedParameterUpdate.IsEnabledForAllProjectsOption.IsSet && sharedParameterUpdate.IsEnabledForAllProjects == null)
+                throw new JsonException("Cannot write null property SharedParameterUpdate.IsEnabledForAllProjects to non-nullable JSON property 'is_enabled_for_all_projects'.");
 
             if (sharedParameterUpdate.ParametersOption.IsSet && sharedParameterUpdate.Parameters == null)
-                throw new ArgumentNullException(nameof(sharedParameterUpdate.Parameters), "Property is required for class SharedParameterUpdate.");
+                throw new JsonException("Cannot write null property SharedParameterUpdate.Parameters to non-nullable JSON property 'parameters'.");
 
             if (sharedParameterUpdate.TitleOption.IsSet)
                 writer.WriteString("title", sharedParameterUpdate.Title);

@@ -93,7 +93,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Description
         /// </summary>
         [JsonPropertyName("description")]
-        public string? Description { get { return this.DescriptionOption; } set { this.DescriptionOption = new Option<string?>(value); } }
+        public string? Description { get { return this.DescriptionOption.Value; } set { this.DescriptionOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IncludeAllCases
@@ -106,7 +106,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IncludeAllCases
         /// </summary>
         [JsonPropertyName("include_all_cases")]
-        public bool? IncludeAllCases { get { return this.IncludeAllCasesOption; } set { this.IncludeAllCasesOption = new Option<bool?>(value); } }
+        public bool? IncludeAllCases { get { return this.IncludeAllCasesOption.Value; } set { this.IncludeAllCasesOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Cases
@@ -119,7 +119,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Cases
         /// </summary>
         [JsonPropertyName("cases")]
-        public List<long>? Cases { get { return this.CasesOption; } set { this.CasesOption = new Option<List<long>?>(value); } }
+        public List<long>? Cases { get { return this.CasesOption.Value; } set { this.CasesOption = new Option<List<long>?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsAutotest
@@ -132,7 +132,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsAutotest
         /// </summary>
         [JsonPropertyName("is_autotest")]
-        public bool? IsAutotest { get { return this.IsAutotestOption; } set { this.IsAutotestOption = new Option<bool?>(value); } }
+        public bool? IsAutotest { get { return this.IsAutotestOption.Value; } set { this.IsAutotestOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of EnvironmentId
@@ -145,7 +145,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets EnvironmentId
         /// </summary>
         [JsonPropertyName("environment_id")]
-        public long? EnvironmentId { get { return this.EnvironmentIdOption; } set { this.EnvironmentIdOption = new Option<long?>(value); } }
+        public long? EnvironmentId { get { return this.EnvironmentIdOption.Value; } set { this.EnvironmentIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of EnvironmentSlug
@@ -158,7 +158,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets EnvironmentSlug
         /// </summary>
         [JsonPropertyName("environment_slug")]
-        public string? EnvironmentSlug { get { return this.EnvironmentSlugOption; } set { this.EnvironmentSlugOption = new Option<string?>(value); } }
+        public string? EnvironmentSlug { get { return this.EnvironmentSlugOption.Value; } set { this.EnvironmentSlugOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of MilestoneId
@@ -171,7 +171,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets MilestoneId
         /// </summary>
         [JsonPropertyName("milestone_id")]
-        public long? MilestoneId { get { return this.MilestoneIdOption; } set { this.MilestoneIdOption = new Option<long?>(value); } }
+        public long? MilestoneId { get { return this.MilestoneIdOption.Value; } set { this.MilestoneIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of PlanId
@@ -184,7 +184,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets PlanId
         /// </summary>
         [JsonPropertyName("plan_id")]
-        public long? PlanId { get { return this.PlanIdOption; } set { this.PlanIdOption = new Option<long?>(value); } }
+        public long? PlanId { get { return this.PlanIdOption.Value; } set { this.PlanIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of AuthorId
@@ -197,7 +197,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets AuthorId
         /// </summary>
         [JsonPropertyName("author_id")]
-        public long? AuthorId { get { return this.AuthorIdOption; } set { this.AuthorIdOption = new Option<long?>(value); } }
+        public long? AuthorId { get { return this.AuthorIdOption.Value; } set { this.AuthorIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Tags
@@ -210,7 +210,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Tags
         /// </summary>
         [JsonPropertyName("tags")]
-        public List<string>? Tags { get { return this.TagsOption; } set { this.TagsOption = new Option<List<string>?>(value); } }
+        public List<string>? Tags { get { return this.TagsOption.Value; } set { this.TagsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Configurations
@@ -223,7 +223,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Configurations
         /// </summary>
         [JsonPropertyName("configurations")]
-        public List<long>? Configurations { get { return this.ConfigurationsOption; } set { this.ConfigurationsOption = new Option<List<long>?>(value); } }
+        public List<long>? Configurations { get { return this.ConfigurationsOption.Value; } set { this.ConfigurationsOption = new Option<List<long>?>(value); } }
 
         /// <summary>
         /// Used to track the state of CustomField
@@ -237,7 +237,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Custom field values keyed by the field&#39;s project-scoped &#x60;internal_id&#x60; (see &#x60;GET /custom_field&#x60;). Values are always **scalar strings**; arrays, objects or non-scalars are rejected.  | Field type           | Value format                              | Example                 | |- -- -- -- -- -- -- -- -- -- -- -|- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --|- -- -- -- -- -- -- -- -- -- -- -- --| | &#x60;string&#x60;, &#x60;text&#x60;     | Plain string                              | &#x60;\&quot;hello\&quot;&#x60;               | | &#x60;number&#x60;             | Numeric string                            | &#x60;\&quot;42\&quot;&#x60;                  | | &#x60;url&#x60;                | Valid URL                                 | &#x60;\&quot;https://qase.io\&quot;&#x60;     | | &#x60;datetime&#x60;           | Absolute date (ISO 8601 recommended)      | &#x60;\&quot;2026-04-29T15:00:00Z\&quot;&#x60;| | &#x60;selectbox&#x60;, &#x60;radio&#x60; | Option &#x60;id&#x60; as string                     | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;multiselect&#x60;        | Comma-separated option &#x60;id&#x60;s (no spaces)  | &#x60;\&quot;1,2,3\&quot;&#x60;               | | &#x60;checkbox&#x60;           | &#x60;\&quot;1\&quot;&#x60; to check, &#x60;\&quot;\&quot;&#x60; to uncheck           | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;user&#x60;               | Team member &#x60;internal_id&#x60; as string       | &#x60;\&quot;42\&quot;&#x60;                  |  Validation: all required fields without a default value must be present and non-empty; unknown &#x60;internal_id&#x60;s are rejected; option-based values must reference an existing option.  Note: a &#x60;required&#x60; checkbox without a default cannot be unchecked via the API — set a default or clear &#x60;required&#x60; in workspace settings. </value>
         [JsonPropertyName("custom_field")]
-        public Dictionary<string, string>? CustomField { get { return this.CustomFieldOption; } set { this.CustomFieldOption = new Option<Dictionary<string, string>?>(value); } }
+        public Dictionary<string, string>? CustomField { get { return this.CustomFieldOption.Value; } set { this.CustomFieldOption = new Option<Dictionary<string, string>?>(value); } }
 
         /// <summary>
         /// Used to track the state of StartTime
@@ -250,7 +250,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets StartTime
         /// </summary>
         [JsonPropertyName("start_time")]
-        public string? StartTime { get { return this.StartTimeOption; } set { this.StartTimeOption = new Option<string?>(value); } }
+        public string? StartTime { get { return this.StartTimeOption.Value; } set { this.StartTimeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of EndTime
@@ -263,7 +263,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets EndTime
         /// </summary>
         [JsonPropertyName("end_time")]
-        public string? EndTime { get { return this.EndTimeOption; } set { this.EndTimeOption = new Option<string?>(value); } }
+        public string? EndTime { get { return this.EndTimeOption.Value; } set { this.EndTimeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsCloud
@@ -277,7 +277,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>Indicates if the run is created for the Test Cases produced by AIDEN</value>
         [JsonPropertyName("is_cloud")]
-        public bool? IsCloud { get { return this.IsCloudOption; } set { this.IsCloudOption = new Option<bool?>(value); } }
+        public bool? IsCloud { get { return this.IsCloudOption.Value; } set { this.IsCloudOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of CloudRunConfig
@@ -290,7 +290,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets CloudRunConfig
         /// </summary>
         [JsonPropertyName("cloud_run_config")]
-        public RunCreateCloudRunConfig? CloudRunConfig { get { return this.CloudRunConfigOption; } set { this.CloudRunConfigOption = new Option<RunCreateCloudRunConfig?>(value); } }
+        public RunCreateCloudRunConfig? CloudRunConfig { get { return this.CloudRunConfigOption.Value; } set { this.CloudRunConfigOption = new Option<RunCreateCloudRunConfig?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -333,48 +333,48 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             // Description (string) maxLength
             if (this.Description != null && this.Description.Length > 10000)
             {
-                yield return new ValidationResult("Invalid value for Description, length must be less than 10000.", new [] { "Description" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Description, length must be less than 10000.", new [] { "Description" });
             }
 
             // EnvironmentId (long) minimum
             if (this.EnvironmentIdOption.IsSet && this.EnvironmentIdOption.Value < (long)1)
             {
-                yield return new ValidationResult("Invalid value for EnvironmentId, must be a value greater than or equal to 1.", new [] { "EnvironmentId" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EnvironmentId, must be a value greater than or equal to 1.", new [] { "EnvironmentId" });
             }
 
             // EnvironmentSlug (string) maxLength
             if (this.EnvironmentSlug != null && this.EnvironmentSlug.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for EnvironmentSlug, length must be less than 255.", new [] { "EnvironmentSlug" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for EnvironmentSlug, length must be less than 255.", new [] { "EnvironmentSlug" });
             }
 
             // MilestoneId (long) minimum
             if (this.MilestoneIdOption.IsSet && this.MilestoneIdOption.Value < (long)1)
             {
-                yield return new ValidationResult("Invalid value for MilestoneId, must be a value greater than or equal to 1.", new [] { "MilestoneId" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for MilestoneId, must be a value greater than or equal to 1.", new [] { "MilestoneId" });
             }
 
             // PlanId (long) minimum
             if (this.PlanIdOption.IsSet && this.PlanIdOption.Value < (long)1)
             {
-                yield return new ValidationResult("Invalid value for PlanId, must be a value greater than or equal to 1.", new [] { "PlanId" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for PlanId, must be a value greater than or equal to 1.", new [] { "PlanId" });
             }
 
             // AuthorId (long) minimum
             if (this.AuthorIdOption.IsSet && this.AuthorIdOption.Value < (long)1)
             {
-                yield return new ValidationResult("Invalid value for AuthorId, must be a value greater than or equal to 1.", new [] { "AuthorId" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for AuthorId, must be a value greater than or equal to 1.", new [] { "AuthorId" });
             }
 
             yield break;
@@ -384,8 +384,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunCreate" />
     /// </summary>
-    public class RunCreateJsonConverter : JsonConverter<RunCreate>
+    public partial class RunCreateJsonConverter : JsonConverter<RunCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunCreateJsonConverter" /> class.
+        /// </summary>
+        public RunCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunCreate" />
         /// </summary>
@@ -494,58 +504,58 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class RunCreate.", nameof(title));
+                throw new JsonException("Property is required for class RunCreate: title.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: title.");
 
             if (description.IsSet && description.Value == null)
-                throw new ArgumentNullException(nameof(description), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: description.");
 
             if (includeAllCases.IsSet && includeAllCases.Value == null)
-                throw new ArgumentNullException(nameof(includeAllCases), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: include_all_cases.");
 
             if (cases.IsSet && cases.Value == null)
-                throw new ArgumentNullException(nameof(cases), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: cases.");
 
             if (isAutotest.IsSet && isAutotest.Value == null)
-                throw new ArgumentNullException(nameof(isAutotest), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: is_autotest.");
 
             if (environmentId.IsSet && environmentId.Value == null)
-                throw new ArgumentNullException(nameof(environmentId), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: environment_id.");
 
             if (environmentSlug.IsSet && environmentSlug.Value == null)
-                throw new ArgumentNullException(nameof(environmentSlug), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: environment_slug.");
 
             if (milestoneId.IsSet && milestoneId.Value == null)
-                throw new ArgumentNullException(nameof(milestoneId), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: milestone_id.");
 
             if (planId.IsSet && planId.Value == null)
-                throw new ArgumentNullException(nameof(planId), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: plan_id.");
 
             if (authorId.IsSet && authorId.Value == null)
-                throw new ArgumentNullException(nameof(authorId), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: author_id.");
 
             if (tags.IsSet && tags.Value == null)
-                throw new ArgumentNullException(nameof(tags), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: tags.");
 
             if (configurations.IsSet && configurations.Value == null)
-                throw new ArgumentNullException(nameof(configurations), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: configurations.");
 
             if (customField.IsSet && customField.Value == null)
-                throw new ArgumentNullException(nameof(customField), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: custom_field.");
 
             if (startTime.IsSet && startTime.Value == null)
-                throw new ArgumentNullException(nameof(startTime), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: start_time.");
 
             if (endTime.IsSet && endTime.Value == null)
-                throw new ArgumentNullException(nameof(endTime), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: end_time.");
 
             if (isCloud.IsSet && isCloud.Value == null)
-                throw new ArgumentNullException(nameof(isCloud), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: is_cloud.");
 
             if (cloudRunConfig.IsSet && cloudRunConfig.Value == null)
-                throw new ArgumentNullException(nameof(cloudRunConfig), "Property is not nullable for class RunCreate.");
+                throw new JsonException("Property is not nullable for class RunCreate: cloud_run_config.");
 
             return new RunCreate(title.Value!, description, includeAllCases, cases, isAutotest, environmentId, environmentSlug, milestoneId, planId, authorId, tags, configurations, customField, startTime, endTime, isCloud, cloudRunConfig);
         }
@@ -556,7 +566,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunCreate runCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -571,38 +580,55 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunCreate runCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (runCreate.Title == null)
-                throw new ArgumentNullException(nameof(runCreate.Title), "Property is required for class RunCreate.");
-
             if (runCreate.DescriptionOption.IsSet && runCreate.Description == null)
-                throw new ArgumentNullException(nameof(runCreate.Description), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.Description to non-nullable JSON property 'description'.");
+
+            if (runCreate.IncludeAllCasesOption.IsSet && runCreate.IncludeAllCases == null)
+                throw new JsonException("Cannot write null property RunCreate.IncludeAllCases to non-nullable JSON property 'include_all_cases'.");
 
             if (runCreate.CasesOption.IsSet && runCreate.Cases == null)
-                throw new ArgumentNullException(nameof(runCreate.Cases), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.Cases to non-nullable JSON property 'cases'.");
+
+            if (runCreate.IsAutotestOption.IsSet && runCreate.IsAutotest == null)
+                throw new JsonException("Cannot write null property RunCreate.IsAutotest to non-nullable JSON property 'is_autotest'.");
+
+            if (runCreate.EnvironmentIdOption.IsSet && runCreate.EnvironmentId == null)
+                throw new JsonException("Cannot write null property RunCreate.EnvironmentId to non-nullable JSON property 'environment_id'.");
 
             if (runCreate.EnvironmentSlugOption.IsSet && runCreate.EnvironmentSlug == null)
-                throw new ArgumentNullException(nameof(runCreate.EnvironmentSlug), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.EnvironmentSlug to non-nullable JSON property 'environment_slug'.");
+
+            if (runCreate.MilestoneIdOption.IsSet && runCreate.MilestoneId == null)
+                throw new JsonException("Cannot write null property RunCreate.MilestoneId to non-nullable JSON property 'milestone_id'.");
+
+            if (runCreate.PlanIdOption.IsSet && runCreate.PlanId == null)
+                throw new JsonException("Cannot write null property RunCreate.PlanId to non-nullable JSON property 'plan_id'.");
+
+            if (runCreate.AuthorIdOption.IsSet && runCreate.AuthorId == null)
+                throw new JsonException("Cannot write null property RunCreate.AuthorId to non-nullable JSON property 'author_id'.");
 
             if (runCreate.TagsOption.IsSet && runCreate.Tags == null)
-                throw new ArgumentNullException(nameof(runCreate.Tags), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.Tags to non-nullable JSON property 'tags'.");
 
             if (runCreate.ConfigurationsOption.IsSet && runCreate.Configurations == null)
-                throw new ArgumentNullException(nameof(runCreate.Configurations), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.Configurations to non-nullable JSON property 'configurations'.");
 
             if (runCreate.CustomFieldOption.IsSet && runCreate.CustomField == null)
-                throw new ArgumentNullException(nameof(runCreate.CustomField), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.CustomField to non-nullable JSON property 'custom_field'.");
 
             if (runCreate.StartTimeOption.IsSet && runCreate.StartTime == null)
-                throw new ArgumentNullException(nameof(runCreate.StartTime), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.StartTime to non-nullable JSON property 'start_time'.");
 
             if (runCreate.EndTimeOption.IsSet && runCreate.EndTime == null)
-                throw new ArgumentNullException(nameof(runCreate.EndTime), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.EndTime to non-nullable JSON property 'end_time'.");
+
+            if (runCreate.IsCloudOption.IsSet && runCreate.IsCloud == null)
+                throw new JsonException("Cannot write null property RunCreate.IsCloud to non-nullable JSON property 'is_cloud'.");
 
             if (runCreate.CloudRunConfigOption.IsSet && runCreate.CloudRunConfig == null)
-                throw new ArgumentNullException(nameof(runCreate.CloudRunConfig), "Property is required for class RunCreate.");
+                throw new JsonException("Cannot write null property RunCreate.CloudRunConfig to non-nullable JSON property 'cloud_run_config'.");
 
             writer.WriteString("title", runCreate.Title);
 

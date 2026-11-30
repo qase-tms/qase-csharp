@@ -154,7 +154,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>List of project codes to associate with this shared parameter</value>
         [JsonPropertyName("project_codes")]
-        public List<string>? ProjectCodes { get { return this.ProjectCodesOption; } set { this.ProjectCodesOption = new Option<List<string>?>(value); } }
+        public List<string>? ProjectCodes { get { return this.ProjectCodesOption.Value; } set { this.ProjectCodesOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -185,12 +185,12 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 255)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 255.", new [] { "Title" });
             }
 
             yield break;
@@ -200,8 +200,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedParameterCreate" />
     /// </summary>
-    public class SharedParameterCreateJsonConverter : JsonConverter<SharedParameterCreate>
+    public partial class SharedParameterCreateJsonConverter : JsonConverter<SharedParameterCreate>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharedParameterCreateJsonConverter" /> class.
+        /// </summary>
+        public SharedParameterCreateJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SharedParameterCreate" />
         /// </summary>
@@ -246,7 +256,12 @@ namespace Qase.ApiClient.V1.Model
                         case "type":
                             string? typeRawValue = utf8JsonReader.GetString();
                             if (typeRawValue != null)
-                                type = new Option<SharedParameterCreate.TypeEnum?>(SharedParameterCreate.TypeEnumFromStringOrDefault(typeRawValue));
+                            {
+                                SharedParameterCreate.TypeEnum? typeValue = SharedParameterCreate.TypeEnumFromStringOrDefault(typeRawValue);
+                                if (typeValue == null)
+                                    throw new JsonException();
+                                type = new Option<SharedParameterCreate.TypeEnum?>(typeValue);
+                            }
                             break;
                         case "is_enabled_for_all_projects":
                             isEnabledForAllProjects = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
@@ -264,31 +279,31 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!title.IsSet)
-                throw new ArgumentException("Property is required for class SharedParameterCreate.", nameof(title));
+                throw new JsonException("Property is required for class SharedParameterCreate: title.");
 
             if (!type.IsSet)
-                throw new ArgumentException("Property is required for class SharedParameterCreate.", nameof(type));
+                throw new JsonException("Property is required for class SharedParameterCreate: type.");
 
             if (!isEnabledForAllProjects.IsSet)
-                throw new ArgumentException("Property is required for class SharedParameterCreate.", nameof(isEnabledForAllProjects));
+                throw new JsonException("Property is required for class SharedParameterCreate: is_enabled_for_all_projects.");
 
             if (!parameters.IsSet)
-                throw new ArgumentException("Property is required for class SharedParameterCreate.", nameof(parameters));
+                throw new JsonException("Property is required for class SharedParameterCreate: parameters.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class SharedParameterCreate.");
+                throw new JsonException("Property is not nullable for class SharedParameterCreate: title.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class SharedParameterCreate.");
+                throw new JsonException("Property is not nullable for class SharedParameterCreate: type.");
 
             if (isEnabledForAllProjects.IsSet && isEnabledForAllProjects.Value == null)
-                throw new ArgumentNullException(nameof(isEnabledForAllProjects), "Property is not nullable for class SharedParameterCreate.");
+                throw new JsonException("Property is not nullable for class SharedParameterCreate: is_enabled_for_all_projects.");
 
             if (parameters.IsSet && parameters.Value == null)
-                throw new ArgumentNullException(nameof(parameters), "Property is not nullable for class SharedParameterCreate.");
+                throw new JsonException("Property is not nullable for class SharedParameterCreate: parameters.");
 
             if (projectCodes.IsSet && projectCodes.Value == null)
-                throw new ArgumentNullException(nameof(projectCodes), "Property is not nullable for class SharedParameterCreate.");
+                throw new JsonException("Property is not nullable for class SharedParameterCreate: project_codes.");
 
             return new SharedParameterCreate(title.Value!, type.Value!.Value!, isEnabledForAllProjects.Value!.Value!, parameters.Value!, projectCodes);
         }
@@ -299,7 +314,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedParameterCreate sharedParameterCreate, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -314,17 +328,10 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedParameterCreate"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedParameterCreate sharedParameterCreate, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (sharedParameterCreate.Title == null)
-                throw new ArgumentNullException(nameof(sharedParameterCreate.Title), "Property is required for class SharedParameterCreate.");
-
-            if (sharedParameterCreate.Parameters == null)
-                throw new ArgumentNullException(nameof(sharedParameterCreate.Parameters), "Property is required for class SharedParameterCreate.");
-
             if (sharedParameterCreate.ProjectCodesOption.IsSet && sharedParameterCreate.ProjectCodes == null)
-                throw new ArgumentNullException(nameof(sharedParameterCreate.ProjectCodes), "Property is required for class SharedParameterCreate.");
+                throw new JsonException("Cannot write null property SharedParameterCreate.ProjectCodes to non-nullable JSON property 'project_codes'.");
 
             writer.WriteString("title", sharedParameterCreate.Title);
 

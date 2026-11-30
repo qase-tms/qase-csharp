@@ -59,7 +59,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Code
@@ -72,7 +72,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Code
         /// </summary>
         [JsonPropertyName("code")]
-        public string? Code { get { return this.CodeOption; } set { this.CodeOption = new Option<string?>(value); } }
+        public string? Code { get { return this.CodeOption.Value; } set { this.CodeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Counts
@@ -85,7 +85,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Counts
         /// </summary>
         [JsonPropertyName("counts")]
-        public ProjectCounts? Counts { get { return this.CountsOption; } set { this.CountsOption = new Option<ProjectCounts?>(value); } }
+        public ProjectCounts? Counts { get { return this.CountsOption.Value; } set { this.CountsOption = new Option<ProjectCounts?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -114,7 +114,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -123,8 +123,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="Project" />
     /// </summary>
-    public class ProjectJsonConverter : JsonConverter<Project>
+    public partial class ProjectJsonConverter : JsonConverter<Project>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProjectJsonConverter" /> class.
+        /// </summary>
+        public ProjectJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="Project" />
         /// </summary>
@@ -177,13 +187,13 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class Project.");
+                throw new JsonException("Property is not nullable for class Project: title.");
 
             if (code.IsSet && code.Value == null)
-                throw new ArgumentNullException(nameof(code), "Property is not nullable for class Project.");
+                throw new JsonException("Property is not nullable for class Project: code.");
 
             if (counts.IsSet && counts.Value == null)
-                throw new ArgumentNullException(nameof(counts), "Property is not nullable for class Project.");
+                throw new JsonException("Property is not nullable for class Project: counts.");
 
             return new Project(title, code, counts);
         }
@@ -194,7 +204,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="project"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, Project project, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -209,17 +218,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="project"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, Project project, JsonSerializerOptions jsonSerializerOptions)
         {
             if (project.TitleOption.IsSet && project.Title == null)
-                throw new ArgumentNullException(nameof(project.Title), "Property is required for class Project.");
+                throw new JsonException("Cannot write null property Project.Title to non-nullable JSON property 'title'.");
 
             if (project.CodeOption.IsSet && project.Code == null)
-                throw new ArgumentNullException(nameof(project.Code), "Property is required for class Project.");
+                throw new JsonException("Cannot write null property Project.Code to non-nullable JSON property 'code'.");
 
             if (project.CountsOption.IsSet && project.Counts == null)
-                throw new ArgumentNullException(nameof(project.Counts), "Property is required for class Project.");
+                throw new JsonException("Cannot write null property Project.Counts to non-nullable JSON property 'counts'.");
 
             if (project.TitleOption.IsSet)
                 writer.WriteString("title", project.Title);

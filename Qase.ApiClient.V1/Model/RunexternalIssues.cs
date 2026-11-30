@@ -151,7 +151,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -160,8 +160,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunExternalIssues" />
     /// </summary>
-    public class RunExternalIssuesJsonConverter : JsonConverter<RunExternalIssues>
+    public partial class RunExternalIssuesJsonConverter : JsonConverter<RunExternalIssues>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunExternalIssuesJsonConverter" /> class.
+        /// </summary>
+        public RunExternalIssuesJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunExternalIssues" />
         /// </summary>
@@ -200,7 +210,12 @@ namespace Qase.ApiClient.V1.Model
                         case "type":
                             string? typeRawValue = utf8JsonReader.GetString();
                             if (typeRawValue != null)
-                                type = new Option<RunExternalIssues.TypeEnum?>(RunExternalIssues.TypeEnumFromStringOrDefault(typeRawValue));
+                            {
+                                RunExternalIssues.TypeEnum? typeValue = RunExternalIssues.TypeEnumFromStringOrDefault(typeRawValue);
+                                if (typeValue == null)
+                                    throw new JsonException();
+                                type = new Option<RunExternalIssues.TypeEnum?>(typeValue);
+                            }
                             break;
                         case "links":
                             links = new Option<List<RunExternalIssuesLinksInner>?>(JsonSerializer.Deserialize<List<RunExternalIssuesLinksInner>>(ref utf8JsonReader, jsonSerializerOptions)!);
@@ -212,16 +227,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!type.IsSet)
-                throw new ArgumentException("Property is required for class RunExternalIssues.", nameof(type));
+                throw new JsonException("Property is required for class RunExternalIssues: type.");
 
             if (!links.IsSet)
-                throw new ArgumentException("Property is required for class RunExternalIssues.", nameof(links));
+                throw new JsonException("Property is required for class RunExternalIssues: links.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class RunExternalIssues.");
+                throw new JsonException("Property is not nullable for class RunExternalIssues: type.");
 
             if (links.IsSet && links.Value == null)
-                throw new ArgumentNullException(nameof(links), "Property is not nullable for class RunExternalIssues.");
+                throw new JsonException("Property is not nullable for class RunExternalIssues: links.");
 
             return new RunExternalIssues(type.Value!.Value!, links.Value!);
         }
@@ -232,7 +247,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runExternalIssues"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunExternalIssues runExternalIssues, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -247,12 +261,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runExternalIssues"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunExternalIssues runExternalIssues, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (runExternalIssues.Links == null)
-                throw new ArgumentNullException(nameof(runExternalIssues.Links), "Property is required for class RunExternalIssues.");
-
             var typeRawValue = RunExternalIssues.TypeEnumToJsonValue(runExternalIssues.Type);
             writer.WriteString("type", typeRawValue);
             writer.WritePropertyName("links");

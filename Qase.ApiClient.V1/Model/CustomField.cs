@@ -85,7 +85,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public long? Id { get { return this.IdOption; } set { this.IdOption = new Option<long?>(value); } }
+        public long? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Used to track the state of Title
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Entity
@@ -111,7 +111,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Entity
         /// </summary>
         [JsonPropertyName("entity")]
-        public string? Entity { get { return this.EntityOption; } set { this.EntityOption = new Option<string?>(value); } }
+        public string? Entity { get { return this.EntityOption.Value; } set { this.EntityOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Type
@@ -124,7 +124,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Type
         /// </summary>
         [JsonPropertyName("type")]
-        public string? Type { get { return this.TypeOption; } set { this.TypeOption = new Option<string?>(value); } }
+        public string? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Placeholder
@@ -137,7 +137,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Placeholder
         /// </summary>
         [JsonPropertyName("placeholder")]
-        public string? Placeholder { get { return this.PlaceholderOption; } set { this.PlaceholderOption = new Option<string?>(value); } }
+        public string? Placeholder { get { return this.PlaceholderOption.Value; } set { this.PlaceholderOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of DefaultValue
@@ -150,7 +150,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets DefaultValue
         /// </summary>
         [JsonPropertyName("default_value")]
-        public string? DefaultValue { get { return this.DefaultValueOption; } set { this.DefaultValueOption = new Option<string?>(value); } }
+        public string? DefaultValue { get { return this.DefaultValueOption.Value; } set { this.DefaultValueOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Value
@@ -163,7 +163,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Value
         /// </summary>
         [JsonPropertyName("value")]
-        public string? Value { get { return this.ValueOption; } set { this.ValueOption = new Option<string?>(value); } }
+        public string? Value { get { return this.ValueOption.Value; } set { this.ValueOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsRequired
@@ -176,7 +176,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsRequired
         /// </summary>
         [JsonPropertyName("is_required")]
-        public bool? IsRequired { get { return this.IsRequiredOption; } set { this.IsRequiredOption = new Option<bool?>(value); } }
+        public bool? IsRequired { get { return this.IsRequiredOption.Value; } set { this.IsRequiredOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsVisible
@@ -189,7 +189,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsVisible
         /// </summary>
         [JsonPropertyName("is_visible")]
-        public bool? IsVisible { get { return this.IsVisibleOption; } set { this.IsVisibleOption = new Option<bool?>(value); } }
+        public bool? IsVisible { get { return this.IsVisibleOption.Value; } set { this.IsVisibleOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsFilterable
@@ -202,7 +202,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsFilterable
         /// </summary>
         [JsonPropertyName("is_filterable")]
-        public bool? IsFilterable { get { return this.IsFilterableOption; } set { this.IsFilterableOption = new Option<bool?>(value); } }
+        public bool? IsFilterable { get { return this.IsFilterableOption.Value; } set { this.IsFilterableOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of IsEnabledForAllProjects
@@ -215,7 +215,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets IsEnabledForAllProjects
         /// </summary>
         [JsonPropertyName("is_enabled_for_all_projects")]
-        public bool? IsEnabledForAllProjects { get { return this.IsEnabledForAllProjectsOption; } set { this.IsEnabledForAllProjectsOption = new Option<bool?>(value); } }
+        public bool? IsEnabledForAllProjects { get { return this.IsEnabledForAllProjectsOption.Value; } set { this.IsEnabledForAllProjectsOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Created
@@ -231,7 +231,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("created")]
         [Obsolete]
-        public string? Created { get { return this.CreatedOption; } set { this.CreatedOption = new Option<string?>(value); } }
+        public string? Created { get { return this.CreatedOption.Value; } set { this.CreatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Updated
@@ -247,7 +247,7 @@ namespace Qase.ApiClient.V1.Model
         /* <example>2021-12-30 19:23:59</example> */
         [JsonPropertyName("updated")]
         [Obsolete]
-        public string? Updated { get { return this.UpdatedOption; } set { this.UpdatedOption = new Option<string?>(value); } }
+        public string? Updated { get { return this.UpdatedOption.Value; } set { this.UpdatedOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of CreatedAt
@@ -261,7 +261,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("created_at")]
-        public DateTime? CreatedAt { get { return this.CreatedAtOption; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? CreatedAt { get { return this.CreatedAtOption.Value; } set { this.CreatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of UpdatedAt
@@ -275,7 +275,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /* <example>2021-12-30T19:23:59Z</example> */
         [JsonPropertyName("updated_at")]
-        public DateTime? UpdatedAt { get { return this.UpdatedAtOption; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
+        public DateTime? UpdatedAt { get { return this.UpdatedAtOption.Value; } set { this.UpdatedAtOption = new Option<DateTime?>(value); } }
 
         /// <summary>
         /// Used to track the state of ProjectsCodes
@@ -288,7 +288,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets ProjectsCodes
         /// </summary>
         [JsonPropertyName("projects_codes")]
-        public List<string>? ProjectsCodes { get { return this.ProjectsCodesOption; } set { this.ProjectsCodesOption = new Option<List<string>?>(value); } }
+        public List<string>? ProjectsCodes { get { return this.ProjectsCodesOption.Value; } set { this.ProjectsCodesOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -330,7 +330,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -339,17 +339,17 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="CustomField" />
     /// </summary>
-    public class CustomFieldJsonConverter : JsonConverter<CustomField>
+    public partial class CustomFieldJsonConverter : JsonConverter<CustomField>
     {
-        /// <summary>
-        /// The format to use to serialize CreatedAt
-        /// </summary>
-        public static string CreatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        partial void OnCreated();
 
         /// <summary>
-        /// The format to use to serialize UpdatedAt
+        /// Initializes a new instance of the <see cref="CustomFieldJsonConverter" /> class.
         /// </summary>
-        public static string UpdatedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
+        public CustomFieldJsonConverter()
+        {
+            OnCreated();
+        }
 
         /// <summary>
         /// Deserializes json to <see cref="CustomField" />
@@ -455,40 +455,40 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: id.");
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: title.");
 
             if (entity.IsSet && entity.Value == null)
-                throw new ArgumentNullException(nameof(entity), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: entity.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: type.");
 
             if (isRequired.IsSet && isRequired.Value == null)
-                throw new ArgumentNullException(nameof(isRequired), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: is_required.");
 
             if (isVisible.IsSet && isVisible.Value == null)
-                throw new ArgumentNullException(nameof(isVisible), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: is_visible.");
 
             if (isFilterable.IsSet && isFilterable.Value == null)
-                throw new ArgumentNullException(nameof(isFilterable), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: is_filterable.");
 
             if (isEnabledForAllProjects.IsSet && isEnabledForAllProjects.Value == null)
-                throw new ArgumentNullException(nameof(isEnabledForAllProjects), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: is_enabled_for_all_projects.");
 
             if (created.IsSet && created.Value == null)
-                throw new ArgumentNullException(nameof(created), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: created.");
 
             if (createdAt.IsSet && createdAt.Value == null)
-                throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: created_at.");
 
             if (updatedAt.IsSet && updatedAt.Value == null)
-                throw new ArgumentNullException(nameof(updatedAt), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: updated_at.");
 
             if (projectsCodes.IsSet && projectsCodes.Value == null)
-                throw new ArgumentNullException(nameof(projectsCodes), "Property is not nullable for class CustomField.");
+                throw new JsonException("Property is not nullable for class CustomField: projects_codes.");
 
             return new CustomField(id, title, entity, type, placeholder, defaultValue, value, isRequired, isVisible, isFilterable, isEnabledForAllProjects, created, updated, createdAt, updatedAt, projectsCodes);
         }
@@ -499,7 +499,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="customField"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, CustomField customField, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -514,23 +513,43 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="customField"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, CustomField customField, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (customField.IdOption.IsSet && customField.Id == null)
+                throw new JsonException("Cannot write null property CustomField.Id to non-nullable JSON property 'id'.");
+
             if (customField.TitleOption.IsSet && customField.Title == null)
-                throw new ArgumentNullException(nameof(customField.Title), "Property is required for class CustomField.");
+                throw new JsonException("Cannot write null property CustomField.Title to non-nullable JSON property 'title'.");
 
             if (customField.EntityOption.IsSet && customField.Entity == null)
-                throw new ArgumentNullException(nameof(customField.Entity), "Property is required for class CustomField.");
+                throw new JsonException("Cannot write null property CustomField.Entity to non-nullable JSON property 'entity'.");
 
             if (customField.TypeOption.IsSet && customField.Type == null)
-                throw new ArgumentNullException(nameof(customField.Type), "Property is required for class CustomField.");
+                throw new JsonException("Cannot write null property CustomField.Type to non-nullable JSON property 'type'.");
+
+            if (customField.IsRequiredOption.IsSet && customField.IsRequired == null)
+                throw new JsonException("Cannot write null property CustomField.IsRequired to non-nullable JSON property 'is_required'.");
+
+            if (customField.IsVisibleOption.IsSet && customField.IsVisible == null)
+                throw new JsonException("Cannot write null property CustomField.IsVisible to non-nullable JSON property 'is_visible'.");
+
+            if (customField.IsFilterableOption.IsSet && customField.IsFilterable == null)
+                throw new JsonException("Cannot write null property CustomField.IsFilterable to non-nullable JSON property 'is_filterable'.");
+
+            if (customField.IsEnabledForAllProjectsOption.IsSet && customField.IsEnabledForAllProjects == null)
+                throw new JsonException("Cannot write null property CustomField.IsEnabledForAllProjects to non-nullable JSON property 'is_enabled_for_all_projects'.");
 
             if (customField.CreatedOption.IsSet && customField.Created == null)
-                throw new ArgumentNullException(nameof(customField.Created), "Property is required for class CustomField.");
+                throw new JsonException("Cannot write null property CustomField.Created to non-nullable JSON property 'created'.");
+
+            if (customField.CreatedAtOption.IsSet && customField.CreatedAt == null)
+                throw new JsonException("Cannot write null property CustomField.CreatedAt to non-nullable JSON property 'created_at'.");
+
+            if (customField.UpdatedAtOption.IsSet && customField.UpdatedAt == null)
+                throw new JsonException("Cannot write null property CustomField.UpdatedAt to non-nullable JSON property 'updated_at'.");
 
             if (customField.ProjectsCodesOption.IsSet && customField.ProjectsCodes == null)
-                throw new ArgumentNullException(nameof(customField.ProjectsCodes), "Property is required for class CustomField.");
+                throw new JsonException("Cannot write null property CustomField.ProjectsCodes to non-nullable JSON property 'projects_codes'.");
 
             if (customField.IdOption.IsSet)
                 writer.WriteNumber("id", customField.IdOption.Value!.Value);
@@ -584,10 +603,16 @@ namespace Qase.ApiClient.V1.Model
                     writer.WriteNull("updated");
 
             if (customField.CreatedAtOption.IsSet)
-                writer.WriteString("created_at", customField.CreatedAtOption.Value!.Value.ToString(CreatedAtFormat));
+            {
+                writer.WritePropertyName("created_at");
+                JsonSerializer.Serialize(writer, customField.CreatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (customField.UpdatedAtOption.IsSet)
-                writer.WriteString("updated_at", customField.UpdatedAtOption.Value!.Value.ToString(UpdatedAtFormat));
+            {
+                writer.WritePropertyName("updated_at");
+                JsonSerializer.Serialize(writer, customField.UpdatedAtOption.Value!.Value, jsonSerializerOptions);
+            }
 
             if (customField.ProjectsCodesOption.IsSet)
             {

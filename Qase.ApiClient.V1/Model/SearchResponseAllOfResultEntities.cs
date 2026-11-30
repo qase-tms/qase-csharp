@@ -36,7 +36,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="runQuery"></param>
         /// <param name="varEnvironment">varEnvironment</param>
-        public SearchResponseAllOfResultEntities(RunQuery runQuery, Option<RunEnvironment?> varEnvironment = default)
+        internal SearchResponseAllOfResultEntities(RunQuery runQuery, Option<RunEnvironment?> varEnvironment = default)
         {
             RunQuery = runQuery;
             VarEnvironmentOption = varEnvironment;
@@ -48,7 +48,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="resultQuery"></param>
         /// <param name="varEnvironment">varEnvironment</param>
-        public SearchResponseAllOfResultEntities(ResultQuery resultQuery, Option<RunEnvironment?> varEnvironment = default)
+        internal SearchResponseAllOfResultEntities(ResultQuery resultQuery, Option<RunEnvironment?> varEnvironment = default)
         {
             ResultQuery = resultQuery;
             VarEnvironmentOption = varEnvironment;
@@ -60,7 +60,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="requirementQuery"></param>
         /// <param name="varEnvironment">varEnvironment</param>
-        public SearchResponseAllOfResultEntities(RequirementQuery requirementQuery, Option<RunEnvironment?> varEnvironment = default)
+        internal SearchResponseAllOfResultEntities(RequirementQuery requirementQuery, Option<RunEnvironment?> varEnvironment = default)
         {
             RequirementQuery = requirementQuery;
             VarEnvironmentOption = varEnvironment;
@@ -72,7 +72,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="testCaseQuery"></param>
         /// <param name="varEnvironment">varEnvironment</param>
-        public SearchResponseAllOfResultEntities(TestCaseQuery testCaseQuery, Option<RunEnvironment?> varEnvironment = default)
+        internal SearchResponseAllOfResultEntities(TestCaseQuery testCaseQuery, Option<RunEnvironment?> varEnvironment = default)
         {
             TestCaseQuery = testCaseQuery;
             VarEnvironmentOption = varEnvironment;
@@ -84,7 +84,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="defectQuery"></param>
         /// <param name="varEnvironment">varEnvironment</param>
-        public SearchResponseAllOfResultEntities(DefectQuery defectQuery, Option<RunEnvironment?> varEnvironment = default)
+        internal SearchResponseAllOfResultEntities(DefectQuery defectQuery, Option<RunEnvironment?> varEnvironment = default)
         {
             DefectQuery = defectQuery;
             VarEnvironmentOption = varEnvironment;
@@ -96,7 +96,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="planQuery"></param>
         /// <param name="varEnvironment">varEnvironment</param>
-        public SearchResponseAllOfResultEntities(PlanQuery planQuery, Option<RunEnvironment?> varEnvironment = default)
+        internal SearchResponseAllOfResultEntities(PlanQuery planQuery, Option<RunEnvironment?> varEnvironment = default)
         {
             PlanQuery = planQuery;
             VarEnvironmentOption = varEnvironment;
@@ -146,7 +146,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets VarEnvironment
         /// </summary>
         [JsonPropertyName("environment")]
-        public RunEnvironment? VarEnvironment { get { return this.VarEnvironmentOption; } set { this.VarEnvironmentOption = new Option<RunEnvironment?>(value); } }
+        public RunEnvironment? VarEnvironment { get { return this.VarEnvironmentOption.Value; } set { this.VarEnvironmentOption = new Option<RunEnvironment?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -173,7 +173,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -182,8 +182,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SearchResponseAllOfResultEntities" />
     /// </summary>
-    public class SearchResponseAllOfResultEntitiesJsonConverter : JsonConverter<SearchResponseAllOfResultEntities>
+    public partial class SearchResponseAllOfResultEntitiesJsonConverter : JsonConverter<SearchResponseAllOfResultEntities>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SearchResponseAllOfResultEntitiesJsonConverter" /> class.
+        /// </summary>
+        public SearchResponseAllOfResultEntitiesJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SearchResponseAllOfResultEntities" />
         /// </summary>
@@ -196,10 +206,8 @@ namespace Qase.ApiClient.V1.Model
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
-            if (utf8JsonReader.TokenType != JsonTokenType.StartObject && utf8JsonReader.TokenType != JsonTokenType.StartArray)
-                throw new JsonException();
-
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
+            bool isScalarToken = startingTokenType != JsonTokenType.StartObject && startingTokenType != JsonTokenType.StartArray;
 
             Option<RunEnvironment?> varEnvironment = default;
 
@@ -210,38 +218,43 @@ namespace Qase.ApiClient.V1.Model
             DefectQuery? defectQuery = default;
             PlanQuery? planQuery = default;
 
-            Utf8JsonReader utf8JsonReaderOneOf = utf8JsonReader;
-            while (utf8JsonReaderOneOf.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
             {
-                if (startingTokenType == JsonTokenType.StartObject && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (startingTokenType == JsonTokenType.StartArray && utf8JsonReaderOneOf.TokenType == JsonTokenType.EndArray && currentDepth == utf8JsonReaderOneOf.CurrentDepth)
-                    break;
-
-                if (utf8JsonReaderOneOf.TokenType == JsonTokenType.PropertyName && currentDepth == utf8JsonReaderOneOf.CurrentDepth - 1)
-                {
-                    Utf8JsonReader utf8JsonReaderRunQuery = utf8JsonReader;
-                    ClientUtils.TryDeserialize<RunQuery?>(ref utf8JsonReaderRunQuery, jsonSerializerOptions, out runQuery);
-
-                    Utf8JsonReader utf8JsonReaderResultQuery = utf8JsonReader;
-                    ClientUtils.TryDeserialize<ResultQuery?>(ref utf8JsonReaderResultQuery, jsonSerializerOptions, out resultQuery);
-
-                    Utf8JsonReader utf8JsonReaderRequirementQuery = utf8JsonReader;
-                    ClientUtils.TryDeserialize<RequirementQuery?>(ref utf8JsonReaderRequirementQuery, jsonSerializerOptions, out requirementQuery);
-
-                    Utf8JsonReader utf8JsonReaderTestCaseQuery = utf8JsonReader;
-                    ClientUtils.TryDeserialize<TestCaseQuery?>(ref utf8JsonReaderTestCaseQuery, jsonSerializerOptions, out testCaseQuery);
-
-                    Utf8JsonReader utf8JsonReaderDefectQuery = utf8JsonReader;
-                    ClientUtils.TryDeserialize<DefectQuery?>(ref utf8JsonReaderDefectQuery, jsonSerializerOptions, out defectQuery);
-
-                    Utf8JsonReader utf8JsonReaderPlanQuery = utf8JsonReader;
-                    ClientUtils.TryDeserialize<PlanQuery?>(ref utf8JsonReaderPlanQuery, jsonSerializerOptions, out planQuery);
-                }
+                Utf8JsonReader utf8JsonReaderRunQuery = utf8JsonReader;
+                ClientUtils.TryDeserialize<RunQuery?>(ref utf8JsonReaderRunQuery, jsonSerializerOptions, out runQuery);
             }
 
-            while (utf8JsonReader.Read())
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderResultQuery = utf8JsonReader;
+                ClientUtils.TryDeserialize<ResultQuery?>(ref utf8JsonReaderResultQuery, jsonSerializerOptions, out resultQuery);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderRequirementQuery = utf8JsonReader;
+                ClientUtils.TryDeserialize<RequirementQuery?>(ref utf8JsonReaderRequirementQuery, jsonSerializerOptions, out requirementQuery);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderTestCaseQuery = utf8JsonReader;
+                ClientUtils.TryDeserialize<TestCaseQuery?>(ref utf8JsonReaderTestCaseQuery, jsonSerializerOptions, out testCaseQuery);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderDefectQuery = utf8JsonReader;
+                ClientUtils.TryDeserialize<DefectQuery?>(ref utf8JsonReaderDefectQuery, jsonSerializerOptions, out defectQuery);
+            }
+
+            if (startingTokenType == JsonTokenType.StartObject)
+            {
+                Utf8JsonReader utf8JsonReaderPlanQuery = utf8JsonReader;
+                ClientUtils.TryDeserialize<PlanQuery?>(ref utf8JsonReaderPlanQuery, jsonSerializerOptions, out planQuery);
+            }
+
+            while (!isScalarToken && utf8JsonReader.Read())
             {
                 if (startingTokenType == JsonTokenType.StartObject && utf8JsonReader.TokenType == JsonTokenType.EndObject && currentDepth == utf8JsonReader.CurrentDepth)
                     break;
@@ -292,10 +305,45 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="searchResponseAllOfResultEntities"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SearchResponseAllOfResultEntities searchResponseAllOfResultEntities, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
+
+            if (searchResponseAllOfResultEntities.RunQuery != null)
+            {
+                RunQueryJsonConverter runQueryJsonConverter = (RunQueryJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(searchResponseAllOfResultEntities.RunQuery.GetType()));
+                runQueryJsonConverter.WriteProperties(writer, searchResponseAllOfResultEntities.RunQuery, jsonSerializerOptions);
+            }
+
+            if (searchResponseAllOfResultEntities.ResultQuery != null)
+            {
+                ResultQueryJsonConverter resultQueryJsonConverter = (ResultQueryJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(searchResponseAllOfResultEntities.ResultQuery.GetType()));
+                resultQueryJsonConverter.WriteProperties(writer, searchResponseAllOfResultEntities.ResultQuery, jsonSerializerOptions);
+            }
+
+            if (searchResponseAllOfResultEntities.RequirementQuery != null)
+            {
+                RequirementQueryJsonConverter requirementQueryJsonConverter = (RequirementQueryJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(searchResponseAllOfResultEntities.RequirementQuery.GetType()));
+                requirementQueryJsonConverter.WriteProperties(writer, searchResponseAllOfResultEntities.RequirementQuery, jsonSerializerOptions);
+            }
+
+            if (searchResponseAllOfResultEntities.TestCaseQuery != null)
+            {
+                TestCaseQueryJsonConverter testCaseQueryJsonConverter = (TestCaseQueryJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(searchResponseAllOfResultEntities.TestCaseQuery.GetType()));
+                testCaseQueryJsonConverter.WriteProperties(writer, searchResponseAllOfResultEntities.TestCaseQuery, jsonSerializerOptions);
+            }
+
+            if (searchResponseAllOfResultEntities.DefectQuery != null)
+            {
+                DefectQueryJsonConverter defectQueryJsonConverter = (DefectQueryJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(searchResponseAllOfResultEntities.DefectQuery.GetType()));
+                defectQueryJsonConverter.WriteProperties(writer, searchResponseAllOfResultEntities.DefectQuery, jsonSerializerOptions);
+            }
+
+            if (searchResponseAllOfResultEntities.PlanQuery != null)
+            {
+                PlanQueryJsonConverter planQueryJsonConverter = (PlanQueryJsonConverter) jsonSerializerOptions.Converters.First(c => c.CanConvert(searchResponseAllOfResultEntities.PlanQuery.GetType()));
+                planQueryJsonConverter.WriteProperties(writer, searchResponseAllOfResultEntities.PlanQuery, jsonSerializerOptions);
+            }
 
             WriteProperties(writer, searchResponseAllOfResultEntities, jsonSerializerOptions);
             writer.WriteEndObject();
@@ -307,7 +355,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="searchResponseAllOfResultEntities"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SearchResponseAllOfResultEntities searchResponseAllOfResultEntities, JsonSerializerOptions jsonSerializerOptions)
         {
             if (searchResponseAllOfResultEntities.VarEnvironmentOption.IsSet)

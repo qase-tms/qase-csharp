@@ -59,7 +59,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Id
         /// </summary>
         [JsonPropertyName("id")]
-        public string? Id { get { return this.IdOption; } set { this.IdOption = new Option<string?>(value); } }
+        public string? Id { get { return this.IdOption.Value; } set { this.IdOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Type
@@ -72,7 +72,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Type
         /// </summary>
         [JsonPropertyName("type")]
-        public string? Type { get { return this.TypeOption; } set { this.TypeOption = new Option<string?>(value); } }
+        public string? Type { get { return this.TypeOption.Value; } set { this.TypeOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Link
@@ -85,7 +85,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Link
         /// </summary>
         [JsonPropertyName("link")]
-        public string? Link { get { return this.LinkOption; } set { this.LinkOption = new Option<string?>(value); } }
+        public string? Link { get { return this.LinkOption.Value; } set { this.LinkOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -114,7 +114,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -123,8 +123,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunExternalIssue" />
     /// </summary>
-    public class RunExternalIssueJsonConverter : JsonConverter<RunExternalIssue>
+    public partial class RunExternalIssueJsonConverter : JsonConverter<RunExternalIssue>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunExternalIssueJsonConverter" /> class.
+        /// </summary>
+        public RunExternalIssueJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunExternalIssue" />
         /// </summary>
@@ -177,13 +187,13 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class RunExternalIssue.");
+                throw new JsonException("Property is not nullable for class RunExternalIssue: id.");
 
             if (type.IsSet && type.Value == null)
-                throw new ArgumentNullException(nameof(type), "Property is not nullable for class RunExternalIssue.");
+                throw new JsonException("Property is not nullable for class RunExternalIssue: type.");
 
             if (link.IsSet && link.Value == null)
-                throw new ArgumentNullException(nameof(link), "Property is not nullable for class RunExternalIssue.");
+                throw new JsonException("Property is not nullable for class RunExternalIssue: link.");
 
             return new RunExternalIssue(id, type, link);
         }
@@ -194,7 +204,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runExternalIssue"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunExternalIssue runExternalIssue, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -209,17 +218,16 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runExternalIssue"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunExternalIssue runExternalIssue, JsonSerializerOptions jsonSerializerOptions)
         {
             if (runExternalIssue.IdOption.IsSet && runExternalIssue.Id == null)
-                throw new ArgumentNullException(nameof(runExternalIssue.Id), "Property is required for class RunExternalIssue.");
+                throw new JsonException("Cannot write null property RunExternalIssue.Id to non-nullable JSON property 'id'.");
 
             if (runExternalIssue.TypeOption.IsSet && runExternalIssue.Type == null)
-                throw new ArgumentNullException(nameof(runExternalIssue.Type), "Property is required for class RunExternalIssue.");
+                throw new JsonException("Cannot write null property RunExternalIssue.Type to non-nullable JSON property 'type'.");
 
             if (runExternalIssue.LinkOption.IsSet && runExternalIssue.Link == null)
-                throw new ArgumentNullException(nameof(runExternalIssue.Link), "Property is required for class RunExternalIssue.");
+                throw new JsonException("Cannot write null property RunExternalIssue.Link to non-nullable JSON property 'link'.");
 
             if (runExternalIssue.IdOption.IsSet)
                 writer.WriteString("id", runExternalIssue.Id);

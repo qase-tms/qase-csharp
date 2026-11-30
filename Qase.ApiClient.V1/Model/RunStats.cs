@@ -73,7 +73,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Total
         /// </summary>
         [JsonPropertyName("total")]
-        public int? Total { get { return this.TotalOption; } set { this.TotalOption = new Option<int?>(value); } }
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Statuses
@@ -86,7 +86,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Statuses
         /// </summary>
         [JsonPropertyName("statuses")]
-        public Dictionary<string, int>? Statuses { get { return this.StatusesOption; } set { this.StatusesOption = new Option<Dictionary<string, int>?>(value); } }
+        public Dictionary<string, int>? Statuses { get { return this.StatusesOption.Value; } set { this.StatusesOption = new Option<Dictionary<string, int>?>(value); } }
 
         /// <summary>
         /// Used to track the state of Untested
@@ -100,7 +100,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("untested")]
         [Obsolete]
-        public int? Untested { get { return this.UntestedOption; } set { this.UntestedOption = new Option<int?>(value); } }
+        public int? Untested { get { return this.UntestedOption.Value; } set { this.UntestedOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Passed
@@ -114,7 +114,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("passed")]
         [Obsolete]
-        public int? Passed { get { return this.PassedOption; } set { this.PassedOption = new Option<int?>(value); } }
+        public int? Passed { get { return this.PassedOption.Value; } set { this.PassedOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Failed
@@ -128,7 +128,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("failed")]
         [Obsolete]
-        public int? Failed { get { return this.FailedOption; } set { this.FailedOption = new Option<int?>(value); } }
+        public int? Failed { get { return this.FailedOption.Value; } set { this.FailedOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Blocked
@@ -142,7 +142,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("blocked")]
         [Obsolete]
-        public int? Blocked { get { return this.BlockedOption; } set { this.BlockedOption = new Option<int?>(value); } }
+        public int? Blocked { get { return this.BlockedOption.Value; } set { this.BlockedOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Skipped
@@ -156,7 +156,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("skipped")]
         [Obsolete]
-        public int? Skipped { get { return this.SkippedOption; } set { this.SkippedOption = new Option<int?>(value); } }
+        public int? Skipped { get { return this.SkippedOption.Value; } set { this.SkippedOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Retest
@@ -170,7 +170,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("retest")]
         [Obsolete]
-        public int? Retest { get { return this.RetestOption; } set { this.RetestOption = new Option<int?>(value); } }
+        public int? Retest { get { return this.RetestOption.Value; } set { this.RetestOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of InProgress
@@ -184,7 +184,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("in_progress")]
         [Obsolete]
-        public int? InProgress { get { return this.InProgressOption; } set { this.InProgressOption = new Option<int?>(value); } }
+        public int? InProgress { get { return this.InProgressOption.Value; } set { this.InProgressOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Invalid
@@ -198,7 +198,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("invalid")]
         [Obsolete]
-        public int? Invalid { get { return this.InvalidOption; } set { this.InvalidOption = new Option<int?>(value); } }
+        public int? Invalid { get { return this.InvalidOption.Value; } set { this.InvalidOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -234,7 +234,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -243,8 +243,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunStats" />
     /// </summary>
-    public class RunStatsJsonConverter : JsonConverter<RunStats>
+    public partial class RunStatsJsonConverter : JsonConverter<RunStats>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunStatsJsonConverter" /> class.
+        /// </summary>
+        public RunStatsJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunStats" />
         /// </summary>
@@ -325,34 +335,34 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: total.");
 
             if (statuses.IsSet && statuses.Value == null)
-                throw new ArgumentNullException(nameof(statuses), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: statuses.");
 
             if (untested.IsSet && untested.Value == null)
-                throw new ArgumentNullException(nameof(untested), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: untested.");
 
             if (passed.IsSet && passed.Value == null)
-                throw new ArgumentNullException(nameof(passed), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: passed.");
 
             if (failed.IsSet && failed.Value == null)
-                throw new ArgumentNullException(nameof(failed), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: failed.");
 
             if (blocked.IsSet && blocked.Value == null)
-                throw new ArgumentNullException(nameof(blocked), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: blocked.");
 
             if (skipped.IsSet && skipped.Value == null)
-                throw new ArgumentNullException(nameof(skipped), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: skipped.");
 
             if (retest.IsSet && retest.Value == null)
-                throw new ArgumentNullException(nameof(retest), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: retest.");
 
             if (inProgress.IsSet && inProgress.Value == null)
-                throw new ArgumentNullException(nameof(inProgress), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: in_progress.");
 
             if (invalid.IsSet && invalid.Value == null)
-                throw new ArgumentNullException(nameof(invalid), "Property is not nullable for class RunStats.");
+                throw new JsonException("Property is not nullable for class RunStats: invalid.");
 
             return new RunStats(total, statuses, untested, passed, failed, blocked, skipped, retest, inProgress, invalid);
         }
@@ -363,7 +373,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runStats"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunStats runStats, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -378,11 +387,37 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runStats"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunStats runStats, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (runStats.TotalOption.IsSet && runStats.Total == null)
+                throw new JsonException("Cannot write null property RunStats.Total to non-nullable JSON property 'total'.");
+
             if (runStats.StatusesOption.IsSet && runStats.Statuses == null)
-                throw new ArgumentNullException(nameof(runStats.Statuses), "Property is required for class RunStats.");
+                throw new JsonException("Cannot write null property RunStats.Statuses to non-nullable JSON property 'statuses'.");
+
+            if (runStats.UntestedOption.IsSet && runStats.Untested == null)
+                throw new JsonException("Cannot write null property RunStats.Untested to non-nullable JSON property 'untested'.");
+
+            if (runStats.PassedOption.IsSet && runStats.Passed == null)
+                throw new JsonException("Cannot write null property RunStats.Passed to non-nullable JSON property 'passed'.");
+
+            if (runStats.FailedOption.IsSet && runStats.Failed == null)
+                throw new JsonException("Cannot write null property RunStats.Failed to non-nullable JSON property 'failed'.");
+
+            if (runStats.BlockedOption.IsSet && runStats.Blocked == null)
+                throw new JsonException("Cannot write null property RunStats.Blocked to non-nullable JSON property 'blocked'.");
+
+            if (runStats.SkippedOption.IsSet && runStats.Skipped == null)
+                throw new JsonException("Cannot write null property RunStats.Skipped to non-nullable JSON property 'skipped'.");
+
+            if (runStats.RetestOption.IsSet && runStats.Retest == null)
+                throw new JsonException("Cannot write null property RunStats.Retest to non-nullable JSON property 'retest'.");
+
+            if (runStats.InProgressOption.IsSet && runStats.InProgress == null)
+                throw new JsonException("Cannot write null property RunStats.InProgress to non-nullable JSON property 'in_progress'.");
+
+            if (runStats.InvalidOption.IsSet && runStats.Invalid == null)
+                throw new JsonException("Cannot write null property RunStats.Invalid to non-nullable JSON property 'invalid'.");
 
             if (runStats.TotalOption.IsSet)
                 writer.WriteNumber("total", runStats.TotalOption.Value!.Value);

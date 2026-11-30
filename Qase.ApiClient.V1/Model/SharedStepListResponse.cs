@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public SharedStepListResponseAllOfResult? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<SharedStepListResponseAllOfResult?>(value); } }
+        public SharedStepListResponseAllOfResult? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<SharedStepListResponseAllOfResult?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SharedStepListResponse" />
     /// </summary>
-    public class SharedStepListResponseJsonConverter : JsonConverter<SharedStepListResponse>
+    public partial class SharedStepListResponseJsonConverter : JsonConverter<SharedStepListResponse>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharedStepListResponseJsonConverter" /> class.
+        /// </summary>
+        public SharedStepListResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SharedStepListResponse" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class SharedStepListResponse.");
+                throw new JsonException("Property is not nullable for class SharedStepListResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class SharedStepListResponse.");
+                throw new JsonException("Property is not nullable for class SharedStepListResponse: result.");
 
             return new SharedStepListResponse(status, result);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStepListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SharedStepListResponse sharedStepListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="sharedStepListResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SharedStepListResponse sharedStepListResponse, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (sharedStepListResponse.StatusOption.IsSet && sharedStepListResponse.Status == null)
+                throw new JsonException("Cannot write null property SharedStepListResponse.Status to non-nullable JSON property 'status'.");
+
             if (sharedStepListResponse.ResultOption.IsSet && sharedStepListResponse.Result == null)
-                throw new ArgumentNullException(nameof(sharedStepListResponse.Result), "Property is required for class SharedStepListResponse.");
+                throw new JsonException("Cannot write null property SharedStepListResponse.Result to non-nullable JSON property 'result'.");
 
             if (sharedStepListResponse.StatusOption.IsSet)
                 writer.WriteBoolean("status", sharedStepListResponse.StatusOption.Value!.Value);

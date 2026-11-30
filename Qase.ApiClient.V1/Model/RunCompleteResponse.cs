@@ -27,17 +27,17 @@ using Qase.ApiClient.V1.Client;
 namespace Qase.ApiClient.V1.Model
 {
     /// <summary>
-    /// UuidResponse1
+    /// RunCompleteResponse
     /// </summary>
-    public partial class UuidResponse1 : IValidatableObject
+    public partial class RunCompleteResponse : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="UuidResponse1" /> class.
+        /// Initializes a new instance of the <see cref="RunCompleteResponse" /> class.
         /// </summary>
         /// <param name="status">status</param>
         /// <param name="result">result</param>
         [JsonConstructor]
-        public UuidResponse1(Option<bool?> status = default, Option<UuidResponseAllOfResult?> result = default)
+        public RunCompleteResponse(Option<bool?> status = default, Option<RunCompleteResponseAllOfResult?> result = default)
         {
             StatusOption = status;
             ResultOption = result;
@@ -57,20 +57,20 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Status
         /// </summary>
         [JsonPropertyName("status")]
-        public bool? Status { get { return this.StatusOption; } set { this.StatusOption = new Option<bool?>(value); } }
+        public bool? Status { get { return this.StatusOption.Value; } set { this.StatusOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Result
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<UuidResponseAllOfResult?> ResultOption { get; private set; }
+        public Option<RunCompleteResponseAllOfResult?> ResultOption { get; private set; }
 
         /// <summary>
         /// Gets or Sets Result
         /// </summary>
         [JsonPropertyName("result")]
-        public UuidResponseAllOfResult? Result { get { return this.ResultOption; } set { this.ResultOption = new Option<UuidResponseAllOfResult?>(value); } }
+        public RunCompleteResponseAllOfResult? Result { get { return this.ResultOption.Value; } set { this.ResultOption = new Option<RunCompleteResponseAllOfResult?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -85,7 +85,7 @@ namespace Qase.ApiClient.V1.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class UuidResponse1 {\n");
+            sb.Append("class RunCompleteResponse {\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Result: ").Append(Result).Append("\n");
             sb.Append("  AdditionalProperties: ").Append(AdditionalProperties).Append("\n");
@@ -98,26 +98,36 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="UuidResponse1" />
+    /// A Json converter for type <see cref="RunCompleteResponse" />
     /// </summary>
-    public class UuidResponse1JsonConverter : JsonConverter<UuidResponse1>
+    public partial class RunCompleteResponseJsonConverter : JsonConverter<RunCompleteResponse>
     {
+        partial void OnCreated();
+
         /// <summary>
-        /// Deserializes json to <see cref="UuidResponse1" />
+        /// Initializes a new instance of the <see cref="RunCompleteResponseJsonConverter" /> class.
+        /// </summary>
+        public RunCompleteResponseJsonConverter()
+        {
+            OnCreated();
+        }
+
+        /// <summary>
+        /// Deserializes json to <see cref="RunCompleteResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override UuidResponse1 Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override RunCompleteResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -127,7 +137,7 @@ namespace Qase.ApiClient.V1.Model
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
             Option<bool?> status = default;
-            Option<UuidResponseAllOfResult?> result = default;
+            Option<RunCompleteResponseAllOfResult?> result = default;
 
             while (utf8JsonReader.Read())
             {
@@ -148,7 +158,7 @@ namespace Qase.ApiClient.V1.Model
                             status = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "result":
-                            result = new Option<UuidResponseAllOfResult?>(JsonSerializer.Deserialize<UuidResponseAllOfResult>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            result = new Option<RunCompleteResponseAllOfResult?>(JsonSerializer.Deserialize<RunCompleteResponseAllOfResult>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         default:
                             break;
@@ -157,48 +167,49 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class UuidResponse1.");
+                throw new JsonException("Property is not nullable for class RunCompleteResponse: status.");
 
             if (result.IsSet && result.Value == null)
-                throw new ArgumentNullException(nameof(result), "Property is not nullable for class UuidResponse1.");
+                throw new JsonException("Property is not nullable for class RunCompleteResponse: result.");
 
-            return new UuidResponse1(status, result);
+            return new RunCompleteResponse(status, result);
         }
 
         /// <summary>
-        /// Serializes a <see cref="UuidResponse1" />
+        /// Serializes a <see cref="RunCompleteResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="uuidResponse1"></param>
+        /// <param name="runCompleteResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
-        public override void Write(Utf8JsonWriter writer, UuidResponse1 uuidResponse1, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, RunCompleteResponse runCompleteResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, uuidResponse1, jsonSerializerOptions);
+            WriteProperties(writer, runCompleteResponse, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="UuidResponse1" />
+        /// Serializes the properties of <see cref="RunCompleteResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="uuidResponse1"></param>
+        /// <param name="runCompleteResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
-        public void WriteProperties(Utf8JsonWriter writer, UuidResponse1 uuidResponse1, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, RunCompleteResponse runCompleteResponse, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (uuidResponse1.ResultOption.IsSet && uuidResponse1.Result == null)
-                throw new ArgumentNullException(nameof(uuidResponse1.Result), "Property is required for class UuidResponse1.");
+            if (runCompleteResponse.StatusOption.IsSet && runCompleteResponse.Status == null)
+                throw new JsonException("Cannot write null property RunCompleteResponse.Status to non-nullable JSON property 'status'.");
 
-            if (uuidResponse1.StatusOption.IsSet)
-                writer.WriteBoolean("status", uuidResponse1.StatusOption.Value!.Value);
+            if (runCompleteResponse.ResultOption.IsSet && runCompleteResponse.Result == null)
+                throw new JsonException("Cannot write null property RunCompleteResponse.Result to non-nullable JSON property 'result'.");
 
-            if (uuidResponse1.ResultOption.IsSet)
+            if (runCompleteResponse.StatusOption.IsSet)
+                writer.WriteBoolean("status", runCompleteResponse.StatusOption.Value!.Value);
+
+            if (runCompleteResponse.ResultOption.IsSet)
             {
                 writer.WritePropertyName("result");
-                JsonSerializer.Serialize(writer, uuidResponse1.Result, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, runCompleteResponse.Result, jsonSerializerOptions);
             }
         }
     }

@@ -57,7 +57,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Title
         /// </summary>
         [JsonPropertyName("title")]
-        public string? Title { get { return this.TitleOption; } set { this.TitleOption = new Option<string?>(value); } }
+        public string? Title { get { return this.TitleOption.Value; } set { this.TitleOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of InternalId
@@ -70,7 +70,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets InternalId
         /// </summary>
         [JsonPropertyName("internal_id")]
-        public long? InternalId { get { return this.InternalIdOption; } set { this.InternalIdOption = new Option<long?>(value); } }
+        public long? InternalId { get { return this.InternalIdOption.Value; } set { this.InternalIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -98,7 +98,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -107,8 +107,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TagValue" />
     /// </summary>
-    public class TagValueJsonConverter : JsonConverter<TagValue>
+    public partial class TagValueJsonConverter : JsonConverter<TagValue>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TagValueJsonConverter" /> class.
+        /// </summary>
+        public TagValueJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TagValue" />
         /// </summary>
@@ -157,10 +167,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (title.IsSet && title.Value == null)
-                throw new ArgumentNullException(nameof(title), "Property is not nullable for class TagValue.");
+                throw new JsonException("Property is not nullable for class TagValue: title.");
 
             if (internalId.IsSet && internalId.Value == null)
-                throw new ArgumentNullException(nameof(internalId), "Property is not nullable for class TagValue.");
+                throw new JsonException("Property is not nullable for class TagValue: internal_id.");
 
             return new TagValue(title, internalId);
         }
@@ -171,7 +181,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="tagValue"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TagValue tagValue, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -186,11 +195,13 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="tagValue"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TagValue tagValue, JsonSerializerOptions jsonSerializerOptions)
         {
             if (tagValue.TitleOption.IsSet && tagValue.Title == null)
-                throw new ArgumentNullException(nameof(tagValue.Title), "Property is required for class TagValue.");
+                throw new JsonException("Cannot write null property TagValue.Title to non-nullable JSON property 'title'.");
+
+            if (tagValue.InternalIdOption.IsSet && tagValue.InternalId == null)
+                throw new JsonException("Cannot write null property TagValue.InternalId to non-nullable JSON property 'internal_id'.");
 
             if (tagValue.TitleOption.IsSet)
                 writer.WriteString("title", tagValue.Title);

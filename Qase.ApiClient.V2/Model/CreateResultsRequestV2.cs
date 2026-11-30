@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Results
         /// </summary>
         [JsonPropertyName("results")]
-        public List<ResultCreate>? Results { get { return this.ResultsOption; } set { this.ResultsOption = new Option<List<ResultCreate>?>(value); } }
+        public List<ResultCreate>? Results { get { return this.ResultsOption.Value; } set { this.ResultsOption = new Option<List<ResultCreate>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="CreateResultsRequestV2" />
     /// </summary>
-    public class CreateResultsRequestV2JsonConverter : JsonConverter<CreateResultsRequestV2>
+    public partial class CreateResultsRequestV2JsonConverter : JsonConverter<CreateResultsRequestV2>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CreateResultsRequestV2JsonConverter" /> class.
+        /// </summary>
+        public CreateResultsRequestV2JsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="CreateResultsRequestV2" />
         /// </summary>
@@ -137,7 +147,7 @@ namespace Qase.ApiClient.V2.Model
             }
 
             if (results.IsSet && results.Value == null)
-                throw new ArgumentNullException(nameof(results), "Property is not nullable for class CreateResultsRequestV2.");
+                throw new JsonException("Property is not nullable for class CreateResultsRequestV2: results.");
 
             return new CreateResultsRequestV2(results);
         }
@@ -148,7 +158,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="createResultsRequestV2"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, CreateResultsRequestV2 createResultsRequestV2, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -163,11 +172,10 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="createResultsRequestV2"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, CreateResultsRequestV2 createResultsRequestV2, JsonSerializerOptions jsonSerializerOptions)
         {
             if (createResultsRequestV2.ResultsOption.IsSet && createResultsRequestV2.Results == null)
-                throw new ArgumentNullException(nameof(createResultsRequestV2.Results), "Property is required for class CreateResultsRequestV2.");
+                throw new JsonException("Cannot write null property CreateResultsRequestV2.Results to non-nullable JSON property 'results'.");
 
             if (createResultsRequestV2.ResultsOption.IsSet)
             {

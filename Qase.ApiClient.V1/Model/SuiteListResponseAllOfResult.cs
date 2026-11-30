@@ -61,7 +61,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Total
         /// </summary>
         [JsonPropertyName("total")]
-        public int? Total { get { return this.TotalOption; } set { this.TotalOption = new Option<int?>(value); } }
+        public int? Total { get { return this.TotalOption.Value; } set { this.TotalOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Filtered
@@ -74,7 +74,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Filtered
         /// </summary>
         [JsonPropertyName("filtered")]
-        public int? Filtered { get { return this.FilteredOption; } set { this.FilteredOption = new Option<int?>(value); } }
+        public int? Filtered { get { return this.FilteredOption.Value; } set { this.FilteredOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Count
@@ -87,7 +87,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Count
         /// </summary>
         [JsonPropertyName("count")]
-        public int? Count { get { return this.CountOption; } set { this.CountOption = new Option<int?>(value); } }
+        public int? Count { get { return this.CountOption.Value; } set { this.CountOption = new Option<int?>(value); } }
 
         /// <summary>
         /// Used to track the state of Entities
@@ -100,7 +100,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Entities
         /// </summary>
         [JsonPropertyName("entities")]
-        public List<Suite>? Entities { get { return this.EntitiesOption; } set { this.EntitiesOption = new Option<List<Suite>?>(value); } }
+        public List<Suite>? Entities { get { return this.EntitiesOption.Value; } set { this.EntitiesOption = new Option<List<Suite>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -130,7 +130,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -139,8 +139,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SuiteListResponseAllOfResult" />
     /// </summary>
-    public class SuiteListResponseAllOfResultJsonConverter : JsonConverter<SuiteListResponseAllOfResult>
+    public partial class SuiteListResponseAllOfResultJsonConverter : JsonConverter<SuiteListResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SuiteListResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public SuiteListResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SuiteListResponseAllOfResult" />
         /// </summary>
@@ -197,16 +207,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (total.IsSet && total.Value == null)
-                throw new ArgumentNullException(nameof(total), "Property is not nullable for class SuiteListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SuiteListResponseAllOfResult: total.");
 
             if (filtered.IsSet && filtered.Value == null)
-                throw new ArgumentNullException(nameof(filtered), "Property is not nullable for class SuiteListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SuiteListResponseAllOfResult: filtered.");
 
             if (count.IsSet && count.Value == null)
-                throw new ArgumentNullException(nameof(count), "Property is not nullable for class SuiteListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SuiteListResponseAllOfResult: count.");
 
             if (entities.IsSet && entities.Value == null)
-                throw new ArgumentNullException(nameof(entities), "Property is not nullable for class SuiteListResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class SuiteListResponseAllOfResult: entities.");
 
             return new SuiteListResponseAllOfResult(total, filtered, count, entities);
         }
@@ -217,7 +227,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SuiteListResponseAllOfResult suiteListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -232,11 +241,19 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteListResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SuiteListResponseAllOfResult suiteListResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (suiteListResponseAllOfResult.TotalOption.IsSet && suiteListResponseAllOfResult.Total == null)
+                throw new JsonException("Cannot write null property SuiteListResponseAllOfResult.Total to non-nullable JSON property 'total'.");
+
+            if (suiteListResponseAllOfResult.FilteredOption.IsSet && suiteListResponseAllOfResult.Filtered == null)
+                throw new JsonException("Cannot write null property SuiteListResponseAllOfResult.Filtered to non-nullable JSON property 'filtered'.");
+
+            if (suiteListResponseAllOfResult.CountOption.IsSet && suiteListResponseAllOfResult.Count == null)
+                throw new JsonException("Cannot write null property SuiteListResponseAllOfResult.Count to non-nullable JSON property 'count'.");
+
             if (suiteListResponseAllOfResult.EntitiesOption.IsSet && suiteListResponseAllOfResult.Entities == null)
-                throw new ArgumentNullException(nameof(suiteListResponseAllOfResult.Entities), "Property is required for class SuiteListResponseAllOfResult.");
+                throw new JsonException("Cannot write null property SuiteListResponseAllOfResult.Entities to non-nullable JSON property 'entities'.");
 
             if (suiteListResponseAllOfResult.TotalOption.IsSet)
                 writer.WriteNumber("total", suiteListResponseAllOfResult.TotalOption.Value!.Value);

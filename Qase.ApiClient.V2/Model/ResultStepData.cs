@@ -67,7 +67,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets ExpectedResult
         /// </summary>
         [JsonPropertyName("expected_result")]
-        public string? ExpectedResult { get { return this.ExpectedResultOption; } set { this.ExpectedResultOption = new Option<string?>(value); } }
+        public string? ExpectedResult { get { return this.ExpectedResultOption.Value; } set { this.ExpectedResultOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of InputData
@@ -80,7 +80,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets InputData
         /// </summary>
         [JsonPropertyName("input_data")]
-        public string? InputData { get { return this.InputDataOption; } set { this.InputDataOption = new Option<string?>(value); } }
+        public string? InputData { get { return this.InputDataOption.Value; } set { this.InputDataOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Used to track the state of Attachments
@@ -93,7 +93,7 @@ namespace Qase.ApiClient.V2.Model
         /// Gets or Sets Attachments
         /// </summary>
         [JsonPropertyName("attachments")]
-        public List<string>? Attachments { get { return this.AttachmentsOption; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
+        public List<string>? Attachments { get { return this.AttachmentsOption.Value; } set { this.AttachmentsOption = new Option<List<string>?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -123,7 +123,7 @@ namespace Qase.ApiClient.V2.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -132,8 +132,18 @@ namespace Qase.ApiClient.V2.Model
     /// <summary>
     /// A Json converter for type <see cref="ResultStepData" />
     /// </summary>
-    public class ResultStepDataJsonConverter : JsonConverter<ResultStepData>
+    public partial class ResultStepDataJsonConverter : JsonConverter<ResultStepData>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResultStepDataJsonConverter" /> class.
+        /// </summary>
+        public ResultStepDataJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ResultStepData" />
         /// </summary>
@@ -190,19 +200,19 @@ namespace Qase.ApiClient.V2.Model
             }
 
             if (!action.IsSet)
-                throw new ArgumentException("Property is required for class ResultStepData.", nameof(action));
+                throw new JsonException("Property is required for class ResultStepData: action.");
 
             if (action.IsSet && action.Value == null)
-                throw new ArgumentNullException(nameof(action), "Property is not nullable for class ResultStepData.");
+                throw new JsonException("Property is not nullable for class ResultStepData: action.");
 
             if (expectedResult.IsSet && expectedResult.Value == null)
-                throw new ArgumentNullException(nameof(expectedResult), "Property is not nullable for class ResultStepData.");
+                throw new JsonException("Property is not nullable for class ResultStepData: expected_result.");
 
             if (inputData.IsSet && inputData.Value == null)
-                throw new ArgumentNullException(nameof(inputData), "Property is not nullable for class ResultStepData.");
+                throw new JsonException("Property is not nullable for class ResultStepData: input_data.");
 
             if (attachments.IsSet && attachments.Value == null)
-                throw new ArgumentNullException(nameof(attachments), "Property is not nullable for class ResultStepData.");
+                throw new JsonException("Property is not nullable for class ResultStepData: attachments.");
 
             return new ResultStepData(action.Value!, expectedResult, inputData, attachments);
         }
@@ -213,7 +223,6 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultStepData"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ResultStepData resultStepData, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -228,20 +237,16 @@ namespace Qase.ApiClient.V2.Model
         /// <param name="writer"></param>
         /// <param name="resultStepData"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ResultStepData resultStepData, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (resultStepData.Action == null)
-                throw new ArgumentNullException(nameof(resultStepData.Action), "Property is required for class ResultStepData.");
-
             if (resultStepData.ExpectedResultOption.IsSet && resultStepData.ExpectedResult == null)
-                throw new ArgumentNullException(nameof(resultStepData.ExpectedResult), "Property is required for class ResultStepData.");
+                throw new JsonException("Cannot write null property ResultStepData.ExpectedResult to non-nullable JSON property 'expected_result'.");
 
             if (resultStepData.InputDataOption.IsSet && resultStepData.InputData == null)
-                throw new ArgumentNullException(nameof(resultStepData.InputData), "Property is required for class ResultStepData.");
+                throw new JsonException("Cannot write null property ResultStepData.InputData to non-nullable JSON property 'input_data'.");
 
             if (resultStepData.AttachmentsOption.IsSet && resultStepData.Attachments == null)
-                throw new ArgumentNullException(nameof(resultStepData.Attachments), "Property is required for class ResultStepData.");
+                throw new JsonException("Cannot write null property ResultStepData.Attachments to non-nullable JSON property 'attachments'.");
 
             writer.WriteString("action", resultStepData.Action);
 

@@ -76,7 +76,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -85,8 +85,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="ReviewBulk" />
     /// </summary>
-    public class ReviewBulkJsonConverter : JsonConverter<ReviewBulk>
+    public partial class ReviewBulkJsonConverter : JsonConverter<ReviewBulk>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReviewBulkJsonConverter" /> class.
+        /// </summary>
+        public ReviewBulkJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="ReviewBulk" />
         /// </summary>
@@ -131,10 +141,10 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!reviews.IsSet)
-                throw new ArgumentException("Property is required for class ReviewBulk.", nameof(reviews));
+                throw new JsonException("Property is required for class ReviewBulk: reviews.");
 
             if (reviews.IsSet && reviews.Value == null)
-                throw new ArgumentNullException(nameof(reviews), "Property is not nullable for class ReviewBulk.");
+                throw new JsonException("Property is not nullable for class ReviewBulk: reviews.");
 
             return new ReviewBulk(reviews.Value!);
         }
@@ -145,7 +155,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewBulk"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, ReviewBulk reviewBulk, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -160,12 +169,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="reviewBulk"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, ReviewBulk reviewBulk, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (reviewBulk.Reviews == null)
-                throw new ArgumentNullException(nameof(reviewBulk.Reviews), "Property is required for class ReviewBulk.");
-
             writer.WritePropertyName("reviews");
             JsonSerializer.Serialize(writer, reviewBulk.Reviews, jsonSerializerOptions);
         }

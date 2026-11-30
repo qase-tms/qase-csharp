@@ -55,7 +55,7 @@ namespace Qase.ApiClient.V1.Model
         /// Gets or Sets Url
         /// </summary>
         [JsonPropertyName("url")]
-        public string? Url { get { return this.UrlOption; } set { this.UrlOption = new Option<string?>(value); } }
+        public string? Url { get { return this.UrlOption.Value; } set { this.UrlOption = new Option<string?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -82,7 +82,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -91,8 +91,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="RunPublicResponseAllOfResult" />
     /// </summary>
-    public class RunPublicResponseAllOfResultJsonConverter : JsonConverter<RunPublicResponseAllOfResult>
+    public partial class RunPublicResponseAllOfResultJsonConverter : JsonConverter<RunPublicResponseAllOfResult>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RunPublicResponseAllOfResultJsonConverter" /> class.
+        /// </summary>
+        public RunPublicResponseAllOfResultJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="RunPublicResponseAllOfResult" />
         /// </summary>
@@ -137,7 +147,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (url.IsSet && url.Value == null)
-                throw new ArgumentNullException(nameof(url), "Property is not nullable for class RunPublicResponseAllOfResult.");
+                throw new JsonException("Property is not nullable for class RunPublicResponseAllOfResult: url.");
 
             return new RunPublicResponseAllOfResult(url);
         }
@@ -148,7 +158,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runPublicResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, RunPublicResponseAllOfResult runPublicResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -163,11 +172,10 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="runPublicResponseAllOfResult"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, RunPublicResponseAllOfResult runPublicResponseAllOfResult, JsonSerializerOptions jsonSerializerOptions)
         {
             if (runPublicResponseAllOfResult.UrlOption.IsSet && runPublicResponseAllOfResult.Url == null)
-                throw new ArgumentNullException(nameof(runPublicResponseAllOfResult.Url), "Property is required for class RunPublicResponseAllOfResult.");
+                throw new JsonException("Cannot write null property RunPublicResponseAllOfResult.Url to non-nullable JSON property 'url'.");
 
             if (runPublicResponseAllOfResult.UrlOption.IsSet)
                 writer.WriteString("url", runPublicResponseAllOfResult.Url);

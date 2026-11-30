@@ -56,7 +56,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <value>If provided, child test cases would be moved to suite with such ID.</value>
         [JsonPropertyName("destination_id")]
-        public long? DestinationId { get { return this.DestinationIdOption; } set { this.DestinationIdOption = new Option<long?>(value); } }
+        public long? DestinationId { get { return this.DestinationIdOption.Value; } set { this.DestinationIdOption = new Option<long?>(value); } }
 
         /// <summary>
         /// Gets or Sets additional properties
@@ -83,7 +83,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -92,8 +92,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="SuiteDelete" />
     /// </summary>
-    public class SuiteDeleteJsonConverter : JsonConverter<SuiteDelete>
+    public partial class SuiteDeleteJsonConverter : JsonConverter<SuiteDelete>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SuiteDeleteJsonConverter" /> class.
+        /// </summary>
+        public SuiteDeleteJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="SuiteDelete" />
         /// </summary>
@@ -138,7 +148,7 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (destinationId.IsSet && destinationId.Value == null)
-                throw new ArgumentNullException(nameof(destinationId), "Property is not nullable for class SuiteDelete.");
+                throw new JsonException("Property is not nullable for class SuiteDelete: destination_id.");
 
             return new SuiteDelete(destinationId);
         }
@@ -149,7 +159,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteDelete"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, SuiteDelete suiteDelete, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -164,9 +173,11 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="suiteDelete"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, SuiteDelete suiteDelete, JsonSerializerOptions jsonSerializerOptions)
         {
+            if (suiteDelete.DestinationIdOption.IsSet && suiteDelete.DestinationId == null)
+                throw new JsonException("Cannot write null property SuiteDelete.DestinationId to non-nullable JSON property 'destination_id'.");
+
             if (suiteDelete.DestinationIdOption.IsSet)
                 writer.WriteNumber("destination_id", suiteDelete.DestinationIdOption.Value!.Value);
         }

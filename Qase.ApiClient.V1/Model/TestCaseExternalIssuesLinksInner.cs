@@ -84,7 +84,7 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             yield break;
         }
@@ -93,8 +93,18 @@ namespace Qase.ApiClient.V1.Model
     /// <summary>
     /// A Json converter for type <see cref="TestCaseExternalIssuesLinksInner" />
     /// </summary>
-    public class TestCaseExternalIssuesLinksInnerJsonConverter : JsonConverter<TestCaseExternalIssuesLinksInner>
+    public partial class TestCaseExternalIssuesLinksInnerJsonConverter : JsonConverter<TestCaseExternalIssuesLinksInner>
     {
+        partial void OnCreated();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestCaseExternalIssuesLinksInnerJsonConverter" /> class.
+        /// </summary>
+        public TestCaseExternalIssuesLinksInnerJsonConverter()
+        {
+            OnCreated();
+        }
+
         /// <summary>
         /// Deserializes json to <see cref="TestCaseExternalIssuesLinksInner" />
         /// </summary>
@@ -143,16 +153,16 @@ namespace Qase.ApiClient.V1.Model
             }
 
             if (!caseId.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseExternalIssuesLinksInner.", nameof(caseId));
+                throw new JsonException("Property is required for class TestCaseExternalIssuesLinksInner: case_id.");
 
             if (!externalIssues.IsSet)
-                throw new ArgumentException("Property is required for class TestCaseExternalIssuesLinksInner.", nameof(externalIssues));
+                throw new JsonException("Property is required for class TestCaseExternalIssuesLinksInner: external_issues.");
 
             if (caseId.IsSet && caseId.Value == null)
-                throw new ArgumentNullException(nameof(caseId), "Property is not nullable for class TestCaseExternalIssuesLinksInner.");
+                throw new JsonException("Property is not nullable for class TestCaseExternalIssuesLinksInner: case_id.");
 
             if (externalIssues.IsSet && externalIssues.Value == null)
-                throw new ArgumentNullException(nameof(externalIssues), "Property is not nullable for class TestCaseExternalIssuesLinksInner.");
+                throw new JsonException("Property is not nullable for class TestCaseExternalIssuesLinksInner: external_issues.");
 
             return new TestCaseExternalIssuesLinksInner(caseId.Value!.Value!, externalIssues.Value!);
         }
@@ -163,7 +173,6 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseExternalIssuesLinksInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public override void Write(Utf8JsonWriter writer, TestCaseExternalIssuesLinksInner testCaseExternalIssuesLinksInner, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
@@ -178,12 +187,8 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="writer"></param>
         /// <param name="testCaseExternalIssuesLinksInner"></param>
         /// <param name="jsonSerializerOptions"></param>
-        /// <exception cref="NotImplementedException"></exception>
         public void WriteProperties(Utf8JsonWriter writer, TestCaseExternalIssuesLinksInner testCaseExternalIssuesLinksInner, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (testCaseExternalIssuesLinksInner.ExternalIssues == null)
-                throw new ArgumentNullException(nameof(testCaseExternalIssuesLinksInner.ExternalIssues), "Property is required for class TestCaseExternalIssuesLinksInner.");
-
             writer.WriteNumber("case_id", testCaseExternalIssuesLinksInner.CaseId);
 
             writer.WritePropertyName("external_issues");
