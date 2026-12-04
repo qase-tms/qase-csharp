@@ -1,0 +1,41 @@
+Qase.NUnit.Reporter.Tests/ExtensionDiscoveryTests.cs
+  s_682211f4984f69::t_4abfe0cdef2fc9 1-29
+Qase.NUnit.Reporter/build/Qase.NUnit.Reporter.props
+  s_682211f4984f69::t_0f033a7213c406 3,8-10
+  s_4e036c75b3a542::t_1f672ba83576d5 11-12
+changelog.md
+  s_682211f4984f69::t_620867577594cc 3-4,6
+  s_682211f4984f69::t_f3f7e937148397 5
+Directory.Build.props
+  s_682211f4984f69::t_620867577594cc 4
+Qase.NUnit.Reporter/Qase.NUnit.Reporter.csproj
+  s_682211f4984f69::t_40d80c423559d4 27-33,35-36
+Qase.NUnit.Reporter/extension/Qase.NUnit.Reporter.addins
+  s_682211f4984f69::t_0f643e0f710103 1
+Qase.NUnit.Reporter.Tests/Qase.NUnit.Reporter.Tests.csproj
+  s_682211f4984f69::t_33bf83d442bfc8 20-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c588292816eb749f8113b08810d68fd75f6977bb",
+  "prompts": {},
+  "sessions": {
+    "s_4e036c75b3a542": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b1cd9e5b-ff9e-4153-a0a3-9a0cb6691b43",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    },
+    "s_682211f4984f69": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "34654236-d93e-4a5b-9de4-c4ca7a69f05a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
