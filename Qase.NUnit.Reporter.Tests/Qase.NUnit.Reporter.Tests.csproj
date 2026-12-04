@@ -17,6 +17,8 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
     <PackageReference Include="Moq" Version="4.20.72" />
     <PackageReference Include="FluentAssertions" Version="8.8.0" />
+    <!-- The engine version bundled with NUnit3TestAdapter 6.3.1, for ExtensionDiscoveryTests. -->
+    <PackageReference Include="NUnit.Engine" Version="3.22.0" />
   </ItemGroup>
 
   <ItemGroup>
