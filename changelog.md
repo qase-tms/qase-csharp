@@ -1,5 +1,9 @@
 # Changelog
 
+## qase-csharp 2.1.1
+
+- `Qase.NUnit.Reporter` loads with NUnit3TestAdapter 6.x. Its NUnit engine (3.21+) only discovers extensions in `NUnit.Extension.*/tools/` folders and ignored `Qase.NUnit.Reporter.addins` in the output folder, so tests ran but nothing was reported, without an error. The package now also copies `NUnit.Extension.Qase/tools/Qase.NUnit.Reporter.addins` to the output; adapter 5.x and older keep working and each test is reported once. The manual `NUnit.Extension.Qase` workaround is no longer needed
+
 ## qase-csharp 2.1.0
 
 Updated API clients to the latest specification, generated with openapi-generator v7.28.0. The reporters are unaffected; code that builds `Qase.ApiClient.V1`/`Qase.ApiClient.V2` types by hand needs these changes:

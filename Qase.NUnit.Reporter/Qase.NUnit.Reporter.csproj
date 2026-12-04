@@ -24,10 +24,16 @@
       <Pack>true</Pack>
       <PackagePath>contentFiles/any/any/Qase.NUnit.Reporter.addins</PackagePath>
     </Content>
+    <!-- NUnit engine 3.21+ only discovers extensions in NUnit.Extension.*/tools/ next to the engine. -->
+    <Content Include="extension/Qase.NUnit.Reporter.addins">
+      <Link>NUnit.Extension.Qase/tools/Qase.NUnit.Reporter.addins</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Pack>true</Pack>
+      <PackagePath>build/extension/Qase.NUnit.Reporter.addins</PackagePath>
+    </Content>
   </ItemGroup>
-  
-  <!-- Include .props file to automatically copy Qase.NUnit.Reporter.addins to output directory in consuming projects -->
-  <!-- The props file will be automatically imported by NuGet when the package is referenced -->
+
+  <!-- NuGet imports this into consuming projects; it copies both .addins files to their output. -->
   <ItemGroup>
     <None Include="build/Qase.NUnit.Reporter.props" Pack="true" PackagePath="build/Qase.NUnit.Reporter.props" />
   </ItemGroup>
