@@ -52,7 +52,7 @@ public class BasicStepExample
 }
 ```
 
-Each `[Step]`-decorated method call is recorded as a separate step in the Qase test run result. The step method name becomes the step name displayed in Qase TestOps.
+Each `[Step]`-decorated method call is recorded as a separate step in the Qase test run result. The step method name becomes the step name displayed in Qase TestOps. To use a different name, add `[Title("...")]` to the step method. The step method's arguments are sent as the step's input data.
 
 **How it works:**
 - When `OpenApplication()` is called, it's recorded as a step named "OpenApplication"

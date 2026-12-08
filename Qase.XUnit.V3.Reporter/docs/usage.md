@@ -29,7 +29,7 @@ dotnet add package Qase.XUnit.V3.Reporter
 Add the following to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.XUnit.V3.Reporter" Version="1.0.0" />
+<PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.2" />
 ```
 
 The `Qase.Csharp.Commons` package is included as a transitive dependency and provides the attributes and metadata APIs used throughout this guide.
@@ -38,7 +38,7 @@ The `Qase.Csharp.Commons` package is included as a transitive dependency and pro
 
 The Qase xUnit v3 reporter can be configured using two methods:
 
-1. **Configuration file**: `qase.config.json` in your project root
+1. **Configuration file**: `qase.config.json` in the working directory of the test process (usually the build output, so copy it there with `CopyToOutputDirectory`)
 2. **Environment variables**: Override values from the configuration file
 
 ### Configuration File
@@ -116,7 +116,7 @@ The Qase xUnit v3 reporter uses Microsoft Testing Platform (MTP) v2. Your test p
   <ItemGroup>
     <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1" />
-    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="1.0.0" />
+    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.2" />
   </ItemGroup>
 
   <ItemGroup>
@@ -184,7 +184,7 @@ public void LoginWithDifferentUsers(string username, string password)
 
 ### Auto-Generation
 
-If you don't specify `[QaseIds]`, the reporter will automatically generate test cases in Qase based on your test names and file paths. Subsequent runs will match the same test cases as long as names and paths remain unchanged.
+If you don't specify `[QaseIds]`, the reporter will automatically generate test cases in Qase based on the namespace, class, method name and parameters. Subsequent runs will match the same test cases as long as names and paths remain unchanged.
 
 ## Test Metadata
 
@@ -440,7 +440,7 @@ Attach files, screenshots, and other content to your test results.
 ```csharp
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
-using Qase.Csharp.Commons;
+using Qase.Csharp.Commons.Methods;
 
 public class ReportTests
 {
@@ -475,6 +475,7 @@ public void TestWithMultipleAttachments()
 
 ```csharp
 using System.Text;
+using Qase.Csharp.Commons.Methods;
 
 [Fact]
 [Qase]
@@ -584,7 +585,7 @@ Add comments to your test results using the `Metadata.Comment()` method.
 ```csharp
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
-using Qase.Csharp.Commons;
+using Qase.Csharp.Commons.Methods;
 
 public class CommentTests
 {

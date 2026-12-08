@@ -307,30 +307,37 @@ namespace Qase.Csharp.Commons.Core
         {
             try
             {
-                var assemblies = AppDomain.CurrentDomain.GetAssemblies();
-
-                var reporters = new (string assemblyName, string reporterName)[]
-                {
-                    ("Qase.XUnit.V3.Reporter", "qase-xunitv3"),
-                    ("Qase.XUnit.Reporters", "qase-xunit"),
-                    ("Qase.NUnit.Reporter", "qase-nunit"),
-                    ("Qase.MSTest.Reporter", "qase-mstest"),
-                    ("Qase.ReqnrollPlugin", "qase-reqnroll"),
-                };
-
-                foreach (var (assemblyName, reporterName) in reporters)
-                {
-                    var assembly = assemblies.FirstOrDefault(a => a.GetName().Name == assemblyName);
-                    if (assembly != null)
-                    {
-                        var version = assembly.GetName().Version?.ToString();
-                        return (reporterName, version);
-                    }
-                }
+                return DetectReporter(AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetName()));
             }
             catch
             {
                 // Ignore errors
+            }
+
+            return (null, null);
+        }
+
+        internal static (string? reporterName, string? version) DetectReporter(IEnumerable<AssemblyName> loadedAssemblies)
+        {
+            var reporters = new (string assemblyName, string reporterName)[]
+            {
+                ("Qase.XUnit.V3.Reporter", "qase-xunitv3"),
+                ("Qase.XUnit.Reporters", "qase-xunit"),
+                ("Qase.NUnit.Reporter", "qase-nunit"),
+                ("Qase.MSTest.Reporter", "qase-mstest"),
+                ("Qase.ReqnrollPlugin", "qase-reqnroll"),
+            };
+
+            var loaded = loadedAssemblies.ToList();
+            foreach (var (assemblyName, reporterName) in reporters)
+            {
+                // The xUnit v2 reporter ships as "qase.xunit.reporters", so the match must ignore case.
+                var assembly = loaded.FirstOrDefault(a =>
+                    string.Equals(a.Name, assemblyName, StringComparison.OrdinalIgnoreCase));
+                if (assembly != null)
+                {
+                    return (reporterName, assembly.Version?.ToString());
+                }
             }
 
             return (null, null);

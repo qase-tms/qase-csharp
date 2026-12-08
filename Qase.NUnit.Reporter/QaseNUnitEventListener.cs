@@ -86,6 +86,14 @@ namespace Qase.NUnit.Reporter
             }
         }
 
+        // Errors must reach the user even without debug; the file dump only adds detail when debug is on.
+        private static void ReportError(string context, Exception ex)
+        {
+            var message = $"[Qase] {context}: {ex.GetType().Name}: {ex.Message}";
+            Console.Error.WriteLine(message);
+            WriteToFile(message);
+        }
+
         /// <summary>
         /// Handles test events from NUnit Engine
         /// </summary>
@@ -157,7 +165,7 @@ namespace Qase.NUnit.Reporter
             }
             catch (Exception ex)
             {
-                WriteToFile($"[Qase] Error processing test event: {ex.Message}");
+                ReportError("Error processing test event", ex);
                 WriteToFile($"[Qase] XML: {report}");
             }
         }
@@ -176,7 +184,7 @@ namespace Qase.NUnit.Reporter
             }
             catch (Exception ex)
             {
-                WriteToFile($"[Qase] Failed to start test run: {ex.Message}");
+                ReportError("Failed to start test run", ex);
             }
         }
 
@@ -200,7 +208,7 @@ namespace Qase.NUnit.Reporter
             }
             catch (Exception ex)
             {
-                WriteToFile($"[Qase] Error completing test run: {ex.Message}");
+                ReportError("Error completing test run", ex);
             }
         }
 
@@ -352,7 +360,7 @@ namespace Qase.NUnit.Reporter
                 }
                 catch (Exception ex)
                 {
-                    WriteToFile($"[Qase] Failed to add result: {ex.Message}");
+                    ReportError("Failed to add result", ex);
                 }
             }
 

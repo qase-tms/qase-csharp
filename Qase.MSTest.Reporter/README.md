@@ -13,14 +13,14 @@ dotnet add package Qase.MSTest.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.MSTest.Reporter" Version="2.0.0" />
+<PackageReference Include="Qase.MSTest.Reporter" Version="2.1.2" />
 ```
 
 ## Features
 
 - Automatic test case generation from MSTest tests
 - Link automated tests to existing Qase test cases using `[QaseIds]` attribute
-- Report test results in real-time to Qase TestOps
+- Report test results to Qase TestOps (sent in batches during the run and at its end)
 - Support for test steps using `[Step]` attribute
 - Attach files and screenshots to test results
 - Capture test metadata (title, fields, suites)
@@ -46,7 +46,7 @@ The Qase MSTest reporter is a Microsoft Testing Platform (MTP) v2 extension and 
   <ItemGroup>
     <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
-    <PackageReference Include="Qase.MSTest.Reporter" Version="2.0.0" />
+    <PackageReference Include="Qase.MSTest.Reporter" Version="2.1.2" />
   </ItemGroup>
 
   <ItemGroup>
@@ -84,7 +84,7 @@ and run `dotnet test --project <TestProject>.csproj`. Without it, the build fail
 
 ### 1. Configure the Reporter
 
-Create a `qase.config.json` file in your project root:
+Create a `qase.config.json` file in your test project and copy it to the build output (the reporter reads it from the working directory of the test process):
 
 ```json
 {
@@ -148,8 +148,10 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 |---------------|-------------|-------------|
 | Passed | Passed | Test assertions succeeded |
 | Failed | Failed | Test assertion failed (Assert.AreEqual, Assert.IsTrue, etc.) |
-| Error | Invalid | Test failed due to runtime exception (not assertion) |
+| Error | Invalid | The platform reported the test as errored rather than failed |
 | Skipped | Skipped | Test was skipped via MSTest `[Ignore]` or conditional skip |
+| Timeout | Failed | Test exceeded its timeout |
+| Cancelled | Skipped | Test run was cancelled before the test finished |
 
 ## Requirements
 

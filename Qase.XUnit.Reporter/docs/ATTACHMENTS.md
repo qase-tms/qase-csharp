@@ -24,6 +24,7 @@ The simplest way to attach a file is to provide its path:
 ```csharp
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
+using Qase.Csharp.Commons.Methods;
 
 public class AttachmentExamples
 {
@@ -42,7 +43,7 @@ public class AttachmentExamples
 }
 ```
 
-The file path is relative to the working directory where `dotnet test` runs (typically the test project directory).
+The file path is relative to the working directory of the test process, which is usually the build output folder (`bin/<Configuration>/<TFM>`), not the project folder. Use an absolute path, or build one from `AppContext.BaseDirectory`.
 
 ## Attachment Types
 
@@ -53,6 +54,7 @@ Attach a single file by providing its path:
 ```csharp
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
+using Qase.Csharp.Commons.Methods;
 
 public class SingleFileAttachment
 {
@@ -84,6 +86,7 @@ Attach multiple files at once using a list:
 using System.Collections.Generic;
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
+using Qase.Csharp.Commons.Methods;
 
 public class MultipleFilesAttachment
 {
@@ -118,6 +121,7 @@ Create an attachment from in-memory data without writing to disk:
 using System.Text;
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
+using Qase.Csharp.Commons.Methods;
 
 public class ByteArrayAttachment
 {
@@ -153,6 +157,7 @@ Attachments can be added within step methods. The attachment will be associated 
 ```csharp
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
+using Qase.Csharp.Commons.Methods;
 
 public class StepAttachmentExample
 {
@@ -195,6 +200,7 @@ Attach files only when specific conditions are met, such as test failure:
 ```csharp
 using Xunit;
 using Qase.Csharp.Commons.Attributes;
+using Qase.Csharp.Commons.Methods;
 
 public class ConditionalAttachmentExample
 {
