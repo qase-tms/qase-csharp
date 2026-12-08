@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Testing.Platform.Extensions;
@@ -203,6 +204,11 @@ namespace Qase.MSTest.Reporter
                 (raw.FullTypeName, raw.MethodName, raw.ParameterTypeFullNames) = ExtractFromVSTestProperties(testNode);
             }
 
+            if (stateProperty is FailedTestNodeStateProperty { Exception: not null } failed)
+            {
+                raw.ExceptionTypes = ExtractThrownExceptionType(failed.Exception.Message, raw.MethodName);
+            }
+
             return raw;
         }
 
@@ -312,6 +318,37 @@ namespace Qase.MSTest.Reporter
 
             result.Add(parameterList.Substring(start).Trim());
             return result.ToArray();
+        }
+
+        // "Test method X threw exception:" + newline + "System.InvalidOperationException: boom".
+        private static readonly Regex ThrownExceptionLine = new Regex(
+            @"^(?<type>[A-Za-z_][\w`+]*(?:\.[A-Za-z_][\w`+]*)+)(?::|\s+--->|\s*$)",
+            RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// Recovers the type of an exception the test method threw from MSTest's failure message.
+        /// Returns null for an assertion failure, whose message names no type.
+        /// </summary>
+        internal static string[]? ExtractThrownExceptionType(string? message, string? methodName)
+        {
+            // On MTP every failure arrives wrapped in MSTestTestNodeException, so the type survives
+            // only in the message. Its first line is localized: rely only on the method name it
+            // carries and its trailing colon, which keep an assertion's own text from matching.
+            if (string.IsNullOrEmpty(message) || string.IsNullOrEmpty(methodName))
+            {
+                return null;
+            }
+
+            var lines = message!.Split('\n');
+            if (lines.Length < 2 ||
+                lines[0].IndexOf("." + methodName, StringComparison.Ordinal) < 0 ||
+                !lines[0].TrimEnd().EndsWith(":", StringComparison.Ordinal))
+            {
+                return null;
+            }
+
+            var match = ThrownExceptionLine.Match(lines[1].Trim());
+            return match.Success ? new[] { match.Groups["type"].Value } : null;
         }
 
         /// <inheritdoc />

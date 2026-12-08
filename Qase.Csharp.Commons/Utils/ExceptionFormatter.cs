@@ -59,6 +59,37 @@ namespace Qase.Csharp.Commons.Utils
             return builder.ToString();
         }
 
+        /// <summary>
+        /// Returns the full type names of <paramref name="exception"/> and its inner exceptions, outermost first.
+        /// Reflection and task wrappers around a single exception are skipped, so the first entry is the
+        /// exception the test code threw.
+        /// </summary>
+        public static string[]? GetExceptionTypes(Exception? exception)
+        {
+            var current = exception;
+            while (current?.InnerException != null &&
+                   (current is System.Reflection.TargetInvocationException ||
+                    current is AggregateException { InnerExceptions.Count: 1 }))
+            {
+                current = current.InnerException;
+            }
+
+            if (current == null)
+            {
+                return null;
+            }
+
+            var types = new List<string>();
+            var visited = new HashSet<Exception>();
+            while (current != null && types.Count <= MaxInnerExceptions && visited.Add(current))
+            {
+                types.Add(current.GetType().FullName ?? current.GetType().Name);
+                current = current.InnerException;
+            }
+
+            return types.ToArray();
+        }
+
         private static List<Exception> CollectInnerExceptions(Exception root)
         {
             var result = new List<Exception>();

@@ -223,6 +223,7 @@ namespace Qase.Reqnroll.Reporter
                 {
                     raw.ErrorMessage = _scenarioContext.TestError.Message;
                     raw.StackTrace = ExceptionFormatter.FormatStackTrace(_scenarioContext.TestError);
+                    raw.ExceptionTypes = ExceptionFormatter.GetExceptionTypes(_scenarioContext.TestError);
                 }
 
                 // Collect automatic BDD steps as pre-collected steps for the builder

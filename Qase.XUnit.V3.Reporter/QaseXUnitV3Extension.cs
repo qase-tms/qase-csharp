@@ -1,4 +1,5 @@
 using System;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Testing.Platform.Extensions;
@@ -165,6 +166,15 @@ namespace Qase.XUnit.V3.Reporter
                     {
                         raw.ErrorMessage = errorState.Exception.Message;
                         raw.StackTrace = ExceptionFormatter.FormatStackTrace(errorState.Exception);
+
+                        // xUnit reports every exception that is not its own assertion as an error, third-party
+                        // assertions (Shouldly, Moq) included; hand the thrown type to the classifier instead.
+                        var thrownType = ExtractThrownExceptionType(errorState.Exception.Message);
+                        if (thrownType is not null)
+                        {
+                            raw.Status = TestResultStatus.Failed;
+                            raw.ExceptionTypes = thrownType;
+                        }
                     }
                     else if (errorState.Explanation is not null)
                     {
@@ -204,6 +214,25 @@ namespace Qase.XUnit.V3.Reporter
             }
 
             return raw;
+        }
+
+        // xUnit's MTP adapter wraps the exception and writes its type first: "System.InvalidOperationException : boom".
+        private static readonly Regex ThrownExceptionLine = new Regex(
+            @"^(?<type>[A-Za-z_][\w`+]*(?:\.[A-Za-z_][\w`+]*)+) :",
+            RegexOptions.CultureInvariant);
+
+        /// <summary>
+        /// Recovers the type of the exception the test threw from the message xUnit reports for an errored test.
+        /// </summary>
+        internal static string[]? ExtractThrownExceptionType(string? message)
+        {
+            if (string.IsNullOrEmpty(message))
+            {
+                return null;
+            }
+
+            var match = ThrownExceptionLine.Match(message);
+            return match.Success ? new[] { match.Groups["type"].Value } : null;
         }
 
         /// <inheritdoc />

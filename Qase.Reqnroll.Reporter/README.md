@@ -13,7 +13,7 @@ dotnet add package Qase.Reqnroll.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.1.2" />
+<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.1.3" />
 ```
 
 The plugin is auto-discovered by Reqnroll. No additional configuration in `reqnroll.json` is needed.
@@ -101,7 +101,8 @@ All tag prefixes are case-insensitive.
 | Reqnroll Status | Qase Status | Description |
 |-----------------|-------------|-------------|
 | OK | Passed | All steps executed successfully |
-| TestError | Failed | A step definition threw an exception or assertion failure |
+| TestError | Failed | A step definition failed an assertion |
+| TestError | Invalid | A step definition threw an exception that is not an assertion |
 | UndefinedStep | Invalid | A step has no matching step definition |
 | BindingError | Invalid | A step definition binding is invalid |
 | StepDefinitionPending | Skipped | A step definition is marked as pending |

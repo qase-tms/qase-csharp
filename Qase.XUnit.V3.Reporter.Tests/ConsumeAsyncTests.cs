@@ -336,6 +336,44 @@ namespace Qase.XUnit.V3.Reporter.Tests
             result.Execution.Stacktrace.Should().Be(testException.StackTrace);
         }
 
+        [Theory]
+        [InlineData("System.InvalidOperationException : boom", TestResultStatus.Invalid)]
+        [InlineData("System.InvalidOperationException : outer\n---- System.FormatException : inner", TestResultStatus.Invalid)]
+        [InlineData("Shouldly.ShouldAssertException : value should be 1", TestResultStatus.Failed)]
+        [InlineData("Moq.MockException : expected invocation", TestResultStatus.Failed)]
+        public async Task ConsumeAsync_WithErrorState_ClassifiesByThrownType(string exceptionMessage, TestResultStatus expected)
+        {
+            var extension = CreateExtensionWithConfig(Mode.TestOps);
+            var (mockReporter, getCaptured) = CreateCapturingReporter();
+            InjectReporter(extension, mockReporter.Object);
+
+            // xUnit's MTP adapter reports the thrown exception wrapped, with its type in the message.
+            var message = CreateTestMessage("Errored", new ErrorTestNodeStateProperty(new Exception(exceptionMessage)));
+
+            await extension.ConsumeAsync(Mock.Of<IDataProducer>(), message, CancellationToken.None);
+
+            getCaptured()!.Execution!.Status.Should().Be(expected);
+        }
+
+        [Theory]
+        [InlineData("System.InvalidOperationException : boom", "System.InvalidOperationException")]
+        [InlineData("MyApp.Errors.LoadException`1 : failed", "MyApp.Errors.LoadException`1")]
+        public void ExtractThrownExceptionType_ReadsTypeFromMessage(string message, string expected)
+        {
+            QaseXUnitV3Extension.ExtractThrownExceptionType(message).Should().Equal(expected);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("Runtime error occurred")]
+        [InlineData("Assert.Equal() Failure: Values differ")]
+        [InlineData("Config : missing")]
+        public void ExtractThrownExceptionType_ReturnsNull_WhenNoTypeIsNamed(string? message)
+        {
+            QaseXUnitV3Extension.ExtractThrownExceptionType(message).Should().BeNull();
+        }
+
         [Fact]
         public async Task ConsumeAsync_WithFailedStateExplanationOnly_UsesExplanationAsMessage()
         {
