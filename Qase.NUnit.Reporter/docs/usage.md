@@ -28,7 +28,7 @@ dotnet add package Qase.NUnit.Reporter
 Add the following to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.NUnit.Reporter" Version="2.1.2" />
+<PackageReference Include="Qase.NUnit.Reporter" Version="2.1.3" />
 ```
 
 The `Qase.Csharp.Commons` package is included as a transitive dependency and provides the attributes and metadata APIs used throughout this guide.

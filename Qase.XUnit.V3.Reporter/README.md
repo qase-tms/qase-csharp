@@ -13,7 +13,7 @@ dotnet add package Qase.XUnit.V3.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.2" />
+<PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.3" />
 ```
 
 ## Features
@@ -45,7 +45,7 @@ The Qase xUnit v3 reporter uses Microsoft Testing Platform (MTP) v2. Your test p
   <ItemGroup>
     <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1" />
-    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.2" />
+    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.3" />
   </ItemGroup>
 
   <ItemGroup>
@@ -134,7 +134,8 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 |------------------|-------------|-------------|
 | PassedTestNodeStateProperty | Passed | Test assertions succeeded |
 | FailedTestNodeStateProperty | Failed | Test assertion failed (Assert.Equal, Assert.True, etc.) |
-| ErrorTestNodeStateProperty | Invalid | The platform reported the test as errored rather than failed |
+| ErrorTestNodeStateProperty | Invalid | Test threw an exception that is not an assertion (for example `NullReferenceException`) |
+| ErrorTestNodeStateProperty | Failed | Test failed a third-party assertion (Shouldly, Moq or NSubstitute verification, NFluent) |
 | SkippedTestNodeStateProperty | Skipped | Test was skipped via Skip parameter or Assert.Skip() |
 | TimeoutTestNodeStateProperty | Failed | Test exceeded its timeout |
 | CancelledTestNodeStateProperty | Skipped | Test run was cancelled before the test finished |

@@ -301,6 +301,71 @@ namespace Qase.MSTest.Reporter.Tests
         }
 
         [Fact]
+        public async Task ConsumeAsync_WithFailedStateForThrownException_MapsToInvalidStatus()
+        {
+            var extension = CreateExtensionWithConfig(Mode.TestOps);
+            var (mockReporter, getCaptured) = CreateCapturingReporter();
+            InjectReporter(extension, mockReporter.Object);
+
+            // MSTest on MTP reports a non-assertion exception as a failure with this message.
+            var testException = new Exception(
+                "Test method Tests.Sample.Load threw exception:\nSystem.InvalidOperationException: boom");
+            var message = CreateTestMessage("ThrowsException", new FailedTestNodeStateProperty(testException),
+                CreateMethodIdentifier("Tests", "Sample", "Load"));
+
+            await extension.ConsumeAsync(Mock.Of<IDataProducer>(), message, CancellationToken.None);
+
+            getCaptured()!.Execution!.Status.Should().Be(TestResultStatus.Invalid);
+        }
+
+        [Fact]
+        public async Task ConsumeAsync_WithFailedStateForAssertion_KeepsFailedStatus()
+        {
+            var extension = CreateExtensionWithConfig(Mode.TestOps);
+            var (mockReporter, getCaptured) = CreateCapturingReporter();
+            InjectReporter(extension, mockReporter.Object);
+
+            var testException = new Exception(
+                "Assertion failed. Expected values to be equal.\n\nexpected: 1\nactual:   2\n\nAssert.AreEqual(1, 2)");
+            var message = CreateTestMessage("AssertFails", new FailedTestNodeStateProperty(testException),
+                CreateMethodIdentifier("Tests", "Sample", "AssertFails"));
+
+            await extension.ConsumeAsync(Mock.Of<IDataProducer>(), message, CancellationToken.None);
+
+            getCaptured()!.Execution!.Status.Should().Be(TestResultStatus.Failed);
+        }
+
+        [Theory]
+        [InlineData("Test method A.B threw exception:\nSystem.InvalidOperationException: boom", "System.InvalidOperationException")]
+        [InlineData("Test method A.B threw exception:\r\nSystem.InvalidOperationException: outer ---> System.FormatException: inner", "System.InvalidOperationException")]
+        [InlineData("La méthode de test A.B a levé une exception :\nMyApp.Errors.LoadException`1: échec", "MyApp.Errors.LoadException`1")]
+        [InlineData("Test method A.B threw exception:\nShouldly.ShouldAssertException: value should be 1", "Shouldly.ShouldAssertException")]
+        public void ExtractThrownExceptionType_ReadsTypeFromMessage(string message, string expected)
+        {
+            QaseMSTestExtension.ExtractThrownExceptionType(message, "B").Should().Equal(expected);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("Assertion failed. Expected values to be equal.")]
+        [InlineData("Assertion failed. Expected values to be equal.\n\nexpected: 1\nactual:   2")]
+        [InlineData("Assert.Fail failed. Config:\nMyApp.Config: wrong")]
+        [InlineData("Test method A.B threw exception:\nnot a type name")]
+        [InlineData("Test method A.Other threw exception:\nSystem.InvalidOperationException: boom")]
+        public void ExtractThrownExceptionType_ReturnsNull_WhenNoTypeIsNamed(string? message)
+        {
+            QaseMSTestExtension.ExtractThrownExceptionType(message, "B").Should().BeNull();
+        }
+
+        [Fact]
+        public void ExtractThrownExceptionType_ReturnsNull_WithoutMethodName()
+        {
+            QaseMSTestExtension.ExtractThrownExceptionType(
+                "Test method A.B threw exception:\nSystem.InvalidOperationException: boom", null).Should().BeNull();
+        }
+
+        [Fact]
         public async Task ConsumeAsync_WithErrorStateAndException_ExtractsMessageAndStackTrace()
         {
             // Arrange

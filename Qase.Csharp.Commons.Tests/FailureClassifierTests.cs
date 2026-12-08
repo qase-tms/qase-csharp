@@ -113,5 +113,42 @@ namespace Qase.Csharp.Commons.Tests
             var status = FailureClassifier.Classify("Error", 0, null, "   at MyApp.Service.Load() in Service.cs:line 10");
             status.Should().Be(TestResultStatus.Invalid);
         }
+        [Theory]
+        [InlineData("System.InvalidOperationException")]
+        [InlineData("System.NullReferenceException")]
+        [InlineData("MyApp.DomainException")]
+        public void Classify_NonAssertionExceptionType_ReturnsInvalid(string exceptionType)
+        {
+            var status = FailureClassifier.Classify(null, null, new[] { exceptionType }, "   at MyApp.Service.Load()");
+            status.Should().Be(TestResultStatus.Invalid);
+        }
+
+        [Theory]
+        [InlineData("Moq.MockException")]
+        [InlineData("NSubstitute.Exceptions.ReceivedCallsException")]
+        [InlineData("NFluent.Kernel.FluentCheckException")]
+        [InlineData("Shouldly.ShouldAssertException")]
+        public void Classify_ThirdPartyAssertionExceptionType_ReturnsFailed(string exceptionType)
+        {
+            var status = FailureClassifier.Classify(null, null, new[] { exceptionType }, null);
+            status.Should().Be(TestResultStatus.Failed);
+        }
+
+        [Fact]
+        public void Classify_NonAssertionTypeWithRunnerFramesInStackTrace_ReturnsInvalid()
+        {
+            // Reqnroll under NUnit: the exception has passed through the runner before it is read.
+            var stackTrace = "   at Steps.Throws() in Steps.cs:line 7\n" +
+                             "   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)";
+            var status = FailureClassifier.Classify(null, null, new[] { "System.InvalidOperationException" }, stackTrace);
+            status.Should().Be(TestResultStatus.Invalid);
+        }
+
+        [Fact]
+        public void Classify_EmptyExceptionType_ReturnsFailed()
+        {
+            var status = FailureClassifier.Classify(null, null, new[] { "" }, null);
+            status.Should().Be(TestResultStatus.Failed);
+        }
 }
 }

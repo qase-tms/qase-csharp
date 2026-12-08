@@ -20,10 +20,16 @@ namespace Qase.Csharp.Commons.Utils
             string[]? exceptionTypes,
             string? stackTrace)
         {
+            // A known type decides alone: a stack trace read after the exception left the test can
+            // hold runner frames such as "NUnit.Framework.Internal", which look like an assertion.
+            if (exceptionTypes != null && exceptionTypes.Length > 0 && !string.IsNullOrEmpty(exceptionTypes[0]))
+                return ContainsAssertionException(exceptionTypes)
+                    ? TestResultStatus.Failed
+                    : TestResultStatus.Invalid;
+
             // Third-party assertion libraries throw their own exceptions, which NUnit labels "Error"
             // and counts as zero asserts; the assertion evidence has to win over both.
-            if (ContainsAssertionException(exceptionTypes) ||
-                (!string.IsNullOrEmpty(stackTrace) && ContainsAssertionPattern(stackTrace!)))
+            if (!string.IsNullOrEmpty(stackTrace) && ContainsAssertionPattern(stackTrace!))
                 return TestResultStatus.Failed;
 
             // Explicit "Error" label → Invalid (NUnit)
@@ -34,7 +40,7 @@ namespace Qase.Csharp.Commons.Utils
             if (assertsCount.HasValue && assertsCount.Value == 0)
                 return TestResultStatus.Invalid;
 
-            // Default: Failed (safer than Invalid — assume assertion failure)
+            // Nothing tells us what was thrown: assume an assertion failure
             return TestResultStatus.Failed;
         }
 
@@ -45,7 +51,11 @@ namespace Qase.Csharp.Commons.Utils
             "Microsoft.VisualStudio.TestTools.UnitTesting.",
             "FluentAssertions.",
             "AwesomeAssertions.",
-            "Shouldly."
+            "Shouldly.",
+            "NFluent.",
+            // A failed mock verification is an assertion, not an error in the code under test.
+            "Moq.MockException",
+            "NSubstitute.Exceptions.ReceivedCallsException"
         };
 
         private static bool ContainsAssertionException(string[]? exceptionTypes)

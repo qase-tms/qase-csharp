@@ -66,6 +66,38 @@ namespace Qase.Csharp.Commons.Tests
             }
         }
 
+        [Fact]
+        public void GetExceptionTypes_ReturnsChainOutermostFirst()
+        {
+            var exception = new InvalidOperationException("outer", new FormatException("inner"));
+
+            ExceptionFormatter.GetExceptionTypes(exception).Should()
+                .Equal("System.InvalidOperationException", "System.FormatException");
+        }
+
+        [Fact]
+        public void GetExceptionTypes_SkipsReflectionAndSingleTaskWrappers()
+        {
+            var exception = new System.Reflection.TargetInvocationException(
+                new AggregateException(new ArgumentException("thrown by the test")));
+
+            ExceptionFormatter.GetExceptionTypes(exception).Should().Equal("System.ArgumentException");
+        }
+
+        [Fact]
+        public void GetExceptionTypes_KeepsAggregateOfSeveralExceptions()
+        {
+            var exception = new AggregateException(new ArgumentException("a"), new FormatException("b"));
+
+            ExceptionFormatter.GetExceptionTypes(exception)![0].Should().Be("System.AggregateException");
+        }
+
+        [Fact]
+        public void GetExceptionTypes_Null_ReturnsNull()
+        {
+            ExceptionFormatter.GetExceptionTypes(null).Should().BeNull();
+        }
+
         private static void ThrowRootCause() => throw new FormatException("root cause");
 
         private static Exception Capture(Action action)

@@ -13,7 +13,7 @@ dotnet add package Qase.MSTest.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.MSTest.Reporter" Version="2.1.2" />
+<PackageReference Include="Qase.MSTest.Reporter" Version="2.1.3" />
 ```
 
 ## Features
@@ -46,7 +46,7 @@ The Qase MSTest reporter is a Microsoft Testing Platform (MTP) v2 extension and 
   <ItemGroup>
     <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
-    <PackageReference Include="Qase.MSTest.Reporter" Version="2.1.2" />
+    <PackageReference Include="Qase.MSTest.Reporter" Version="2.1.3" />
   </ItemGroup>
 
   <ItemGroup>
@@ -148,6 +148,7 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 |---------------|-------------|-------------|
 | Passed | Passed | Test assertions succeeded |
 | Failed | Failed | Test assertion failed (Assert.AreEqual, Assert.IsTrue, etc.) |
+| Failed | Invalid | Test method threw an exception that is not an assertion (for example `NullReferenceException`) |
 | Error | Invalid | The platform reported the test as errored rather than failed |
 | Skipped | Skipped | Test was skipped via MSTest `[Ignore]` or conditional skip |
 | Timeout | Failed | Test exceeded its timeout |

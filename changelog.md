@@ -1,5 +1,11 @@
 # Changelog
 
+## qase-csharp 2.1.3
+
+- A test that throws an exception other than an assertion is reported as `invalid`, and an assertion failure as `failed`, in the MSTest, xUnit v2 and Reqnroll reporters, as NUnit and xUnit v3 already do. MSTest on Microsoft.Testing.Platform reports both as a failure and names the thrown type only in the message, so the reporter reads it from there; xUnit v2 and Reqnroll exceptions are classified by their type. Before, all three sent `failed` for both
+- The xUnit v3 reporter reports third-party assertion failures (Shouldly, NFluent, failed Moq and NSubstitute verifications) as `failed`. xUnit v3 marks every exception that is not its own assertion as an error, which was sent as `invalid`; the reporter now reads the thrown type from the message and classifies it
+- Failed mock verifications (`Moq.MockException`, NSubstitute `ReceivedCallsException`) and NFluent checks count as assertion failures
+
 ## qase-csharp 2.1.2
 
 - `qase.config.json` keys are matched ignoring case. The Reqnroll quick start used `"testOps"`, which was ignored, so reporting stayed off without an error; an exact-case key still wins when both spellings are present

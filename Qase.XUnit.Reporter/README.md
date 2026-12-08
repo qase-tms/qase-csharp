@@ -13,7 +13,7 @@ dotnet add package Qase.XUnit.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.XUnit.Reporter" Version="2.1.2" />
+<PackageReference Include="Qase.XUnit.Reporter" Version="2.1.3" />
 ```
 
 ## Features
@@ -90,7 +90,8 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 | xUnit Status | Qase Status | Description |
 |--------------|-------------|-------------|
 | Passed | Passed | Test assertions succeeded |
-| Failed | Failed | Test failed, whether by an assertion or by an unexpected exception |
+| Failed | Failed | Test assertion failed (Assert.Equal, Assert.True, etc.) |
+| Failed | Invalid | Test threw an exception that is not an assertion (for example `NullReferenceException`) |
 | Skipped | Skipped | Test was skipped via `[Fact(Skip = "reason")]` or conditional skip |
 
 ## Requirements
