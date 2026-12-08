@@ -23,7 +23,7 @@ The simplest way to attach a file is to provide its path from within a step defi
 
 ```csharp
 using Reqnroll;
-using Qase.Csharp.Commons;
+using Qase.Csharp.Commons.Methods;
 
 [Binding]
 public class AttachmentExamples
@@ -42,7 +42,7 @@ public class AttachmentExamples
 }
 ```
 
-The file path is relative to the working directory where `dotnet test` runs (typically the test project directory).
+The file path is relative to the working directory of the test process, which is usually the build output folder (`bin/<Configuration>/<TFM>`), not the project folder. Use an absolute path, or build one from `AppContext.BaseDirectory`.
 
 ## Attachment Types
 
@@ -65,6 +65,7 @@ Attach multiple files at once using a list:
 
 ```csharp
 using System.Collections.Generic;
+using Qase.Csharp.Commons.Methods;
 
 [Then(@"all test artifacts are collected")]
 public void ThenAllTestArtifactsAreCollected()
@@ -86,6 +87,7 @@ Create an attachment from in-memory data without writing to disk:
 
 ```csharp
 using System.Text;
+using Qase.Csharp.Commons.Methods;
 
 [Then(@"the API response is recorded")]
 public void ThenTheApiResponseIsRecorded()
@@ -112,7 +114,7 @@ Attachments added within step definitions are associated with the test result of
 
 ```csharp
 using Reqnroll;
-using Qase.Csharp.Commons;
+using Qase.Csharp.Commons.Methods;
 
 [Binding]
 public class DetailedStepDefinitions
@@ -143,6 +145,8 @@ Attach files only when specific conditions are met, such as a step failure:
 
 ```csharp
 using System;
+using Qase.Csharp.Commons.Methods;
+using Reqnroll;
 
 [Binding]
 public class ConditionalAttachmentSteps

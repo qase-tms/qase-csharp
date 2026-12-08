@@ -79,6 +79,54 @@ namespace Qase.Csharp.Commons.Tests
         }
 
         [Fact]
+        public void LoadConfig_ShouldReadJsonKeysCaseInsensitively()
+        {
+            var jsonConfig = @"{
+  ""Mode"": ""testops"",
+  ""testOps"": {
+    ""Project"": ""TEST"",
+    ""API"": {
+      ""token"": ""test-token""
+    },
+    ""run"": {
+      ""Title"": ""Nightly""
+    }
+  },
+  ""Report"": {
+    ""connection"": {
+      ""Local"": {
+        ""path"": ""./custom-report""
+      }
+    }
+  }
+}";
+            File.WriteAllText(ConfigFileName, jsonConfig);
+
+            var config = ConfigFactory.LoadConfig();
+
+            config.Mode.Should().Be(Mode.TestOps);
+            config.TestOps.Project.Should().Be("TEST");
+            config.TestOps.Api.Token.Should().Be("test-token");
+            config.TestOps.Run.Title.Should().Be("Nightly");
+            config.Report.Connection.Local.Path.Should().Be("./custom-report");
+        }
+
+        [Fact]
+        public void LoadConfig_ShouldPreferExactKeyMatch_WhenKeysDifferOnlyByCase()
+        {
+            var jsonConfig = @"{
+  ""mode"": ""testops"",
+  ""testOps"": { ""project"": ""WRONG"", ""api"": { ""token"": ""t"" } },
+  ""testops"": { ""project"": ""RIGHT"", ""api"": { ""token"": ""t"" } }
+}";
+            File.WriteAllText(ConfigFileName, jsonConfig);
+
+            var config = ConfigFactory.LoadConfig();
+
+            config.TestOps.Project.Should().Be("RIGHT");
+        }
+
+        [Fact]
         public void LoadConfig_ShouldHandleInvalidJsonFile()
         {
             // Arrange

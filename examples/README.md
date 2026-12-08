@@ -1,10 +1,10 @@
 # Qase C# Examples
 
-Example projects demonstrating all Qase TestOps reporter capabilities for xUnit, xUnit v3, NUnit, and MSTest frameworks.
+Example projects demonstrating all Qase TestOps reporter capabilities for xUnit, xUnit v3, NUnit, MSTest and Reqnroll frameworks.
 
 ## Example Categories
 
-Each example project contains the following test files:
+Each code-first example project (xUnit, xUnit v3, NUnit, MSTest) contains the following test files:
 
 | File | Description |
 |------|-------------|
@@ -58,17 +58,25 @@ For details, see [NUnitExamples/README.md](NUnitExamples/README.md).
 
 ```bash
 cd MSTestExamples
+dotnet test --project MSTestExamples.csproj
+```
+
+With the .NET 10 SDK or later, MTP projects are run with `dotnet test --project`. For details, see [MSTestExamples/README.md](MSTestExamples/README.md).
+
+### Reqnroll Examples
+
+**Location**: [`ReqnrollExamples/`](ReqnrollExamples/)
+
+```bash
+cd ReqnrollExamples
 dotnet test
 ```
 
-For details, see [MSTestExamples/README.md](MSTestExamples/README.md).
+For details, see [ReqnrollExamples/README.md](ReqnrollExamples/README.md).
 
 ## Configuration
 
-All projects require a `qase.config.json` configuration file:
-
-1. Copy `qase.config.json.example` to `qase.config.json`
-2. Fill in your Qase API token and project code
+Each project has a `qase.config.json` file that is copied to the build output. Fill in your Qase API token and project code, or set them with the `QASE_TESTOPS_API_TOKEN` and `QASE_TESTOPS_PROJECT` environment variables:
 
 ```json
 {

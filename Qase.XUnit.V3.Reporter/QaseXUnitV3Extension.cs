@@ -153,7 +153,7 @@ namespace Qase.XUnit.V3.Reporter
                     if (failedState.Exception is not null)
                     {
                         raw.ErrorMessage = failedState.Exception.Message;
-                        raw.StackTrace = failedState.Exception.StackTrace;
+                        raw.StackTrace = ExceptionFormatter.FormatStackTrace(failedState.Exception);
                     }
                     else if (failedState.Explanation is not null)
                     {
@@ -164,7 +164,7 @@ namespace Qase.XUnit.V3.Reporter
                     if (errorState.Exception is not null)
                     {
                         raw.ErrorMessage = errorState.Exception.Message;
-                        raw.StackTrace = errorState.Exception.StackTrace;
+                        raw.StackTrace = ExceptionFormatter.FormatStackTrace(errorState.Exception);
                     }
                     else if (errorState.Explanation is not null)
                     {

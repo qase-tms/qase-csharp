@@ -421,7 +421,7 @@ namespace Qase.Csharp.Commons.Config
         /// <param name="json">JSON element to read from</param>
         private static void ApplyJsonConfig(QaseConfig qaseConfig, JsonElement json)
         {
-            if (json.TryGetProperty("mode", out var modeElement) && modeElement.ValueKind == JsonValueKind.String)
+            if (json.TryGetPropertyIgnoreCase("mode", out var modeElement) && modeElement.ValueKind == JsonValueKind.String)
             {
                 string? mode = modeElement.GetString();
                 if (mode != null)
@@ -430,7 +430,7 @@ namespace Qase.Csharp.Commons.Config
                 }
             }
 
-            if (json.TryGetProperty("fallback", out var fallbackElement) && fallbackElement.ValueKind == JsonValueKind.String)
+            if (json.TryGetPropertyIgnoreCase("fallback", out var fallbackElement) && fallbackElement.ValueKind == JsonValueKind.String)
             {
                 string? fallback = fallbackElement.GetString();
                 if (fallback != null)
@@ -439,22 +439,22 @@ namespace Qase.Csharp.Commons.Config
                 }
             }
 
-            if (json.TryGetProperty("environment", out var envElement) && envElement.ValueKind == JsonValueKind.String)
+            if (json.TryGetPropertyIgnoreCase("environment", out var envElement) && envElement.ValueKind == JsonValueKind.String)
             {
                 qaseConfig.Environment = envElement.GetString();
             }
 
-            if (json.TryGetProperty("rootSuite", out var rootSuiteElement) && rootSuiteElement.ValueKind == JsonValueKind.String)
+            if (json.TryGetPropertyIgnoreCase("rootSuite", out var rootSuiteElement) && rootSuiteElement.ValueKind == JsonValueKind.String)
             {
                 qaseConfig.RootSuite = rootSuiteElement.GetString();
             }
 
-            if (json.TryGetProperty("debug", out var debugElement) && debugElement.ValueKind == JsonValueKind.True)
+            if (json.TryGetPropertyIgnoreCase("debug", out var debugElement) && debugElement.ValueKind == JsonValueKind.True)
             {
                 qaseConfig.Debug = true;
             }
 
-            if (json.TryGetProperty("statusMapping", out var statusMappingElement) && statusMappingElement.ValueKind == JsonValueKind.Object)
+            if (json.TryGetPropertyIgnoreCase("statusMapping", out var statusMappingElement) && statusMappingElement.ValueKind == JsonValueKind.Object)
             {
                 var statusMapping = StatusMappingUtils.ParseStatusMappingFromJson(statusMappingElement);
                 foreach (var kvp in statusMapping)
@@ -463,81 +463,81 @@ namespace Qase.Csharp.Commons.Config
                 }
             }
 
-            if (json.TryGetProperty("testops", out var testopsElement))
+            if (json.TryGetPropertyIgnoreCase("testops", out var testopsElement))
             {
-                if (testopsElement.TryGetProperty("project", out var projectElement) &&
+                if (testopsElement.TryGetPropertyIgnoreCase("project", out var projectElement) &&
                     projectElement.ValueKind == JsonValueKind.String)
                 {
                     qaseConfig.TestOps.Project = projectElement.GetString();
                 }
 
                 // Documented at the testops level; the run level is kept for existing configs.
-                if (testopsElement.TryGetProperty("showPublicReportLink", out var testopsShowLinkElement) &&
+                if (testopsElement.TryGetPropertyIgnoreCase("showPublicReportLink", out var testopsShowLinkElement) &&
                     testopsShowLinkElement.ValueKind == JsonValueKind.True)
                 {
                     qaseConfig.TestOps.ShowPublicReportLink = true;
                 }
 
-                if (testopsElement.TryGetProperty("defect", out var defectElement) &&
+                if (testopsElement.TryGetPropertyIgnoreCase("defect", out var defectElement) &&
                     defectElement.ValueKind == JsonValueKind.True)
                 {
                     qaseConfig.TestOps.Defect = true;
                 }
 
-                if (testopsElement.TryGetProperty("api", out var apiElement))
+                if (testopsElement.TryGetPropertyIgnoreCase("api", out var apiElement))
                 {
-                    if (apiElement.TryGetProperty("token", out var tokenElement) &&
+                    if (apiElement.TryGetPropertyIgnoreCase("token", out var tokenElement) &&
                         tokenElement.ValueKind == JsonValueKind.String)
                     {
                         qaseConfig.TestOps.Api.Token = tokenElement.GetString();
                     }
 
-                    if (apiElement.TryGetProperty("host", out var hostElement) &&
+                    if (apiElement.TryGetPropertyIgnoreCase("host", out var hostElement) &&
                         hostElement.ValueKind == JsonValueKind.String)
                     {
                         qaseConfig.TestOps.Api.Host = hostElement.GetString();
                     }
 
-                    if (apiElement.TryGetProperty("timeout", out var timeoutElement) &&
+                    if (apiElement.TryGetPropertyIgnoreCase("timeout", out var timeoutElement) &&
                         timeoutElement.ValueKind == JsonValueKind.Number)
                     {
                         qaseConfig.TestOps.Api.Timeout = timeoutElement.GetInt32();
                     }
 
-                    if (apiElement.TryGetProperty("retries", out var retriesElement) &&
+                    if (apiElement.TryGetPropertyIgnoreCase("retries", out var retriesElement) &&
                         retriesElement.ValueKind == JsonValueKind.Number)
                     {
                         qaseConfig.TestOps.Api.Retries = retriesElement.GetInt32();
                     }
 
-                    if (apiElement.TryGetProperty("retryBackoff", out var retryBackoffElement) &&
+                    if (apiElement.TryGetPropertyIgnoreCase("retryBackoff", out var retryBackoffElement) &&
                         retryBackoffElement.ValueKind == JsonValueKind.Number)
                     {
                         qaseConfig.TestOps.Api.RetryBackoff = retryBackoffElement.GetDouble();
                     }
                 }
 
-                if (testopsElement.TryGetProperty("run", out var runElement))
+                if (testopsElement.TryGetPropertyIgnoreCase("run", out var runElement))
                 {
-                    if (runElement.TryGetProperty("id", out var idElement) &&
+                    if (runElement.TryGetPropertyIgnoreCase("id", out var idElement) &&
                         idElement.ValueKind == JsonValueKind.Number)
                     {
                         qaseConfig.TestOps.Run.Id = idElement.GetInt64();
                     }
 
-                    if (runElement.TryGetProperty("title", out var titleElement) &&
+                    if (runElement.TryGetPropertyIgnoreCase("title", out var titleElement) &&
                         titleElement.ValueKind == JsonValueKind.String)
                     {
                         qaseConfig.TestOps.Run.Title = titleElement.GetString();
                     }
 
-                    if (runElement.TryGetProperty("description", out var descElement) &&
+                    if (runElement.TryGetPropertyIgnoreCase("description", out var descElement) &&
                         descElement.ValueKind == JsonValueKind.String)
                     {
                         qaseConfig.TestOps.Run.Description = descElement.GetString();
                     }
 
-                    if (runElement.TryGetProperty("complete", out var completeElement))
+                    if (runElement.TryGetPropertyIgnoreCase("complete", out var completeElement))
                     {
                         if (completeElement.ValueKind == JsonValueKind.True)
                         {
@@ -549,7 +549,7 @@ namespace Qase.Csharp.Commons.Config
                         }
                     }
 
-                    if (runElement.TryGetProperty("tags", out var tagsElement) &&
+                    if (runElement.TryGetPropertyIgnoreCase("tags", out var tagsElement) &&
                         tagsElement.ValueKind == JsonValueKind.Array)
                     {
                         qaseConfig.TestOps.Run.Tags = tagsElement.EnumerateArray()
@@ -558,57 +558,57 @@ namespace Qase.Csharp.Commons.Config
                             .ToList();
                     }
 
-                    if (runElement.TryGetProperty("externalLink", out var externalLinkElement) &&
+                    if (runElement.TryGetPropertyIgnoreCase("externalLink", out var externalLinkElement) &&
                         externalLinkElement.ValueKind == JsonValueKind.Object)
                     {
                         qaseConfig.TestOps.Run.ExternalLink = ParseExternalLinkFromJson(externalLinkElement);
                     }
 
-                    if (runElement.TryGetProperty("showPublicReportLink", out var showPublicReportLinkElement) &&
+                    if (runElement.TryGetPropertyIgnoreCase("showPublicReportLink", out var showPublicReportLinkElement) &&
                         showPublicReportLinkElement.ValueKind == JsonValueKind.True)
                     {
                         qaseConfig.TestOps.ShowPublicReportLink = true;
                     }
                 }
 
-                if (testopsElement.TryGetProperty("plan", out var planElement))
+                if (testopsElement.TryGetPropertyIgnoreCase("plan", out var planElement))
                 {
-                    if (planElement.TryGetProperty("id", out var idElement) &&
+                    if (planElement.TryGetPropertyIgnoreCase("id", out var idElement) &&
                         idElement.ValueKind == JsonValueKind.Number)
                     {
                         qaseConfig.TestOps.Plan.Id = idElement.GetInt64();
                     }
                 }
 
-                if (testopsElement.TryGetProperty("batch", out var batchElement))
+                if (testopsElement.TryGetPropertyIgnoreCase("batch", out var batchElement))
                 {
-                    if (batchElement.TryGetProperty("size", out var sizeElement) &&
+                    if (batchElement.TryGetPropertyIgnoreCase("size", out var sizeElement) &&
                         sizeElement.ValueKind == JsonValueKind.Number)
                     {
                         qaseConfig.TestOps.Batch.Size = sizeElement.GetInt32();
                     }
                 }
 
-                if (testopsElement.TryGetProperty("configurations", out var configurationsElement))
+                if (testopsElement.TryGetPropertyIgnoreCase("configurations", out var configurationsElement))
                 {
                     if (configurationsElement.ValueKind == JsonValueKind.Object)
                     {
                         // Object format: "configurations": { "values": [...], "createIfNotExists": true }
-                        if (configurationsElement.TryGetProperty("values", out var valuesElement) &&
+                        if (configurationsElement.TryGetPropertyIgnoreCase("values", out var valuesElement) &&
                             valuesElement.ValueKind == JsonValueKind.Array)
                         {
                             qaseConfig.TestOps.Configurations.Values = valuesElement.EnumerateArray()
                                 .Where(e => e.ValueKind == JsonValueKind.Object)
                                 .Select(e => new ConfigurationItem
                                 {
-                                    Name = e.TryGetProperty("name", out var nameElement) ? nameElement.GetString() ?? "" : "",
-                                    Value = e.TryGetProperty("value", out var valueElement) ? valueElement.GetString() ?? "" : ""
+                                    Name = e.TryGetPropertyIgnoreCase("name", out var nameElement) ? nameElement.GetString() ?? "" : "",
+                                    Value = e.TryGetPropertyIgnoreCase("value", out var valueElement) ? valueElement.GetString() ?? "" : ""
                                 })
                                 .Where(c => !string.IsNullOrEmpty(c.Name) && !string.IsNullOrEmpty(c.Value))
                                 .ToList();
                         }
 
-                        if (configurationsElement.TryGetProperty("createIfNotExists", out var createIfNotExistsElement) &&
+                        if (configurationsElement.TryGetPropertyIgnoreCase("createIfNotExists", out var createIfNotExistsElement) &&
                             createIfNotExistsElement.ValueKind == JsonValueKind.True)
                         {
                             qaseConfig.TestOps.Configurations.CreateIfNotExists = true;
@@ -616,7 +616,7 @@ namespace Qase.Csharp.Commons.Config
                     }
                 }
 
-                if (testopsElement.TryGetProperty("statusFilter", out var statusFilterElement) &&
+                if (testopsElement.TryGetPropertyIgnoreCase("statusFilter", out var statusFilterElement) &&
                     statusFilterElement.ValueKind == JsonValueKind.Array)
                 {
                     qaseConfig.TestOps.StatusFilter = statusFilterElement.EnumerateArray()
@@ -627,9 +627,9 @@ namespace Qase.Csharp.Commons.Config
                 }
             }
 
-            if (json.TryGetProperty("report", out var reportElement))
+            if (json.TryGetPropertyIgnoreCase("report", out var reportElement))
             {
-                if (reportElement.TryGetProperty("driver", out var driverElement) &&
+                if (reportElement.TryGetPropertyIgnoreCase("driver", out var driverElement) &&
                     driverElement.ValueKind == JsonValueKind.String)
                 {
                     string? driver = driverElement.GetString();
@@ -639,11 +639,11 @@ namespace Qase.Csharp.Commons.Config
                     }
                 }
 
-                if (reportElement.TryGetProperty("connection", out var connectionElement))
+                if (reportElement.TryGetPropertyIgnoreCase("connection", out var connectionElement))
                 {
-                    if (connectionElement.TryGetProperty("local", out var localElement))
+                    if (connectionElement.TryGetPropertyIgnoreCase("local", out var localElement))
                     {
-                        if (localElement.TryGetProperty("format", out var formatElement) &&
+                        if (localElement.TryGetPropertyIgnoreCase("format", out var formatElement) &&
                             formatElement.ValueKind == JsonValueKind.String)
                         {
                             string? format = formatElement.GetString();
@@ -653,7 +653,7 @@ namespace Qase.Csharp.Commons.Config
                             }
                         }
 
-                        if (localElement.TryGetProperty("path", out var pathElement) &&
+                        if (localElement.TryGetPropertyIgnoreCase("path", out var pathElement) &&
                             pathElement.ValueKind == JsonValueKind.String)
                         {
                             qaseConfig.Report.Connection.Local.Path = pathElement.GetString();
@@ -662,15 +662,15 @@ namespace Qase.Csharp.Commons.Config
                 }
             }
 
-            if (json.TryGetProperty("logging", out var loggingElement))
+            if (json.TryGetPropertyIgnoreCase("logging", out var loggingElement))
             {
-                if (loggingElement.TryGetProperty("console", out var consoleElement) &&
+                if (loggingElement.TryGetPropertyIgnoreCase("console", out var consoleElement) &&
                     consoleElement.ValueKind == JsonValueKind.False)
                 {
                     qaseConfig.Logging.Console = false;
                 }
 
-                if (loggingElement.TryGetProperty("file", out var fileElement) &&
+                if (loggingElement.TryGetPropertyIgnoreCase("file", out var fileElement) &&
                     (fileElement.ValueKind == JsonValueKind.True || fileElement.ValueKind == JsonValueKind.False))
                 {
                     qaseConfig.Logging.File = fileElement.ValueKind == JsonValueKind.True;
@@ -759,8 +759,8 @@ namespace Qase.Csharp.Commons.Config
         {
             try
             {
-                if (jsonElement.TryGetProperty("type", out var typeElement) &&
-                    jsonElement.TryGetProperty("link", out var linkElement) &&
+                if (jsonElement.TryGetPropertyIgnoreCase("type", out var typeElement) &&
+                    jsonElement.TryGetPropertyIgnoreCase("link", out var linkElement) &&
                     typeElement.ValueKind == JsonValueKind.String &&
                     linkElement.ValueKind == JsonValueKind.String)
                 {
@@ -795,6 +795,34 @@ namespace Qase.Csharp.Commons.Config
         public static QaseConfig Create()
         {
             return LoadConfig();
+        }
+
+        // Keys are matched ignoring case because hand-written configs drift ("testOps", "Mode");
+        // an exact match still wins when two keys differ only by case.
+        private static bool TryGetPropertyIgnoreCase(this JsonElement element, string name, out JsonElement value)
+        {
+            if (element.ValueKind != JsonValueKind.Object)
+            {
+                value = default;
+                return false;
+            }
+
+            if (element.TryGetProperty(name, out value))
+            {
+                return true;
+            }
+
+            foreach (var property in element.EnumerateObject())
+            {
+                if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+                {
+                    value = property.Value;
+                    return true;
+                }
+            }
+
+            value = default;
+            return false;
         }
     }
 }

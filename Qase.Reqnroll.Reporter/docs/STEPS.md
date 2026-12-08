@@ -30,12 +30,14 @@ Scenario: User registration
 **Steps in Qase:**
 - `Given the registration page is open` — Passed
 - `When the user fills in the registration form` — Passed
-- `And the user submits the form` — Passed
+- `When the user submits the form` — Passed
 - `Then the confirmation page is displayed` — Passed
-- `And a welcome email is sent` — Passed
+- `Then a welcome email is sent` — Passed
+
+`And` and `But` steps are reported with the keyword of the step they continue (`Given`, `When` or `Then`), because the reporter uses the step definition type rather than the keyword written in the feature file.
 
 Each step includes:
-- The step keyword and text (e.g., "Given the registration page is open")
+- The step definition type and text (e.g., "Given the registration page is open")
 - Execution status (Passed, Failed, or Skipped)
 - Start time, end time, and duration
 
@@ -103,7 +105,7 @@ If the step "Then an error message is displayed" throws an assertion error:
 - `Given the user is on the login page` — Passed
 - `When the user enters an invalid password` — Passed
 - `Then an error message is displayed` — Failed
-- `And the user remains on the login page` — Skipped
+- `Then the user remains on the login page` — Skipped
 
 ### Failure Propagation
 
@@ -123,9 +125,9 @@ If "And the user enters payment details" fails:
 **Result:**
 - `Given the user has items in the cart` — Passed
 - `When the user proceeds to checkout` — Passed
-- `And the user enters payment details` — Failed
+- `When the user enters payment details` — Failed
 - `Then the order is confirmed` — Skipped
-- `And a confirmation email is sent` — Skipped
+- `Then a confirmation email is sent` — Skipped
 - Overall scenario result: Failed
 
 ## Manual Steps with ContextManager
@@ -134,6 +136,7 @@ In addition to automatic Gherkin step capture, you can add manual sub-steps with
 
 ```csharp
 using Qase.Csharp.Commons;
+using Reqnroll;
 
 [Binding]
 public class DetailedSteps
@@ -156,7 +159,7 @@ public class DetailedSteps
 }
 ```
 
-Manual steps from `ContextManager` are collected alongside automatic Gherkin steps and appear in the Qase test result, providing additional detail within a Gherkin step.
+Manual steps from `ContextManager` appear in the Qase test result as top-level steps listed before the automatic Gherkin steps; they are not nested inside the Gherkin step that created them.
 
 ## Scenario Outline Steps
 

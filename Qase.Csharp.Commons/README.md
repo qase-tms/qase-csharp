@@ -10,7 +10,9 @@ To report results from tests using a popular framework, use one of these reporte
 
 - [Qase.xUnit.Reporter](../Qase.XUnit.Reporter/README.md) - xUnit test framework integration
 - [Qase.NUnit.Reporter](../Qase.NUnit.Reporter/README.md) - NUnit test framework integration
+- [Qase.XUnit.V3.Reporter](../Qase.XUnit.V3.Reporter/README.md) - xUnit v3 test framework integration
 - [Qase.MSTest.Reporter](../Qase.MSTest.Reporter/README.md) - MSTest test framework integration
+- [Qase.Reqnroll.Reporter](../Qase.Reqnroll.Reporter/README.md) - Reqnroll (BDD) integration
 
 You should only use this package directly if you're developing a custom reporter for a specialized test framework.
 
@@ -23,43 +25,83 @@ Qase C# Reporters can be configured in multiple ways:
 
 All configuration options are listed in the table below:
 
-| Description                                                                                                                | Config file                | Environment variable            | CLI option                      | Default value                           | Required | Possible values            |
-|----------------------------------------------------------------------------------------------------------------------------|----------------------------|---------------------------------|---------------------------------|-----------------------------------------|----------|----------------------------|
-| **Common**                                                                                                                 |                            |                                 |                                 |                                         |          |                            |
-| Mode of reporter                                                                                                           | `mode`                     | `QASE_MODE`                     | `QASE_MODE`                     | `off`                                   | No       | `testops`, `report`, `off` |
-| Fallback mode of reporter                                                                                                  | `fallback`                 | `QASE_FALLBACK`                 | `QASE_FALLBACK`                 | `off`                                   | No       | `testops`, `report`, `off` |
-| Environment                                                                                                                | `environment`              | `QASE_ENVIRONMENT`              | `QASE_ENVIRONMENT`              | undefined                               | No       | Any string                 |
-| Root suite                                                                                                                 | `rootSuite`                | `QASE_ROOT_SUITE`               | `QASE_ROOT_SUITE`               | undefined                               | No       | Any string                 |
-| Enable debug logs                                                                                                          | `debug`                    | `QASE_DEBUG`                    | `QASE_DEBUG`                    | `False`                                 | No       | `True`, `False`            |
-| **Logging configuration**                                                                                                   |                            |                                 |                                 |                                         |          |                            |
-| Enable console output                                                                                                       | `logging.console`          | `QASE_LOGGING_CONSOLE`          | `QASE_LOGGING_CONSOLE`          | `True`                                  | No       | `True`, `False`            |
-| Enable file output                                                                                                          | `logging.file`             | `QASE_LOGGING_FILE`             | `QASE_LOGGING_FILE`             | `False` (True when debug=true)          | No       | `True`, `False`            |
-| **Qase Report configuration**                                                                                              |                            |                                 |                                 |                                         |          |                            |
-| Driver used for report mode                                                                                                | `report.driver`            | `QASE_REPORT_DRIVER`            | `QASE_REPORT_DRIVER`            | `local`                                 | No       | `local`                    |
-| Path to save the report                                                                                                    | `report.connection.path`   | `QASE_REPORT_CONNECTION_PATH`   | `QASE_REPORT_CONNECTION_PATH`   | `./build/qase-report`                   |          |                            |
-| Local report format                                                                                                        | `report.connection.format` | `QASE_REPORT_CONNECTION_FORMAT` | `QASE_REPORT_CONNECTION_FORMAT` | `json`                                  |          | `json`, `jsonp`            |
-| **Qase TestOps configuration**                                                                                             |                            |                                 |                                 |                                         |          |                            |
-| Token for [API access](https://developers.qase.io/#authentication)                                                         | `testops.api.token`        | `QASE_TESTOPS_API_TOKEN`        | `QASE_TESTOPS_API_TOKEN`        | undefined                               | Yes      | Any string                 |
-| Qase API host. `qase.io` is the US cluster; set `eu.qase.io` if your workspace is on the EU cluster (you open Qase at `app-eu.qase.io`). For enterprise users, specify address: `example.qase.io` | `testops.api.host`         | `QASE_TESTOPS_API_HOST`         | `QASE_TESTOPS_API_HOST`         | `qase.io`                               | Yes, on the EU cluster | Any string                 |
-| Timeout of a single API request, in seconds                                                                                | `testops.api.timeout`      | `QASE_TESTOPS_API_TIMEOUT`      | `QASE_TESTOPS_API_TIMEOUT`      | `30`                                    | No       | Any positive integer       |
-| Number of retries for a failed results upload                                                                              | `testops.api.retries`      | `QASE_TESTOPS_API_RETRIES`      | `QASE_TESTOPS_API_RETRIES`      | `3`                                     | No       | `0` or any positive integer |
-| Base delay of the exponential retry backoff, in seconds                                                                    | `testops.api.retryBackoff` | `QASE_TESTOPS_API_RETRY_BACKOFF` | `QASE_TESTOPS_API_RETRY_BACKOFF` | `1`                                     | No       | Any positive number        |
-| Code of your project, which you can take from the URL: `https://app.qase.io/project/DEMOTR` - `DEMOTR` is the project code | `testops.project`          | `QASE_TESTOPS_PROJECT`          | `QASE_TESTOPS_PROJECT`          | undefined                               | Yes      | Any string                 |
-| Qase test run ID                                                                                                           | `testops.run.id`           | `QASE_TESTOPS_RUN_ID`           | `QASE_TESTOPS_RUN_ID`           | undefined                               | No       | Any integer                |
-| Qase test run title                                                                                                        | `testops.run.title`        | `QASE_TESTOPS_RUN_TITLE`        | `QASE_TESTOPS_RUN_TITLE`        | `Automated run <Current date and time>` | No       | Any string                 |
-| Qase test run description                                                                                                  | `testops.run.description`  | `QASE_TESTOPS_RUN_DESCRIPTION`  | `QASE_TESTOPS_RUN_DESCRIPTION`  | `Automated run <Current date and time>` | No       | Any string                 |
-| Qase test run complete                                                                                                     | `testops.run.complete`     | `QASE_TESTOPS_RUN_COMPLETE`     | `QASE_TESTOPS_RUN_COMPLETE`     | `True`                                  |          | `True`, `False`            |
-| Qase test run tags                                                                                                         | `testops.run.tags`         | `QASE_TESTOPS_RUN_TAGS`         | `QASE_TESTOPS_RUN_TAGS`         | `[]`                                    | No       | Array of strings           |
-| External link type for test run                                                                                            | `testops.run.externalLink.type` | `QASE_TESTOPS_RUN_EXTERNAL_LINK_TYPE` | `QASE_TESTOPS_RUN_EXTERNAL_LINK_TYPE` | None, don't add external link           | No       | `jiraCloud`, `jiraServer`  |
-| External link URL for test run                                                                                             | `testops.run.externalLink.link` | `QASE_TESTOPS_RUN_EXTERNAL_LINK_URL` | `QASE_TESTOPS_RUN_EXTERNAL_LINK_URL` | None, don't add external link           | No       | Any string (e.g., "PROJ-1234") |
-| Qase test plan ID                                                                                                          | `testops.plan.id`          | `QASE_TESTOPS_PLAN_ID`          | `QASE_TESTOPS_PLAN_ID`          | undefined                               | No       | Any integer                |
-| Size of batch for sending test results                                                                                     | `testops.batch.size`       | `QASE_TESTOPS_BATCH_SIZE`       | `QASE_TESTOPS_BATCH_SIZE`       | `200`                                   | No       | `1`–`200`                  |
-| Enable defects for failed test cases                                                                                       | `testops.defect`           | `QASE_TESTOPS_DEFECT`           | `QASE_TESTOPS_DEFECT`           | `False`                                 | No       | `True`, `False`            |
-| Configuration values for test run                                                                                          | `testops.configurations.values` | `QASE_TESTOPS_CONFIGURATIONS_VALUES` | `QASE_TESTOPS_CONFIGURATIONS_VALUES` | `[]`                                    | No       | Comma-separated key=value pairs |
-| Whether to create configuration groups and values if they don't exist                                                      | `testops.configurations.createIfNotExists` | `QASE_TESTOPS_CONFIGURATIONS_CREATE_IF_NOT_EXISTS` | `QASE_TESTOPS_CONFIGURATIONS_CREATE_IF_NOT_EXISTS` | `False`                                 | No       | `True`, `False`            |
-| Filter results by status                      | `testops.statusFilter`                | `QASE_TESTOPS_STATUS_FILTER`     | `QASE_TESTOPS_STATUS_FILTER`     | None, don't filter any results          | No       | Comma-separated list of statuses |
-| Whether to show public report link after test run completion              | `testops.showPublicReportLink`                | `QASE_TESTOPS_SHOW_PUBLIC_REPORT_LINK`     | `QASE_TESTOPS_SHOW_PUBLIC_REPORT_LINK`     | `False`                                 | No       | `True`, `False`            |
-| Status mapping for test results               | `statusMapping`                       | `QASE_STATUS_MAPPING`            | `QASE_STATUS_MAPPING`            | None, don't map any statuses            | No       | JSON object or comma-separated key=value pairs |
+| Description                                                                                                                | Config file                | Environment variable            | Default value                           | Required | Possible values            |
+|----------------------------------------------------------------------------------------------------------------------------|----------------------------|---------------------------------|-----------------------------------------|----------|----------------------------|
+| **Common**                                                                                                                 |                            |                                 |                                         |          |                            |
+| Mode of reporter                                                                                                           | `mode`                     | `QASE_MODE`                     | `off`                                   | No       | `testops`, `report`, `off` |
+| Fallback mode of reporter                                                                                                  | `fallback`                 | `QASE_FALLBACK`                 | `off`                                   | No       | `testops`, `report`, `off` |
+| Environment                                                                                                                | `environment`              | `QASE_ENVIRONMENT`              | undefined                               | No       | Any string                 |
+| Root suite                                                                                                                 | `rootSuite`                | `QASE_ROOT_SUITE`               | undefined                               | No       | Any string                 |
+| Enable debug logs                                                                                                          | `debug`                    | `QASE_DEBUG`                    | `False`                                 | No       | `True`, `False`            |
+| **Logging configuration**                                                                                                   |                            |                                 |                                         |          |                            |
+| Enable console output                                                                                                       | `logging.console`          | `QASE_LOGGING_CONSOLE`          | `True`                                  | No       | `True`, `False`            |
+| Enable file output                                                                                                          | `logging.file`             | `QASE_LOGGING_FILE`             | `False` (True when debug=true)          | No       | `True`, `False`            |
+| **Qase Report configuration**                                                                                              |                            |                                 |                                         |          |                            |
+| Driver used for report mode                                                                                                | `report.driver`            | `QASE_REPORT_DRIVER`            | `local`                                 | No       | `local`                    |
+| Path to save the report                                                                                                    | `report.connection.local.path`   | `QASE_REPORT_CONNECTION_PATH`   | `./build/qase-report`                   |          |                            |
+| Local report format                                                                                                        | `report.connection.local.format` | `QASE_REPORT_CONNECTION_FORMAT` | `json`                                  |          | `json`                     |
+| **Qase TestOps configuration**                                                                                             |                            |                                 |                                         |          |                            |
+| Token for [API access](https://developers.qase.io/#authentication)                                                         | `testops.api.token`        | `QASE_TESTOPS_API_TOKEN`        | undefined                               | Yes      | Any string                 |
+| Qase API host. `qase.io` is the US cluster; set `eu.qase.io` if your workspace is on the EU cluster (you open Qase at `app-eu.qase.io`). For enterprise users, specify address: `example.qase.io` | `testops.api.host`         | `QASE_TESTOPS_API_HOST`         | `qase.io`                               | Yes, on the EU cluster | Any string                 |
+| Timeout of a single API request, in seconds                                                                                | `testops.api.timeout`      | `QASE_TESTOPS_API_TIMEOUT`      | `30`                                    | No       | Any positive integer       |
+| Number of retries for a failed results upload                                                                              | `testops.api.retries`      | `QASE_TESTOPS_API_RETRIES`      | `3`                                     | No       | `0` or any positive integer |
+| Base delay of the exponential retry backoff, in seconds                                                                    | `testops.api.retryBackoff` | `QASE_TESTOPS_API_RETRY_BACKOFF` | `1`                                     | No       | Any positive number        |
+| Code of your project, which you can take from the URL: `https://app.qase.io/project/DEMOTR` - `DEMOTR` is the project code | `testops.project`          | `QASE_TESTOPS_PROJECT`          | undefined                               | Yes      | Any string                 |
+| Qase test run ID                                                                                                           | `testops.run.id`           | `QASE_TESTOPS_RUN_ID`           | undefined                               | No       | Any integer                |
+| Qase test run title                                                                                                        | `testops.run.title`        | `QASE_TESTOPS_RUN_TITLE`        | `Automated run <Current date and time>` in TestOps mode, `Test run` in report mode | No       | Any string                 |
+| Qase test run description                                                                                                  | `testops.run.description`  | `QASE_TESTOPS_RUN_DESCRIPTION`  | `Automated run <Current date and time>` | No       | Any string                 |
+| Qase test run complete                                                                                                     | `testops.run.complete`     | `QASE_TESTOPS_RUN_COMPLETE`     | `True`                                  |          | `True`, `False`            |
+| Qase test run tags                                                                                                         | `testops.run.tags`         | `QASE_TESTOPS_RUN_TAGS`         | `[]`                                    | No       | Array of strings           |
+| External link type for test run                                                                                            | `testops.run.externalLink.type` | `QASE_TESTOPS_RUN_EXTERNAL_LINK_TYPE` | None, don't add external link           | No       | `jiraCloud`, `jiraServer`  |
+| External link URL for test run                                                                                             | `testops.run.externalLink.link` | `QASE_TESTOPS_RUN_EXTERNAL_LINK_URL` | None, don't add external link           | No       | Any string (e.g., "PROJ-1234") |
+| External link type and URL in one variable (alternative to the two variables above) | — | `QASE_TESTOPS_RUN_EXTERNAL_LINK` | None, don't add external link | No | `<type>\|<url>`, e.g. `jiraCloud\|PROJ-1234` |
+| Qase test plan ID                                                                                                          | `testops.plan.id`          | `QASE_TESTOPS_PLAN_ID`          | undefined                               | No       | Any integer                |
+| Size of batch for sending test results                                                                                     | `testops.batch.size`       | `QASE_TESTOPS_BATCH_SIZE`       | `200`                                   | No       | `1`–`200`                  |
+| Enable defects for failed test cases                                                                                       | `testops.defect`           | `QASE_TESTOPS_DEFECT`           | `False`                                 | No       | `True`, `False`            |
+| Configuration values for test run                                                                                          | `testops.configurations.values` | `QASE_TESTOPS_CONFIGURATIONS_VALUES` | `[]`                                    | No       | Comma-separated key=value pairs |
+| Whether to create configuration groups and values if they don't exist                                                      | `testops.configurations.createIfNotExists` | `QASE_TESTOPS_CONFIGURATIONS_CREATE_IF_NOT_EXISTS` | `False`                                 | No       | `True`, `False`            |
+| Statuses to exclude from sending (TestOps mode only; results with a listed status are not sent) | `testops.statusFilter`                | `QASE_TESTOPS_STATUS_FILTER`     | None, all results are sent              | No       | Comma-separated list of statuses |
+| Whether to show public report link after test run completion              | `testops.showPublicReportLink`                | `QASE_TESTOPS_SHOW_PUBLIC_REPORT_LINK`     | `False`                                 | No       | `True`, `False`            |
+| Status mapping for test results               | `statusMapping`                       | `QASE_STATUS_MAPPING`            | None, don't map any statuses            | No       | JSON object or comma-separated key=value pairs |
+
+### Where the configuration is read from
+
+The reporter reads `qase.config.json` from the current working directory of the test
+process. With `dotnet test` this is usually the build output folder (`bin/<Configuration>/<TFM>`),
+not the project folder, so copy the file to the output:
+
+```xml
+<ItemGroup>
+  <None Update="qase.config.json" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup>
+```
+
+Keys in `qase.config.json` are matched ignoring case (`testOps` and `testops` both work).
+Environment variables override values from the file.
+
+### Status filter
+
+`testops.statusFilter` lists statuses to **exclude**: a result whose status is in the list is not
+sent. For example, `["skipped"]` sends everything except skipped results. The filter is applied
+after `statusMapping` and only in TestOps mode; report mode writes every result.
+
+### Running tests in several processes
+
+Each test process (a test project, or a CI shard) creates its own test run unless
+`testops.run.id` is set. To collect several processes into one run, create the run beforehand,
+pass its ID to every process and keep the run open:
+
+```bash
+export QASE_TESTOPS_RUN_ID=123
+export QASE_TESTOPS_RUN_COMPLETE=false
+```
+
+With `run.complete` left at `true`, the first process to finish completes the run while the others
+are still uploading. Complete the run once all processes have finished, for example with the
+[complete run](https://developers.qase.io/reference/complete-run) API call.
+
+In report mode, every process clears `results/` and `attachments/` in the report folder when it
+starts, so give each process its own `report.connection.local.path`.
 
 ### Running from a test plan
 
@@ -153,7 +195,7 @@ run over partial data looks trustworthy and is not.
       ],
       "createIfNotExists": true
     },
-    "statusFilter": ["passed", "failed"]
+    "statusFilter": ["skipped"]
   },
   "statusMapping": {
     "invalid": "failed",

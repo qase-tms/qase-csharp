@@ -13,14 +13,14 @@ dotnet add package Qase.NUnit.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.NUnit.Reporter" Version="1.1.8" />
+<PackageReference Include="Qase.NUnit.Reporter" Version="2.1.2" />
 ```
 
 ## Features
 
 - Automatic test case generation from NUnit tests
 - Link automated tests to existing Qase test cases using `[QaseIds]` attribute
-- Report test results in real-time to Qase TestOps
+- Report test results to Qase TestOps (sent in batches during the run and at its end)
 - Support for test steps using `[Step]` attribute
 - Attach files and screenshots to test results
 - Capture test metadata (title, fields, suites)
@@ -31,7 +31,7 @@ Or add directly to your `.csproj` file:
 
 ### 1. Configure the Reporter
 
-Create a `qase.config.json` file in your project root:
+Create a `qase.config.json` file in your test project and copy it to the build output (the reporter reads it from the working directory of the test process):
 
 ```json
 {
@@ -95,6 +95,7 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 | Failed (error) | Invalid | Test failed due to exception or error (not assertion) |
 | Skipped | Skipped | Test was skipped via [Ignore("reason")] or conditional skip |
 | Inconclusive | Skipped | Test was marked as inconclusive via Assert.Inconclusive() |
+| Warning | Passed | Test passed with warnings (Assert.Warn, Warn.If) |
 
 ## Requirements
 

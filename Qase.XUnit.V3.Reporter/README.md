@@ -13,14 +13,14 @@ dotnet add package Qase.XUnit.V3.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.XUnit.V3.Reporter" Version="1.1.8" />
+<PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.2" />
 ```
 
 ## Features
 
 - Automatic test case generation from xUnit v3 tests
 - Link automated tests to existing Qase test cases using `[QaseIds]` attribute
-- Report test results in real-time to Qase TestOps
+- Report test results to Qase TestOps (sent in batches during the run and at its end)
 - Support for test steps using `[Step]` attribute
 - Attach files and screenshots to test results
 - Capture test metadata (title, fields, suites)
@@ -45,7 +45,7 @@ The Qase xUnit v3 reporter uses Microsoft Testing Platform (MTP) v2. Your test p
   <ItemGroup>
     <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1" />
-    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="1.1.8" />
+    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.1.2" />
   </ItemGroup>
 
   <ItemGroup>
@@ -70,7 +70,7 @@ The Qase xUnit v3 reporter uses Microsoft Testing Platform (MTP) v2. Your test p
 
 ### 1. Configure the Reporter
 
-Create a `qase.config.json` file in your project root:
+Create a `qase.config.json` file in your test project and copy it to the build output (the reporter reads it from the working directory of the test process):
 
 ```json
 {
@@ -93,6 +93,7 @@ Make sure the config file is copied to the output directory (see the `<Content>`
 
 ```csharp
 using Qase.Csharp.Commons.Attributes;
+using Xunit;
 
 public class ExampleTests
 {
@@ -133,12 +134,14 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 |------------------|-------------|-------------|
 | PassedTestNodeStateProperty | Passed | Test assertions succeeded |
 | FailedTestNodeStateProperty | Failed | Test assertion failed (Assert.Equal, Assert.True, etc.) |
-| ErrorTestNodeStateProperty | Invalid | Test failed due to runtime exception (not assertion) |
+| ErrorTestNodeStateProperty | Invalid | The platform reported the test as errored rather than failed |
 | SkippedTestNodeStateProperty | Skipped | Test was skipped via Skip parameter or Assert.Skip() |
+| TimeoutTestNodeStateProperty | Failed | Test exceeded its timeout |
+| CancelledTestNodeStateProperty | Skipped | Test run was cancelled before the test finished |
 
 ## Requirements
 
-- **xUnit v3**: Version 3.0 or higher is required.
+- **xUnit v3**: Version 3.2.2 or higher is required.
 - **.NET**: Version 8.0 or higher is required.
 
 For further assistance, please refer to the [Qase Authentication Documentation](https://developers.qase.io/#authentication).

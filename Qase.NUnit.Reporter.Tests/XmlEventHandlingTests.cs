@@ -74,6 +74,28 @@ namespace Qase.NUnit.Reporter.Tests
         }
 
         [Fact]
+        public void OnTestEvent_WhenReporterFails_ShouldWriteErrorToStderr()
+        {
+            _mockReporter.Setup(x => x.startTestRun())
+                .ThrowsAsync(new InvalidOperationException("boom"));
+            var originalError = Console.Error;
+            var captured = new System.IO.StringWriter();
+            Console.SetError(captured);
+
+            try
+            {
+                _listener.OnTestEvent("<start-run />");
+            }
+            finally
+            {
+                Console.SetError(originalError);
+            }
+
+            captured.ToString().Should()
+                .Contain("[Qase] Failed to start test run: InvalidOperationException: boom");
+        }
+
+        [Fact]
         public void OnTestEvent_WithTestRunEvent_ShouldCallUploadAndComplete()
         {
             // Arrange

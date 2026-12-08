@@ -28,7 +28,7 @@ dotnet add package Qase.Reqnroll.Reporter
 Add the following to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.Reqnroll.Reporter" Version="1.1.12" />
+<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.1.2" />
 ```
 
 The `Qase.Csharp.Commons` package is included as a transitive dependency and provides the metadata APIs used throughout this guide.
@@ -39,7 +39,7 @@ The plugin is auto-discovered by Reqnroll via the `[assembly: RuntimePlugin]` at
 
 The Qase Reqnroll reporter can be configured using two methods:
 
-1. **Configuration file**: `qase.config.json` in your project root
+1. **Configuration file**: `qase.config.json` in the working directory of the test process (usually the build output, so copy it there with `CopyToOutputDirectory`)
 2. **Environment variables**: Override values from the configuration file
 
 ### Configuration File
@@ -153,7 +153,7 @@ Scenario Outline: Login with different users
 
 ### Auto-Generation
 
-If you don't specify `@QaseId`, the reporter will automatically generate test cases in Qase based on your scenario names and feature files. Subsequent runs will match the same test cases as long as names remain unchanged.
+If you don't specify `@QaseId`, the reporter will automatically generate test cases in Qase based on the feature title and scenario title. Subsequent runs will match the same test cases as long as names remain unchanged.
 
 ## Test Metadata
 
@@ -260,7 +260,9 @@ Feature: User API
     Then the user no longer exists
 ```
 
-Both scenarios inherit `@QaseFields:component:user-api` and `@QaseSuite:API\User_Management` from the Feature level. The first scenario additionally overrides the priority field and title.
+Both scenarios inherit `@QaseFields:component:user-api` and `@QaseSuite:API\User_Management` from the Feature level. The first scenario additionally sets the priority field and title.
+
+> **Note**: Tags are applied in the combined order, scenario tags first and feature tags last. When the same single-value tag (`@QaseId`, `@QaseTitle`, `@QaseSuite`, or `@QaseFields` with the same key) is set on both levels, the Feature-level value wins. Set such tags on one level only.
 
 ### Combined Metadata Example
 
@@ -283,7 +285,7 @@ Scenario: Create user with valid data should succeed
 The Qase Reqnroll reporter **automatically captures every Given/When/Then step** as a test step in Qase. No additional code or attributes are required.
 
 Each Gherkin step is reported with:
-- Step type and text (e.g., "Given the user is on the login page")
+- Step definition type and text (e.g., "Given the user is on the login page"); `And` and `But` steps use the type of the step they continue
 - Individual status (Passed, Failed, or Skipped)
 - Timing information
 
@@ -307,7 +309,7 @@ Attach files, screenshots, and other content to your test results from within st
 
 ```csharp
 using Reqnroll;
-using Qase.Csharp.Commons;
+using Qase.Csharp.Commons.Methods;
 
 [Binding]
 public class StepDefinitions
@@ -342,6 +344,7 @@ public void ThenTheTestArtifactsAreCollected()
 
 ```csharp
 using System.Text;
+using Qase.Csharp.Commons.Methods;
 
 [Then(@"the API response is attached")]
 public void ThenTheApiResponseIsAttached()
@@ -403,7 +406,7 @@ Add comments to your test results from within step definitions using the `Metada
 
 ```csharp
 using Reqnroll;
-using Qase.Csharp.Commons;
+using Qase.Csharp.Commons.Methods;
 
 [Binding]
 public class StepDefinitions

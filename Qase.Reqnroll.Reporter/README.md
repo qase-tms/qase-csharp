@@ -13,7 +13,7 @@ dotnet add package Qase.Reqnroll.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.Reqnroll.Reporter" Version="1.1.12" />
+<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.1.2" />
 ```
 
 The plugin is auto-discovered by Reqnroll. No additional configuration in `reqnroll.json` is needed.
@@ -22,7 +22,7 @@ The plugin is auto-discovered by Reqnroll. No additional configuration in `reqnr
 
 - Automatic test case generation from Reqnroll scenarios
 - Link scenarios to existing Qase test cases using `@QaseId` Gherkin tags
-- Report test results in real-time to Qase TestOps
+- Report test results to Qase TestOps (sent in batches during the run and at its end)
 - Automatic step reporting from Given/When/Then steps
 - Attach files and screenshots to test results
 - Capture test metadata via tags (title, fields, suites)
@@ -33,12 +33,12 @@ The plugin is auto-discovered by Reqnroll. No additional configuration in `reqnr
 
 ### 1. Configure the Reporter
 
-Create a `qase.config.json` file in your project root:
+Create a `qase.config.json` file in your test project and copy it to the build output (the reporter reads it from the working directory of the test process):
 
 ```json
 {
   "mode": "testops",
-  "testOps": {
+  "testops": {
     "api": {
       "token": "YOUR_QASE_API_TOKEN",
       "host": "qase.io"
@@ -91,6 +91,7 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 | `@QaseTitle:Title` | Override test title (underscores become spaces) | `@QaseTitle:My_Test` |
 | `@QaseFields:key:value` | Set custom field | `@QaseFields:severity:critical` |
 | `@QaseSuite:Path` | Set suite hierarchy (backslash-separated) | `@QaseSuite:Auth\Login` |
+| `@QaseTags:a,b` | Add Qase tags (comma-separated) | `@QaseTags:smoke,regression` |
 | `@QaseIgnore` | Exclude from Qase reporting | `@QaseIgnore` |
 
 All tag prefixes are case-insensitive.

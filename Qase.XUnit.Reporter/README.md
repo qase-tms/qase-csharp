@@ -13,14 +13,14 @@ dotnet add package Qase.XUnit.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.XUnit.Reporter" Version="1.1.8" />
+<PackageReference Include="Qase.XUnit.Reporter" Version="2.1.2" />
 ```
 
 ## Features
 
 - Automatic test case generation from xUnit tests
 - Link automated tests to existing Qase test cases using `[QaseIds]` attribute
-- Report test results in real-time to Qase TestOps
+- Report test results to Qase TestOps (sent in batches during the run and at its end)
 - Support for test steps using `[Step]` attribute
 - Attach files and screenshots to test results
 - Capture test metadata (title, fields, suites)
@@ -31,7 +31,7 @@ Or add directly to your `.csproj` file:
 
 ### 1. Configure the Reporter
 
-Create a `qase.config.json` file in your project root:
+Create a `qase.config.json` file in your test project and copy it to the build output (the reporter reads it from the working directory of the test process):
 
 ```json
 {
@@ -91,11 +91,11 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 |--------------|-------------|-------------|
 | Passed | Passed | Test assertions succeeded |
 | Failed | Failed | Test failed, whether by an assertion or by an unexpected exception |
-| Skipped | Skipped | Test was skipped via [Skip] or conditional skip |
+| Skipped | Skipped | Test was skipped via `[Fact(Skip = "reason")]` or conditional skip |
 
 ## Requirements
 
-- **xUnit**: Version 2.4.0 or higher is required.
+- **xUnit**: Version 2.6.6 or higher is required.
 - **.NET**: Version 6.0 or higher is required.
 
 For further assistance, please refer to the [Qase Authentication Documentation](https://developers.qase.io/#authentication).
