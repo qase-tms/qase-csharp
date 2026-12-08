@@ -1,0 +1,127 @@
+Qase.NUnit.Reporter.Tests/XmlEventHandlingTests.cs
+  s_9acf6d2f8bca91::t_40d310f6d2436b 77-97
+  s_9acf6d2f8bca91::t_8d0feef37791cf 76
+Qase.XUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 31
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 40,147
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 403,438,520
+Qase.MSTest.Reporter/docs/UPGRADE.md
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 25
+Qase.MSTest.Reporter/docs/STEPS.md
+  s_9acf6d2f8bca91::t_2400e5b5d536d6 56
+Qase.MSTest.Reporter/README.md
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 16,49
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 23,87
+  s_9acf6d2f8bca91::t_dc1179ce9bceed 151,153-154
+Qase.NUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 23,34
+  s_9acf6d2f8bca91::t_dc1179ce9bceed 98
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 16
+Qase.NUnit.Reporter/docs/STEPS.md
+  s_9acf6d2f8bca91::t_2400e5b5d536d6 56
+Qase.XUnit.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_13f78a46d1f2bf 46
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 27,57,89,124,160,203
+Qase.Csharp.Commons.Tests/ExceptionFormatterTests.cs
+  s_9acf6d2f8bca91::t_0f3acc1e025145 1-85
+Qase.XUnit.V3.Reporter/README.md
+  s_9acf6d2f8bca91::t_d61349932e68c8 16,48
+  s_9acf6d2f8bca91::t_b6bc2dde02931e 96
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 23,73,144
+  s_9acf6d2f8bca91::t_dc1179ce9bceed 137,139-140
+Qase.Reqnroll.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 31
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 42,156
+  s_9acf6d2f8bca91::t_7f95e8d175e55a 263-265,288
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 312,347,409
+Qase.Reqnroll.Reporter/docs/STEPS.md
+  s_9acf6d2f8bca91::t_7f95e8d175e55a 33,35-37,40,108,128,130,162
+  s_9acf6d2f8bca91::t_b6bc2dde02931e 139
+Qase.XUnit.V3.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 41,187
+  s_9acf6d2f8bca91::t_d61349932e68c8 32,119
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 443,478,588
+Qase.NUnit.Reporter/QaseNUnitEventListener.cs
+  s_9acf6d2f8bca91::t_ed01ff4000ac1c 168,187,211,363
+  s_9acf6d2f8bca91::t_dcdcfb9d0cb0b1 89-96
+Qase.Reqnroll.Reporter/README.md
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 25,36,41
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 16
+  s_9acf6d2f8bca91::t_7f95e8d175e55a 94
+Qase.XUnit.V3.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 27,57,89,124,160,204
+  s_9acf6d2f8bca91::t_13f78a46d1f2bf 46
+Directory.Build.props
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 4
+Qase.Reqnroll.Reporter/QaseReqnrollBindings.cs
+  s_9acf6d2f8bca91::t_18f04b080de024 225
+Qase.Csharp.Commons/config/ConfigFactory.cs
+  s_9acf6d2f8bca91::t_e107b53d68ecf0 799-826
+  s_9acf6d2f8bca91::t_7788f7f5406b0a 424,433,442,447,452,457,466,468,475,481,487,489,495,501,507,513,520,522,528,534,540,552,561,567,574,576,583,585,592,597,604-605,611,619,630,632,642,644,646,656,665,667,673,762-763
+Qase.Csharp.Commons/core/HostInfo.cs
+  s_9acf6d2f8bca91::t_994d2154c04317 310,319-340
+  s_9acf6d2f8bca91::t_d41dbc73f04b3d 341-344
+Qase.XUnit.V3.Reporter/QaseXUnitV3Extension.cs
+  s_9acf6d2f8bca91::t_18f04b080de024 156,167
+Qase.Csharp.Commons.Tests/HostInfoTests.cs
+  s_9acf6d2f8bca91::t_eb4738a75ad66b 1-40
+Qase.Reqnroll.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_b6bc2dde02931e 149
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 26,68,90,117,148
+  s_9acf6d2f8bca91::t_13f78a46d1f2bf 45
+Qase.XUnit.Reporter/docs/STEPS.md
+  s_9acf6d2f8bca91::t_2400e5b5d536d6 55
+Qase.NUnit.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 27,63,96,132,169,214
+  s_9acf6d2f8bca91::t_13f78a46d1f2bf 52
+README.md
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 10-11
+Qase.MSTest.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 27,63,96,132,169,214
+  s_9acf6d2f8bca91::t_13f78a46d1f2bf 52
+Qase.NUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 407,443,529
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 31
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 40,148
+  s_9acf6d2f8bca91::t_d341833823d346 492-493,502
+Qase.MSTest.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 31
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 40,148
+  s_9acf6d2f8bca91::t_f150e3ece6ae0f 407,443,565
+examples/README.md
+  s_9acf6d2f8bca91::t_02a296cc0aefda 3,7,61-71,75,79
+Qase.XUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_71c4f6d40eeb1e 23,34,94,98
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 16
+Qase.Csharp.Commons/README.md
+  s_9acf6d2f8bca91::t_6a2d6ca9d379ed 100-101
+  s_9acf6d2f8bca91::t_d667dd2e3df334 13,15,67-99,102-104,198
+  s_9acf6d2f8bca91::t_dfd244f6fd5a9f 28-65
+  s_9acf6d2f8bca91::t_4785a597603cae 66
+Qase.Csharp.Commons/Utils/ExceptionFormatter.cs
+  s_9acf6d2f8bca91::t_33251b2a59acb2 1-99
+changelog.md
+  s_9acf6d2f8bca91::t_c576b6a6c294d6 3-10
+Qase.Csharp.Commons.Tests/ConfigFactoryTests.cs
+  s_9acf6d2f8bca91::t_4711ab0e474b07 81-128
+Qase.MSTest.Reporter/QaseMSTestExtension.cs
+  s_9acf6d2f8bca91::t_18f04b080de024 156,167
+Qase.XUnit.V3.Reporter/docs/STEPS.md
+  s_9acf6d2f8bca91::t_2400e5b5d536d6 55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2eb38470125c8db32f322093c560083137fe35e8",
+  "prompts": {},
+  "sessions": {
+    "s_9acf6d2f8bca91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5edca448-4289-4e3b-803a-0d47f1398495",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
