@@ -1,0 +1,66 @@
+Qase.Reqnroll.Reporter/README.md
+  s_9acf6d2f8bca91::t_54f1235c10dffa 104-105
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 16
+Qase.MSTest.Reporter/QaseMSTestExtension.cs
+  s_9acf6d2f8bca91::t_6e32283319da3d 4,323-331,333-334,338-342,346-351
+  s_9acf6d2f8bca91::t_6a99932544b3c7 207-211,332,335-337,343-345
+  s_9acf6d2f8bca91::t_84f8afc172dc8e 352-353
+Qase.MSTest.Reporter/README.md
+  s_9acf6d2f8bca91::t_54f1235c10dffa 151
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 16,49
+Qase.XUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 16
+  s_9acf6d2f8bca91::t_54f1235c10dffa 93-94
+Qase.XUnit.V3.Reporter/README.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 16,48
+Qase.XUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 31
+changelog.md
+  s_9acf6d2f8bca91::t_54f1235c10dffa 3-7
+Qase.MSTest.Reporter.Tests/ConsumeAsyncTests.cs
+  s_9acf6d2f8bca91::t_05d7921235c4e0 304-312,315-329,332-344,346-354,356-357,366-367
+  s_9acf6d2f8bca91::t_6a99932544b3c7 303,313-314,330-331,345,355,358-365
+Qase.Csharp.Commons.Tests/FailureClassifierTests.cs
+  s_9acf6d2f8bca91::t_930f0f8d743ad8 138,140-144
+  s_9acf6d2f8bca91::t_05d7921235c4e0 116-137,139,145-152
+Qase.MSTest.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 31
+Qase.Reqnroll.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 31
+Qase.Csharp.Commons/Utils/FailureClassifier.cs
+  s_9acf6d2f8bca91::t_c296a7932cca7f 23-29,32
+  s_9acf6d2f8bca91::t_aebbea0710b28f 43
+  s_9acf6d2f8bca91::t_00fa0ede37fd31 54-58
+Qase.Reqnroll.Reporter/QaseReqnrollBindings.cs
+  s_9acf6d2f8bca91::t_18039944af7c68 226
+Qase.Csharp.Commons/Utils/ExceptionFormatter.cs
+  s_9acf6d2f8bca91::t_88167fb4b6d47e 62-92
+Qase.XUnit.V3.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 32,119
+Qase.NUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 16
+Qase.NUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 31
+Qase.Csharp.Commons.Tests/ExceptionFormatterTests.cs
+  s_9acf6d2f8bca91::t_05d7921235c4e0 69-100
+Qase.MSTest.Reporter/docs/UPGRADE.md
+  s_9acf6d2f8bca91::t_ce00b58f43cd57 25
+Directory.Build.props
+  s_9acf6d2f8bca91::t_54f1235c10dffa 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b8aabca1f2ab4dc76470ac91fe903fcec4d57cf8",
+  "prompts": {},
+  "sessions": {
+    "s_9acf6d2f8bca91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5edca448-4289-4e3b-803a-0d47f1398495",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
