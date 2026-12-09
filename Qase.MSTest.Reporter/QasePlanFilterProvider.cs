@@ -8,11 +8,13 @@ using System.Reflection;
 using System.Threading.Tasks;
 using Microsoft.Testing.Platform.Builder;
 using Microsoft.Testing.Platform.Extensions.Messages;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Qase.Csharp.Commons.Attributes;
 using Qase.Csharp.Commons.Utils;
 
+#if QASE_REQNROLL
+namespace Qase.Reqnroll.Reporter.MSTest
+#else
 namespace Qase.MSTest.Reporter
+#endif
 {
     /// <summary>
     /// Limits the run to tests linked to the cases of <c>testops.plan.id</c> through an MTP test execution filter provider.
@@ -53,23 +55,22 @@ namespace Qase.MSTest.Reporter
             {
                 foreach (var method in type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
                 {
-                    if (!method.IsDefined(typeof(TestMethodAttribute), true))
-                        continue;
-
-                    if (TestPlanSelection.IsSelected(GetCaseIds(method), planCaseIds))
+                    if (IsTestMethod(method) && TestPlanSelection.IsSelected(TestPlanSelection.GetLinkedCaseIds(method), planCaseIds))
                         yield return $"{type.FullName}.{method.Name}";
                 }
             }
         }
 
-        private static IEnumerable<long> GetCaseIds(MethodInfo method)
+        // Matched by name, not type, so the Reqnroll package can share this file without binding to an MSTest version.
+        private static bool IsTestMethod(MethodInfo method)
         {
-            var ids = method.GetCustomAttribute<QaseIdsAttribute>()?.Ids ?? Enumerable.Empty<long>();
-            // Reqnroll turns @QaseId:N scenario tags into TestCategory("QaseId:N").
-            var categories = method.GetCustomAttributes<TestCategoryAttribute>(true)
-                .Concat(method.DeclaringType?.GetCustomAttributes<TestCategoryAttribute>(true) ?? Enumerable.Empty<TestCategoryAttribute>())
-                .SelectMany(c => c.TestCategories);
-            return ids.Concat(TestPlanSelection.ParseTagIds(categories));
+            return method.GetCustomAttributesData().Any(a =>
+            {
+                for (var type = a.AttributeType; type != null; type = type.BaseType)
+                    if (type.FullName == "Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute")
+                        return true;
+                return false;
+            });
         }
 
         private static IEnumerable<Type> GetLoadableTypes(Assembly assembly)

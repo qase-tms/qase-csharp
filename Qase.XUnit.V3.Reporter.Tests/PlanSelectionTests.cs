@@ -58,7 +58,7 @@ namespace Qase.XUnit.V3.Reporter.Tests
         private static async Task<List<string>> Discover(IReadOnlyCollection<long>? plan)
         {
             var found = new List<string>();
-            var discoverer = new QaseTestFramework.PlanFilteringDiscoverer(new FakeDiscoverer(), () => plan);
+            var discoverer = new PlanFilter.Discoverer(new FakeDiscoverer(), () => plan);
             await discoverer.Find(t => { found.Add(t.TestCaseDisplayName); return new ValueTask<bool>(true); }, null!);
             return found;
         }
@@ -79,7 +79,7 @@ namespace Qase.XUnit.V3.Reporter.Tests
         public async Task Execution_WithPlan_RunsOnlyPlannedTests()
         {
             var inner = new FakeExecutor();
-            var executor = new QaseTestFramework.PlanFilteringExecutor(inner, () => Plan);
+            var executor = new PlanFilter.Executor(inner, () => Plan);
 
             await executor.RunTestCases(AllCases, null!, null!);
 
