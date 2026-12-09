@@ -11,4 +11,8 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <!-- Runs only the tests of testops.plan.id; set QaseNUnitPlanFilter=false to keep a custom setup. -->
+  <ItemGroup Condition="'$(QaseNUnitPlanFilter)' != 'false'">
+    <AssemblyAttribute Include="Qase.NUnit.Reporter.QasePlanFilterAttribute" />
+  </ItemGroup>
 </Project>

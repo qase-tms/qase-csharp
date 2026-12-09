@@ -28,7 +28,7 @@ dotnet add package Qase.NUnit.Reporter
 Add the following to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.NUnit.Reporter" Version="2.2.0" />
+<PackageReference Include="Qase.NUnit.Reporter" Version="2.3.0" />
 ```
 
 The `Qase.Csharp.Commons` package is included as a transitive dependency and provides the attributes and metadata APIs used throughout this guide.
@@ -93,7 +93,7 @@ You can override configuration values using environment variables:
 - `QASE_TESTOPS_API_TOKEN` - Your Qase API token
 - `QASE_TESTOPS_API_HOST` - Qase API host: `qase.io` (US cluster, the default) or `eu.qase.io` (EU cluster)
 - `QASE_TESTOPS_PROJECT` - Your Qase project code
-- `QASE_TESTOPS_PLAN_ID` - ID of an existing test plan to create the run from
+- `QASE_TESTOPS_PLAN_ID` - ID of an existing test plan: the run is created from it, and only the tests linked to its cases run (see [Running from a test plan](../../Qase.Csharp.Commons/README.md#running-from-a-test-plan))
 
 For the complete list of configuration options, see [Configuration Reference](../../Qase.Csharp.Commons/README.md#configuration).
 

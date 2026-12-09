@@ -13,7 +13,7 @@ dotnet add package Qase.NUnit.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.NUnit.Reporter" Version="2.2.0" />
+<PackageReference Include="Qase.NUnit.Reporter" Version="2.3.0" />
 ```
 
 ## Features
@@ -99,7 +99,7 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 
 ## Requirements
 
-- **NUnit**: Version 3.4 or higher is required.
+- **NUnit**: Version 3.4 or higher is required; running only the tests of a test plan needs 3.10 or higher.
 - **.NET**: Version 6.0 or higher is required (or .NET Standard 2.0).
 
 For further assistance, please refer to the [Qase Authentication Documentation](https://developers.qase.io/#authentication).

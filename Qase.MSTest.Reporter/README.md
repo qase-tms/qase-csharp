@@ -13,7 +13,7 @@ dotnet add package Qase.MSTest.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.MSTest.Reporter" Version="2.2.0" />
+<PackageReference Include="Qase.MSTest.Reporter" Version="2.3.0" />
 ```
 
 ## Features
@@ -29,7 +29,7 @@ Or add directly to your `.csproj` file:
 
 ## Project Setup
 
-The Qase MSTest reporter is a Microsoft Testing Platform (MTP) v2 extension and requires MSTest 4. MSTest 3 projects should stay on `Qase.MSTest.Reporter` 1.2.x; see [Upgrading to 2.0](docs/UPGRADE.md). Your test project requires specific settings in the `.csproj` file for the reporter to work.
+The Qase MSTest reporter is a Microsoft Testing Platform (MTP) v2 extension and requires MSTest 4; running only the tests of a test plan needs MSTest 4.4 or later. MSTest 3 projects should stay on `Qase.MSTest.Reporter` 1.2.x; see [Upgrading to 2.0](docs/UPGRADE.md). Your test project requires specific settings in the `.csproj` file for the reporter to work.
 
 ### Required `.csproj` Settings
 
@@ -46,7 +46,7 @@ The Qase MSTest reporter is a Microsoft Testing Platform (MTP) v2 extension and 
   <ItemGroup>
     <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
-    <PackageReference Include="Qase.MSTest.Reporter" Version="2.2.0" />
+    <PackageReference Include="Qase.MSTest.Reporter" Version="2.3.0" />
   </ItemGroup>
 
   <ItemGroup>
