@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ships inside the Qase.Reqnroll.Reporter package. Kept out of the plugin assembly, which Reqnroll
+       scans for bindings, because its types only load when the test project uses this runner. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>$(DefineConstants);QASE_REQNROLL</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Qase.MSTest.Reporter/QasePlanFilterProvider.cs" Link="QasePlanFilterProvider.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The oldest MTP, so the hook also loads in MSTest 3 projects, where it only reports that selection needs MSTest 4.4. -->
+    <PackageReference Include="Microsoft.Testing.Platform" Version="1.0.0" PrivateAssets="all" />
+    <PackageReference Include="System.Reflection.DispatchProxy" Version="4.7.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Qase.Csharp.Commons/Qase.Csharp.Commons.csproj" />
+  </ItemGroup>
+
+</Project>

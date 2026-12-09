@@ -1,0 +1,41 @@
+<Project>
+  <!-- Runs only the scenarios of testops.plan.id by reusing each runner's own selection hook.
+       Set QaseReqnrollPlanFilter=false to turn it off. -->
+  <PropertyGroup>
+    <_QaseReqnrollPlanFilter Condition="'$(QaseReqnrollPlanFilter)' != 'false'">true</_QaseReqnrollPlanFilter>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(_QaseReqnrollPlanFilter)' == 'true' and '@(PackageReference->WithMetadataValue('Identity', 'Reqnroll.NUnit'))' != ''">
+    <AssemblyAttribute Include="Qase.Reqnroll.Reporter.NUnit.QasePlanFilterAttribute" />
+  </ItemGroup>
+
+  <!-- Only Microsoft.Testing.Platform projects pick this up; the hook itself checks for MSTest. -->
+  <ItemGroup Condition="'$(_QaseReqnrollPlanFilter)' == 'true' and '@(PackageReference->WithMetadataValue('Identity', 'Reqnroll.MsTest'))' != ''">
+    <TestingPlatformBuilderHook Include="0E3D6F7A-5C2B-4B8E-9A61-3F4C2D8B7E15">
+      <DisplayName>Qase.Reqnroll.Reporter.MSTest</DisplayName>
+      <TypeFullName>Qase.Reqnroll.Reporter.MSTest.TestingPlatformBuilderHook</TypeFullName>
+    </TestingPlatformBuilderHook>
+  </ItemGroup>
+
+  <!-- Reqnroll's xUnit adapters already set [assembly: TestFramework] in the hooks file they generate, and an
+       assembly takes only one, so that line is pointed at a Qase framework derived from Reqnroll's own. -->
+  <Target Name="QaseReqnrollUsePlanFilterFramework"
+          AfterTargets="GenerateReqnrollAssemblyHooks;GenerateReqnrollAssemblyHooksFileTask"
+          BeforeTargets="CoreCompile"
+          Condition="'$(_QaseReqnrollPlanFilter)' == 'true' and '$(GenerateReqnrollAssemblyHooksFile)' == 'true'">
+    <ItemGroup>
+      <_QaseReqnrollHooksFile Include="@(Compile)"
+                              Condition="'%(Extension)' == '.cs' and ($([System.String]::Copy('%(Filename)').StartsWith('xUnit.AssemblyHooks')) or $([System.String]::Copy('%(Filename)').StartsWith('xUnit3.AssemblyHooks')))" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_QaseReqnrollHooksPath>@(_QaseReqnrollHooksFile->'%(FullPath)')</_QaseReqnrollHooksPath>
+      <_QaseReqnrollHooksText Condition="'$(_QaseReqnrollHooksPath)' != '' and Exists('$(_QaseReqnrollHooksPath)')">$([System.IO.File]::ReadAllText('$(_QaseReqnrollHooksPath)'))</_QaseReqnrollHooksText>
+      <_QaseReqnrollHooksNewText>$(_QaseReqnrollHooksText.Replace('"Reqnroll.xUnit.ReqnrollPlugin.XunitTestFrameworkWithAssemblyFixture", "Reqnroll.xUnit.ReqnrollPlugin"', '"Qase.Reqnroll.Reporter.XUnit.QaseReqnrollTestFramework", "Qase.Reqnroll.Reporter.XUnit"').Replace('typeof(Reqnroll.xUnit3.ReqnrollPlugin.XUnit3TestFrameworkWithAssemblyFixture)', 'typeof(Qase.Reqnroll.Reporter.XUnit3.QaseReqnrollTestFramework)'))</_QaseReqnrollHooksNewText>
+    </PropertyGroup>
+    <WriteLinesToFile Condition="'$(_QaseReqnrollHooksText)' != '' and '$(_QaseReqnrollHooksNewText)' != '$(_QaseReqnrollHooksText)'"
+                      File="$(_QaseReqnrollHooksPath)"
+                      Lines="$([MSBuild]::Escape($(_QaseReqnrollHooksNewText)))"
+                      Overwrite="true"
+                      Encoding="UTF-8" />
+  </Target>
+</Project>

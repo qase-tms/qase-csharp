@@ -16,14 +16,40 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="build/Qase.Reqnroll.Reporter.targets" Pack="true" PackagePath="build/Qase.Reqnroll.Reporter.targets" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Reqnroll" Version="2.0.0" />
   </ItemGroup>
 
+  <!-- Needed by the MSTest plan filter assembly on .NET Framework. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Reflection.DispatchProxy" Version="4.7.1" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="../Qase.Csharp.Commons/Qase.Csharp.Commons.csproj" />
   </ItemGroup>
+
+  <!-- Test plan selection for each runner Reqnroll runs on. They ship in this package's lib folder
+       rather than as packages of their own; the build targets reference only the one the project uses. -->
+  <ItemGroup>
+    <ProjectReference Include="../Qase.Reqnroll.Reporter.NUnit/Qase.Reqnroll.Reporter.NUnit.csproj" PrivateAssets="all" />
+    <ProjectReference Include="../Qase.Reqnroll.Reporter.MSTest/Qase.Reqnroll.Reporter.MSTest.csproj" PrivateAssets="all" />
+    <ProjectReference Include="../Qase.Reqnroll.Reporter.XUnit/Qase.Reqnroll.Reporter.XUnit.csproj" PrivateAssets="all" />
+    <ProjectReference Include="../Qase.Reqnroll.Reporter.XUnit3/Qase.Reqnroll.Reporter.XUnit3.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);QaseIncludePlanFilterAssemblies</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+
+  <Target Name="QaseIncludePlanFilterAssemblies" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths)"
+                            Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference' and '%(Extension)' == '.dll' and $([System.String]::Copy('%(Filename)').StartsWith('Qase.Reqnroll.Reporter.'))" />
+    </ItemGroup>
+  </Target>
 
 </Project>

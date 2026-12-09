@@ -9,11 +9,15 @@ using NUnit.Framework.Internal;
 using Qase.Csharp.Commons.Attributes;
 using Qase.Csharp.Commons.Utils;
 
+#if QASE_REQNROLL
+namespace Qase.Reqnroll.Reporter.NUnit
+#else
 namespace Qase.NUnit.Reporter
+#endif
 {
     /// <summary>
     /// Removes tests that are not linked to a case of <c>testops.plan.id</c> before NUnit runs them.
-    /// The package adds it to the test assembly through build/Qase.NUnit.Reporter.props.
+    /// The package adds it to the test assembly through its build props or targets.
     /// </summary>
     [AttributeUsage(AttributeTargets.Assembly)]
     public sealed class QasePlanFilterAttribute : Attribute, IApplyToTest

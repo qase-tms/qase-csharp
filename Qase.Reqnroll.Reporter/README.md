@@ -13,7 +13,7 @@ dotnet add package Qase.Reqnroll.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.4.0" />
+<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.5.0" />
 ```
 
 The plugin is auto-discovered by Reqnroll. No additional configuration in `reqnroll.json` is needed.
@@ -107,6 +107,26 @@ All tag prefixes are case-insensitive.
 | BindingError | Invalid | A step definition binding is invalid |
 | StepDefinitionPending | Skipped | A step definition is marked as pending |
 | Skipped | Skipped | Scenario was skipped |
+
+## Running Only the Scenarios of a Test Plan
+
+With `testops.plan.id` set, only the scenarios tagged with a case of that plan (`@QaseId:N`) run; see
+[Running from a test plan](../Qase.Csharp.Commons/README.md#running-from-a-test-plan). Nothing needs to be
+added to the project: the package picks the mechanism of the runner it finds.
+
+| Runner | How scenarios outside the plan are dropped |
+|---|---|
+| `Reqnroll.NUnit` | An assembly attribute removes them before the run; needs NUnit 3.10 or later |
+| `Reqnroll.MsTest` | A Microsoft.Testing.Platform filter; needs MSTest 4.4 or later on the platform. On older MSTest every scenario runs and the reporter says so |
+| `Reqnroll.xUnit`, `Reqnroll.xunit.v3` | Reqnroll's xUnit test framework is replaced, in the assembly hooks file Reqnroll generates, by a Qase framework derived from it. C# projects only |
+
+To turn selection off, set the MSBuild property:
+
+```xml
+<PropertyGroup>
+  <QaseReqnrollPlanFilter>false</QaseReqnrollPlanFilter>
+</PropertyGroup>
+```
 
 ## Requirements
 

@@ -139,16 +139,15 @@ What each framework makes available:
 Setting `testops.plan.id` in `testops` mode does two things:
 
 - the test run is created from that test plan, so it is scoped to the plan's cases;
-- the NUnit, MSTest and xUnit reporters run only the tests linked to a case of the plan, through
-  `[QaseIds]` or a Reqnroll `@QaseId:N` tag. Tests without a Qase ID do not run. The Reqnroll
-  reporter still runs every scenario.
+- every reporter runs only the tests linked to a case of the plan, through `[QaseIds]` or a
+  Reqnroll `@QaseId:N` tag. Tests without a Qase ID do not run.
 
 | Reporter | Tests not in the plan |
 |---|---|
 | NUnit | Removed before the run, Test Explorer included; needs NUnit 3.10 or later. Set the MSBuild property `QaseNUnitPlanFilter` to `false` to turn selection off |
 | MSTest | Not run; needs MSTest 4.4 or later. Older versions run every test and the reporter says so. Test Explorer requests are not filtered |
 | xUnit v2, xUnit v3 | Not run; the package registers its own xUnit test framework. A project that already has an `[assembly: TestFramework]` sets the MSBuild property `QaseXUnitPlanFilter` to `false`, see the reporter's README. xUnit v3 needs MSBuild 17.7 (.NET SDK 8) or later for the automatic registration |
-| Reqnroll | Run as usual |
+| Reqnroll | Not run, through the mechanism of the runner underneath: NUnit, MSTest 4.4+ on Microsoft.Testing.Platform, xUnit v2 or xUnit v3 (C# projects). For xUnit, Reqnroll's own test framework is replaced by a Qase framework derived from it, so `BeforeTestRun`/`AfterTestRun` hooks keep working. Set the MSBuild property `QaseReqnrollPlanFilter` to `false` to turn selection off |
 
 Selection is combined with your own `--filter`: a test runs only when it matches both. When the
 plan cannot be read (for example, the token is wrong) or has no cases, every test runs and the

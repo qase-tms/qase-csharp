@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ships inside the Qase.Reqnroll.Reporter package. Kept out of the plugin assembly, which Reqnroll
+       scans for bindings, because its types only load when the test project uses this runner. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>$(DefineConstants);QASE_REQNROLL</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The oldest supported Reqnroll.xUnit; its framework classes are unchanged through 3.x. -->
+    <PackageReference Include="Reqnroll.xUnit" Version="2.0.0" PrivateAssets="all" ExcludeAssets="build;buildTransitive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Qase.Csharp.Commons/Qase.Csharp.Commons.csproj" />
+  </ItemGroup>
+
+</Project>

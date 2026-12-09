@@ -13,7 +13,7 @@ dotnet add package Qase.MSTest.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.MSTest.Reporter" Version="2.4.0" />
+<PackageReference Include="Qase.MSTest.Reporter" Version="2.5.0" />
 ```
 
 ## Features
@@ -46,7 +46,7 @@ The Qase MSTest reporter is a Microsoft Testing Platform (MTP) v2 extension and 
   <ItemGroup>
     <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
-    <PackageReference Include="Qase.MSTest.Reporter" Version="2.4.0" />
+    <PackageReference Include="Qase.MSTest.Reporter" Version="2.5.0" />
   </ItemGroup>
 
   <ItemGroup>
