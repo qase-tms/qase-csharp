@@ -1,0 +1,105 @@
+Qase.MSTest.Reporter/README.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 16,49
+Qase.XUnit.V3.Reporter/README.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 16,48
+Qase.XUnit.V3.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 32,119
+Qase.XUnit.V3.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_6cf01ded7306a2 249-270
+Qase.XUnit.V3.Reporter.Tests/OutputAndArtifactsTests.cs
+  s_9acf6d2f8bca91::t_a20d669bd52c07 1-87
+Qase.XUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 16
+Qase.Csharp.Commons.Tests/ConfigFactoryTests.cs
+  s_9acf6d2f8bca91::t_d70cc200403964 1410-1440
+  s_9acf6d2f8bca91::t_8e8f1673393553 1441
+Qase.XUnit.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_6cf01ded7306a2 248-258
+Qase.NUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 31
+Qase.Csharp.Commons/reporters/CoreReporterFactory.cs
+  s_9acf6d2f8bca91::t_1828e4a0094fd4 95-99
+Directory.Build.props
+  s_9acf6d2f8bca91::t_6ffb517f239d77 4
+Qase.NUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 16
+Qase.XUnit.V3.Reporter/QaseXUnitV3Extension.cs
+  s_9acf6d2f8bca91::t_6229d13791b3ae 2-3,92,108-110,112-132
+  s_9acf6d2f8bca91::t_f52aeabbcc23ea 82-91,111,135
+  s_9acf6d2f8bca91::t_15687a126e9ba3 133-134,136
+Qase.NUnit.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_6cf01ded7306a2 260-280
+Qase.Reqnroll.Reporter.Tests/OutputCaptureTests.cs
+  s_9acf6d2f8bca91::t_c9fc6e2744234d 1-70
+Qase.Csharp.Commons/config/ConfigFactory.cs
+  s_9acf6d2f8bca91::t_4e8a1f9d08b6d7 125-126,459-469
+  s_9acf6d2f8bca91::t_e1e527e891b59d 470
+Qase.Csharp.Commons/config/QaseConfig.cs
+  s_9acf6d2f8bca91::t_4e8a1f9d08b6d7 36-46
+Qase.XUnit.Reporter/QaseMessageSink.cs
+  s_9acf6d2f8bca91::t_81ff60e1c936eb 153-158
+Qase.MSTest.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 31
+Qase.Reqnroll.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_62e0c301ae29a4 204,206-209
+  s_9acf6d2f8bca91::t_6cf01ded7306a2 191-203,205,210-219
+Qase.Csharp.Commons/Utils/TestResultBuilder.cs
+  s_9acf6d2f8bca91::t_4e8a1f9d08b6d7 180-187,211-221
+  s_9acf6d2f8bca91::t_13025671f4ea4f 222-223
+Qase.Csharp.Commons/models/domain/RawTestData.cs
+  s_9acf6d2f8bca91::t_4e8a1f9d08b6d7 47-51
+Qase.MSTest.Reporter/docs/UPGRADE.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 25
+Qase.MSTest.Reporter.Tests/OutputAndArtifactsTests.cs
+  s_9acf6d2f8bca91::t_a20d669bd52c07 1-87
+Qase.NUnit.Reporter.Tests/OutputCaptureTests.cs
+  s_9acf6d2f8bca91::t_80cebd6deeb7e9 1-121
+Qase.Csharp.Commons.Tests/TestResultBuilderTests.cs
+  s_9acf6d2f8bca91::t_702212760c5f48 259-308
+Qase.Csharp.Commons.Tests/NativeAttachmentReaderTests.cs
+  s_9acf6d2f8bca91::t_702212760c5f48 1-46
+Qase.Reqnroll.Reporter/QaseReqnrollBindings.cs
+  s_9acf6d2f8bca91::t_c9fc6e2744234d 141-144,152-153,157,174,178
+  s_9acf6d2f8bca91::t_566f1413b37ccf 6,33-34,38-41,118,145-151,154-156,158-173,175-177,179-196,293-301
+  s_9acf6d2f8bca91::t_11b62ab590eead 302
+Qase.MSTest.Reporter/QaseMSTestExtension.cs
+  s_9acf6d2f8bca91::t_6229d13791b3ae 2,91,107-109,111-131
+  s_9acf6d2f8bca91::t_f52aeabbcc23ea 81-90,110,134
+  s_9acf6d2f8bca91::t_52741f8a731cc0 132-133,135
+Qase.XUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 31
+Qase.Csharp.Commons/Utils/NativeAttachmentReader.cs
+  s_9acf6d2f8bca91::t_9a02a78df38cc2 1-53
+Qase.NUnit.Reporter/QaseNUnitEventListener.cs
+  s_9acf6d2f8bca91::t_02fb3921cb8f08 29-30,166-169,356-368,389-420
+  s_9acf6d2f8bca91::t_5a856338dbc8f7 421
+Qase.MSTest.Reporter/docs/ATTACHMENTS.md
+  s_9acf6d2f8bca91::t_6cf01ded7306a2 260-281
+Qase.Reqnroll.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 31
+Qase.Reqnroll.Reporter/README.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 16
+Qase.XUnit.Reporter.Tests/EventHandlingTests.cs
+  s_9acf6d2f8bca91::t_6077e55a9c407c 329-373
+Qase.Csharp.Commons/README.md
+  s_9acf6d2f8bca91::t_6cf01ded7306a2 126
+  s_9acf6d2f8bca91::t_79fe98ac91a9e9 36-37,108-125,127-136,176-177
+changelog.md
+  s_9acf6d2f8bca91::t_6ffb517f239d77 3-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "13dc2cc6ee5940439b4890d317c030305855db71",
+  "prompts": {},
+  "sessions": {
+    "s_9acf6d2f8bca91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5edca448-4289-4e3b-803a-0d47f1398495",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
