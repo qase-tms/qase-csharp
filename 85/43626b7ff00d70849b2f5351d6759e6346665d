@@ -1,0 +1,19 @@
+Qase.XUnit.Reporter/Qase.XUnit.Reporter.csproj
+  s_9acf6d2f8bca91::t_f4bb975e69f118 11-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8543626b7ff00d70849b2f5351d6759e6346665d",
+  "prompts": {},
+  "sessions": {
+    "s_9acf6d2f8bca91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5edca448-4289-4e3b-803a-0d47f1398495",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
