@@ -8,6 +8,9 @@
     <IsPackable>true</IsPackable>
     <Description>xUnit Integration with Qase TMS</Description>
     <Nullable>enable</Nullable>
+    <!-- xunit.core's build props mark every referencing project as a test project, so
+         `dotnet test` on the solution tries to run this library and aborts the run. -->
+    <IsTestProject>false</IsTestProject>
   </PropertyGroup>
 
   <ItemGroup>
