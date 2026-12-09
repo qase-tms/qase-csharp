@@ -33,6 +33,8 @@ All configuration options are listed in the table below:
 | Environment                                                                                                                | `environment`              | `QASE_ENVIRONMENT`              | undefined                               | No       | Any string                 |
 | Root suite                                                                                                                 | `rootSuite`                | `QASE_ROOT_SUITE`               | undefined                               | No       | Any string                 |
 | Enable debug logs                                                                                                          | `debug`                    | `QASE_DEBUG`                    | `False`                                 | No       | `True`, `False`            |
+| Attach the test's stdout and stderr to its result (uploaded unmasked, see [Test output and framework attachments](#test-output-and-framework-attachments)) | `captureLogs`              | `QASE_CAPTURE_LOGS`             | `False`                                 | No       | `True`, `False`            |
+| Upload files attached through the framework's own API (see [Test output and framework attachments](#test-output-and-framework-attachments)) | `nativeAttachments`        | `QASE_NATIVE_ATTACHMENTS`       | `False`                                 | No       | `True`, `False`            |
 | **Logging configuration**                                                                                                   |                            |                                 |                                         |          |                            |
 | Enable console output                                                                                                       | `logging.console`          | `QASE_LOGGING_CONSOLE`          | `True`                                  | No       | `True`, `False`            |
 | Enable file output                                                                                                          | `logging.file`             | `QASE_LOGGING_FILE`             | `False` (True when debug=true)          | No       | `True`, `False`            |
@@ -103,6 +105,35 @@ are still uploading. Complete the run once all processes have finished, for exam
 In report mode, every process clears `results/` and `attachments/` in the report folder when it
 starts, so give each process its own `report.connection.local.path`.
 
+### Test output and framework attachments
+
+Both options are off by default; with both off, results are the same as before.
+
+With `captureLogs` (`QASE_CAPTURE_LOGS=true`), what a test wrote is attached to its result as
+`stdout.log` and `stderr.log`. A test that wrote nothing gets no attachment.
+
+With `nativeAttachments` (`QASE_NATIVE_ATTACHMENTS=true`), files a test attaches through its
+framework's own API are uploaded as attachments of its result, next to the ones added with
+`Qase.Attach(...)`. The reporter reads each file when the test finishes, so files the framework
+deletes at the end of the run are still uploaded.
+
+What each framework makes available:
+
+| Reporter  | `captureLogs`: `stdout.log`                                  | `captureLogs`: `stderr.log` | `nativeAttachments`                                          |
+|-----------|--------------------------------------------------------------|-----------------------------|--------------------------------------------------------------|
+| NUnit     | `Console.Out`, `TestContext.Out`                             | `Console.Error`             | `TestContext.AddTestAttachment`                              |
+| MSTest    | `Console.Out`, `TestContext.WriteLine`                       | `Console.Error`             | `TestContext.AddResultFile`                                  |
+| xUnit v3  | `ITestOutputHelper`; with `[assembly: CaptureConsole]` also `Console.Out` and `Console.Error` | — | `TestContext.Current.AddAttachment`                          |
+| xUnit v2  | `ITestOutputHelper` (xUnit v2 does not capture `Console`)    | —                           | — (xUnit v2 has no attachment API)                           |
+| Reqnroll  | `IReqnrollOutputHelper.WriteLine`                            | —                           | `IReqnrollOutputHelper.AddAttachment`                        |
+
+> [!WARNING]
+> Captured output is uploaded to Qase as is; it is not masked. If your tests or the application
+> under test print secrets such as API tokens, passwords, session cookies or personal data, they end
+> up in Qase attachments, visible to everyone with access to the project. Keep secrets out of console
+> output, or leave `captureLogs` off. The reporter logs a reminder when `captureLogs` is on in
+> `testops` mode.
+
 ### Running from a test plan
 
 Setting `testops.plan.id` creates the test run from an existing test plan, so the
@@ -142,6 +173,8 @@ run over partial data looks trustworthy and is not.
   "fallback": "report",
   "debug": false,
   "environment": "local",
+  "captureLogs": false,
+  "nativeAttachments": false,
   "logging": {
     "console": true,
     "file": false

@@ -177,6 +177,14 @@ namespace Qase.Csharp.Commons.Utils
 
             result.Attachments = ContextManager.GetAttachments(contextDisplayName);
 
+            if (raw.NativeAttachments != null)
+            {
+                result.Attachments.AddRange(raw.NativeAttachments);
+            }
+
+            AddLogAttachment(result, "stdout.log", raw.StandardOutput);
+            AddLogAttachment(result, "stderr.log", raw.StandardError);
+
             // Merge pre-collected steps (e.g. Reqnroll BDD steps)
             if (raw.PreCollectedSteps != null && raw.PreCollectedSteps.Count > 0)
             {
@@ -198,6 +206,19 @@ namespace Qase.Csharp.Commons.Utils
             }
 
             return result;
+        }
+
+        private static void AddLogAttachment(TestResult result, string fileName, string? content)
+        {
+            if (string.IsNullOrWhiteSpace(content))
+                return;
+
+            result.Attachments.Add(new Attachment
+            {
+                FileName = fileName,
+                MimeType = "text/plain",
+                Content = content
+            });
         }
 
         // Only a framework-generated name ("Method (1,2)", "Ns.Class.Method(a: 1)") renders the

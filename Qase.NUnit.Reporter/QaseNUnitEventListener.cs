@@ -26,6 +26,8 @@ namespace Qase.NUnit.Reporter
         private static ICoreReporter? _reporter;
         private static ITestResultBuilder _builder = new TestResultBuilder();
         private static readonly ConcurrentDictionary<string, RawTestData> _rawTestData = new();
+        // NUnit keeps stdout in the test-case <output>, but sends stderr only as separate test-output events.
+        private static readonly ConcurrentDictionary<string, StringBuilder> _standardError = new();
 
         private static string LogFilePath
         {
@@ -160,6 +162,10 @@ namespace Qase.NUnit.Reporter
 
                     case "test-case":
                         HandleTestCase(rootElement);
+                        break;
+
+                    case "test-output":
+                        HandleTestOutput(rootElement);
                         break;
                 }
             }
@@ -347,6 +353,19 @@ namespace Qase.NUnit.Reporter
                 raw.ErrorMessage = reasonNode?.SelectSingleNode("message")?.InnerText ?? "";
             }
 
+            _standardError.TryRemove(id, out var standardError);
+            var config = CoreReporterFactory.GetConfig();
+            if (config.CaptureLogs)
+            {
+                raw.StandardOutput = element.SelectSingleNode("output")?.InnerText;
+                raw.StandardError = standardError?.ToString();
+            }
+
+            if (config.NativeAttachments)
+            {
+                raw.NativeAttachments = ReadAttachments(element);
+            }
+
             var testResult = _builder.Build(raw);
 
             WriteToFile($"[Qase] Final status: {testResult.Execution?.Status}");
@@ -365,6 +384,39 @@ namespace Qase.NUnit.Reporter
             }
 
             _rawTestData.TryRemove(id, out _);
+        }
+
+        private static void HandleTestOutput(XmlElement element)
+        {
+            if (element.GetAttribute("stream") != "Error" || !CoreReporterFactory.GetConfig().CaptureLogs)
+                return;
+
+            var testId = element.GetAttribute("testid");
+            if (string.IsNullOrEmpty(testId))
+                return;
+
+            var builder = _standardError.GetOrAdd(testId, _ => new StringBuilder());
+            lock (builder)
+            {
+                builder.Append(element.InnerText);
+            }
+        }
+
+        internal static List<Attachment>? ReadAttachments(XmlElement testCase)
+        {
+            var nodes = testCase.SelectNodes("attachments/attachment/filePath");
+            if (nodes == null || nodes.Count == 0)
+                return null;
+
+            var attachments = new List<Attachment>();
+            foreach (XmlNode node in nodes)
+            {
+                var attachment = NativeAttachmentReader.Read(node.InnerText.Trim());
+                if (attachment != null)
+                    attachments.Add(attachment);
+            }
+
+            return attachments;
         }
 
         private static TestResultStatus MapResultStatus(string result)

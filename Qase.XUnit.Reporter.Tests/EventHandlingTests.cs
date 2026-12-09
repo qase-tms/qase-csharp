@@ -326,6 +326,51 @@ namespace Qase.XUnit.Reporter.Tests
             QaseMessageSink.ResolveDisplayName(testCase.Object).Should().Be("User can sign in");
         }
 
+        [Theory]
+        [InlineData("true", "helper line\n")]
+        [InlineData("false", null)]
+        public void OnTestFinished_PassesTestOutputOnlyWithCaptureLogs(string captureLogs, string? expected)
+        {
+            Environment.SetEnvironmentVariable("QASE_CAPTURE_LOGS", captureLogs);
+            ResetFactory();
+            try
+            {
+                RawTestData? captured = null;
+                _mockBuilder.Setup(b => b.Build(It.IsAny<RawTestData>()))
+                    .Callback<RawTestData>(raw => captured = raw)
+                    .Returns(new TestResult { Execution = new TestResultExecution { Status = TestResultStatus.Passed } });
+
+                var mockTest = new Mock<ITest>();
+                mockTest.Setup(x => x.TestCase).Returns(CreateMockTestCase("TestMethod", "TestClass").Object);
+
+                var starting = new Mock<ITestStarting>();
+                starting.Setup(x => x.Test).Returns(mockTest.Object);
+                _sinkType.GetMethod("OnTestStarting", BindingFlags.NonPublic | BindingFlags.Instance)!
+                    .Invoke(_sink, new object[] { new MessageHandlerArgs<ITestStarting>(starting.Object) });
+
+                var finished = new Mock<ITestFinished>();
+                finished.Setup(x => x.Test).Returns(mockTest.Object);
+                finished.Setup(x => x.Output).Returns("helper line\n");
+                _sinkType.GetMethod("OnTestFinished", BindingFlags.NonPublic | BindingFlags.Instance)!
+                    .Invoke(_sink, new object[] { new MessageHandlerArgs<ITestFinished>(finished.Object) });
+
+                captured.Should().NotBeNull();
+                captured!.StandardOutput.Should().Be(expected);
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("QASE_CAPTURE_LOGS", null);
+                ResetFactory();
+            }
+        }
+
+        private static void ResetFactory()
+        {
+            typeof(CoreReporterFactory)
+                .GetMethod("Reset", BindingFlags.NonPublic | BindingFlags.Static)!
+                .Invoke(null, null);
+        }
+
         private Mock<ITestCase> CreateMockTestCase(string methodName, string className, params Attribute[] methodAttributes)
         {
             var mockTestCase = new Mock<ITestCase>();

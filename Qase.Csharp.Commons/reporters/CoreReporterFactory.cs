@@ -92,6 +92,11 @@ namespace Qase.Csharp.Commons.Reporters
                         var logger = _serviceProvider.GetRequiredService<ILogger<CoreReporter>>();
                         logger.LogDebug("Config: {@Config}", config);
 
+                        if (config.CaptureLogs && (config.Mode == Mode.TestOps || config.Fallback == Mode.TestOps))
+                        {
+                            logger.LogWarning("captureLogs is on: test stdout and stderr are uploaded to Qase unmasked. Keep secrets out of console output.");
+                        }
+
                         _instance = _serviceProvider.GetRequiredService<ICoreReporter>();
                     }
                 }

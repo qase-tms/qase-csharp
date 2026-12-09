@@ -122,6 +122,8 @@ namespace Qase.Csharp.Commons.Config
             qaseConfig.Environment = GetEnv("QASE_ENVIRONMENT", qaseConfig.Environment);
             qaseConfig.RootSuite = GetEnv("QASE_ROOT_SUITE", qaseConfig.RootSuite);
             qaseConfig.Debug = GetBooleanEnv("QASE_DEBUG", qaseConfig.Debug);
+            qaseConfig.CaptureLogs = GetBooleanEnv("QASE_CAPTURE_LOGS", qaseConfig.CaptureLogs);
+            qaseConfig.NativeAttachments = GetBooleanEnv("QASE_NATIVE_ATTACHMENTS", qaseConfig.NativeAttachments);
 
             // TestOps settings
             qaseConfig.TestOps.Project = GetEnv("QASE_TESTOPS_PROJECT", qaseConfig.TestOps.Project);
@@ -452,6 +454,18 @@ namespace Qase.Csharp.Commons.Config
             if (json.TryGetPropertyIgnoreCase("debug", out var debugElement) && debugElement.ValueKind == JsonValueKind.True)
             {
                 qaseConfig.Debug = true;
+            }
+
+            if (json.TryGetPropertyIgnoreCase("captureLogs", out var captureLogsElement) &&
+                (captureLogsElement.ValueKind == JsonValueKind.True || captureLogsElement.ValueKind == JsonValueKind.False))
+            {
+                qaseConfig.CaptureLogs = captureLogsElement.ValueKind == JsonValueKind.True;
+            }
+
+            if (json.TryGetPropertyIgnoreCase("nativeAttachments", out var nativeAttachmentsElement) &&
+                (nativeAttachmentsElement.ValueKind == JsonValueKind.True || nativeAttachmentsElement.ValueKind == JsonValueKind.False))
+            {
+                qaseConfig.NativeAttachments = nativeAttachmentsElement.ValueKind == JsonValueKind.True;
             }
 
             if (json.TryGetPropertyIgnoreCase("statusMapping", out var statusMappingElement) && statusMappingElement.ValueKind == JsonValueKind.Object)

@@ -44,5 +44,10 @@ namespace Qase.Csharp.Commons.Models.Domain
 
         // ContextManager display name base override
         public string? ContextDisplayNameBase { get; set; }
+
+        // Filled by reporters only when the matching option (captureLogs, nativeAttachments) is on
+        public string? StandardOutput { get; set; }
+        public string? StandardError { get; set; }
+        public List<Attachment>? NativeAttachments { get; set; }
     }
 }

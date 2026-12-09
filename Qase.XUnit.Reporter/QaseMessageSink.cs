@@ -150,6 +150,12 @@ namespace Qase.Xunit.Reporter
 
             try
             {
+                // xUnit v2 does not capture Console; Output holds what the test wrote to ITestOutputHelper.
+                if (CoreReporterFactory.GetConfig().CaptureLogs)
+                {
+                    raw.StandardOutput = args.Message.Output;
+                }
+
                 var testResult = _builder.Build(raw);
 
                 if (!testResult.Ignore)

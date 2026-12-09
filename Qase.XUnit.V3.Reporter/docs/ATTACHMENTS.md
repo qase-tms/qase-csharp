@@ -246,3 +246,25 @@ The Qase API accepts any file type, but commonly used formats include:
 - **Code**: CS, XML, JSON, YAML
 
 Remember that each file must be under 32MB in size. For larger files, consider compressing them or splitting the data into multiple files.
+
+## Framework Attachments and Console Output
+
+Two options, both off by default, send what xUnit v3 itself collects for a test:
+
+- `nativeAttachments` (`QASE_NATIVE_ATTACHMENTS=true`) uploads attachments added with
+  `TestContext.Current.AddAttachment` (text or bytes) as attachments of the result.
+- `captureLogs` (`QASE_CAPTURE_LOGS=true`) attaches what the test wrote to `ITestOutputHelper` as
+  `stdout.log`. xUnit captures `Console` only with `[assembly: CaptureConsole]`; then `Console.Out`
+  and `Console.Error` land in `stdout.log` too. xUnit v3 reports no separate error stream, so there
+  is no `stderr.log`.
+
+```csharp
+[Fact]
+public void ExportReport()
+{
+    _output.WriteLine("Exporting...");                                  // stdout.log with captureLogs
+    TestContext.Current.AddAttachment("export", Exporter.ExportText());  // uploaded with nativeAttachments
+}
+```
+
+See [Test output and framework attachments](../../Qase.Csharp.Commons/README.md#test-output-and-framework-attachments) for both options. Captured output is uploaded unmasked, so keep secrets out of it.

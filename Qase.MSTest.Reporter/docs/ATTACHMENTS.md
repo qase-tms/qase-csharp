@@ -257,3 +257,25 @@ The Qase API accepts any file type, but commonly used formats include:
 - **Code**: CS, XML, JSON, YAML
 
 Remember that each file must be under 32MB in size. For larger files, consider compressing them or splitting the data into multiple files.
+
+## Framework Attachments and Console Output
+
+Two options, both off by default, send what MSTest itself collects for a test:
+
+- `nativeAttachments` (`QASE_NATIVE_ATTACHMENTS=true`) uploads files added with
+  `TestContext.AddResultFile` as attachments of the result. MSTest deletes its copies when the run
+  ends, so the reporter reads each file as soon as the test finishes.
+- `captureLogs` (`QASE_CAPTURE_LOGS=true`) attaches what the test wrote to `Console.Out` and
+  `TestContext.WriteLine` as `stdout.log`, and what it wrote to `Console.Error` as `stderr.log`.
+
+```csharp
+[TestMethod]
+public void ExportReport()
+{
+    Console.WriteLine("Exporting...");      // stdout.log with captureLogs
+    var path = Exporter.Export();
+    TestContext.AddResultFile(path);         // uploaded with nativeAttachments
+}
+```
+
+See [Test output and framework attachments](../../Qase.Csharp.Commons/README.md#test-output-and-framework-attachments) for both options. Captured output is uploaded unmasked, so keep secrets out of it.
