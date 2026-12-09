@@ -82,5 +82,28 @@ namespace Qase.Csharp.Commons.Tests
 
             ids.Should().Equal(12L, 13L, 14L);
         }
+
+        [Fact]
+        public void GetLinkedCaseIds_ReadsQaseIdsAndCategoryTagsOfMethodAndClass()
+        {
+            var method = typeof(LinkedSample).GetMethod(nameof(LinkedSample.Scenario))!;
+
+            TestPlanSelection.GetLinkedCaseIds(method).Should().BeEquivalentTo(new[] { 1L, 2L, 3L });
+        }
+
+        [AttributeUsage(AttributeTargets.All, AllowMultiple = true)]
+        private sealed class CategorySampleAttribute : Attribute
+        {
+            public CategorySampleAttribute(string name, string value) { }
+        }
+
+        [CategorySample("Category", "QaseId:3")]
+        private sealed class LinkedSample
+        {
+            [Qase.Csharp.Commons.Attributes.QaseIds(1)]
+            [CategorySample("Category", "QaseId:2")]
+            [CategorySample("Category", "smoke")]
+            public void Scenario() { }
+        }
     }
 }

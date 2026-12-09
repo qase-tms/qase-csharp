@@ -1,5 +1,9 @@
 # Changelog
 
+## qase-csharp 2.4.0
+
+- **Behavior change:** with `testops.plan.id` set in `testops` mode, the xUnit v2 and xUnit v3 reporters run only the tests linked to a case of that plan through `[QaseIds]` or a Reqnroll `QaseId:N` trait, as NUnit and MSTest do since 2.3.0. Tests without a Qase ID no longer run in such a run. The packages add `[assembly: TestFramework]` with their `QaseTestFramework`, the default xUnit framework plus the plan filter, to test projects. A project that already sets its own test framework fails to build with `CS0579`; set the MSBuild property `QaseXUnitPlanFilter=false`, or derive that framework from `QaseTestFramework` to keep plan selection. xUnit v3 needs MSBuild 17.7 or later for the automatic registration
+
 ## qase-csharp 2.3.0
 
 - **Behavior change:** with `testops.plan.id` set in `testops` mode, the NUnit and MSTest reporters run only the tests linked to a case of that plan through `[QaseIds]` or a Reqnroll `@QaseId:N` tag, as the Java and Python reporters do. Tests without a Qase ID no longer run in such a run. Before, the plan only scoped the created run and every test ran. If the plan cannot be read or is empty, every test runs. NUnit selection needs NUnit 3.10 or later and can be turned off with the MSBuild property `QaseNUnitPlanFilter=false`; MSTest selection needs MSTest 4.4 or later, the first release whose test platform lets an extension filter tests, and older MSTest versions run every test as before. The xUnit and Reqnroll reporters do not select tests yet

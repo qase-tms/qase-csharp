@@ -13,7 +13,7 @@ dotnet add package Qase.XUnit.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.XUnit.Reporter" Version="2.3.0" />
+<PackageReference Include="Qase.XUnit.Reporter" Version="2.4.0" />
 ```
 
 ## Features
@@ -93,6 +93,33 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 | Failed | Failed | Test assertion failed (Assert.Equal, Assert.True, etc.) |
 | Failed | Invalid | Test threw an exception that is not an assertion (for example `NullReferenceException`) |
 | Skipped | Skipped | Test was skipped via `[Fact(Skip = "reason")]` or conditional skip |
+
+## Running Only the Tests of a Test Plan
+
+With `testops.plan.id` set, only the tests linked to a case of that plan run; see
+[Running from a test plan](../Qase.Csharp.Commons/README.md#running-from-a-test-plan). The package does
+this by adding `[assembly: TestFramework]` with its `QaseTestFramework`, the default xUnit framework plus
+the plan filter, to your test project.
+
+A project can have only one test framework. If yours already sets one, the build fails with
+`CS0579: Duplicate 'Xunit.TestFramework' attribute`. Turn the automatic registration off:
+
+```xml
+<PropertyGroup>
+  <QaseXUnitPlanFilter>false</QaseXUnitPlanFilter>
+</PropertyGroup>
+```
+
+To keep plan selection, derive your framework from `QaseTestFramework`:
+
+```csharp
+[assembly: TestFramework("MyTests.MyTestFramework", "MyTests")]
+
+public class MyTestFramework : Qase.XUnit.Reporter.QaseTestFramework
+{
+    public MyTestFramework(IMessageSink messageSink) : base(messageSink) { }
+}
+```
 
 ## Requirements
 

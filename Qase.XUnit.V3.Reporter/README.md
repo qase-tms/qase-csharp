@@ -13,7 +13,7 @@ dotnet add package Qase.XUnit.V3.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.3.0" />
+<PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.4.0" />
 ```
 
 ## Features
@@ -45,7 +45,7 @@ The Qase xUnit v3 reporter uses Microsoft Testing Platform (MTP) v2. Your test p
   <ItemGroup>
     <PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1" />
-    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.3.0" />
+    <PackageReference Include="Qase.XUnit.V3.Reporter" Version="2.4.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -139,6 +139,33 @@ View your results at: `https://app.qase.io/run/PROJECT_CODE`
 | SkippedTestNodeStateProperty | Skipped | Test was skipped via Skip parameter or Assert.Skip() |
 | TimeoutTestNodeStateProperty | Failed | Test exceeded its timeout |
 | CancelledTestNodeStateProperty | Skipped | Test run was cancelled before the test finished |
+
+## Running Only the Tests of a Test Plan
+
+With `testops.plan.id` set, only the tests linked to a case of that plan run; see
+[Running from a test plan](../Qase.Csharp.Commons/README.md#running-from-a-test-plan). The package does
+this by adding `[assembly: TestFramework]` with its `QaseTestFramework`, the default xUnit framework plus
+the plan filter, to your test project. This needs MSBuild 17.7 (.NET SDK 8) or later; with an older
+MSBuild, add `[assembly: TestFramework(typeof(Qase.XUnit.V3.Reporter.QaseTestFramework))]` yourself.
+
+A project can have only one test framework. If yours already sets one, the build fails with
+`CS0579: Duplicate 'Xunit.TestFramework' attribute`. Turn the automatic registration off:
+
+```xml
+<PropertyGroup>
+  <QaseXUnitPlanFilter>false</QaseXUnitPlanFilter>
+</PropertyGroup>
+```
+
+To keep plan selection, derive your framework from `QaseTestFramework`:
+
+```csharp
+[assembly: TestFramework(typeof(MyTests.MyTestFramework))]
+
+public class MyTestFramework : Qase.XUnit.V3.Reporter.QaseTestFramework
+{
+}
+```
 
 ## Requirements
 

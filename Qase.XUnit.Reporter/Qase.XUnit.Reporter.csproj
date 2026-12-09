@@ -19,11 +19,13 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="build/Qase.XUnit.Reporter.props" Pack="true" PackagePath="build/Qase.XUnit.Reporter.props" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="xunit.core" Version="2.6.6" />
     <PackageReference Include="xunit.extensibility.core" Version="2.6.6" />
+    <PackageReference Include="xunit.extensibility.execution" Version="2.6.6" />
     <PackageReference Include="xunit.runner.utility" Version="2.6.6" />
   </ItemGroup>
 
