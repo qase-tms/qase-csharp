@@ -22,7 +22,7 @@ The other Qase reporters (NUnit, xUnit, xUnit v3, Reqnroll) have no changes in 2
 ```xml
 <PackageReference Include="MSTest.TestFramework" Version="4.5.2" />
 <PackageReference Include="MSTest.TestAdapter" Version="4.5.2" />
-<PackageReference Include="Qase.MSTest.Reporter" Version="2.3.0" />
+<PackageReference Include="Qase.MSTest.Reporter" Version="2.4.0" />
 ```
 
 MSTest 4 has breaking changes of its own; see Microsoft's [MSTest v3 to v4 migration guide](https://learn.microsoft.com/dotnet/core/testing/unit-testing-mstest-migration-v3-v4).

@@ -3,7 +3,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
+using Qase.Csharp.Commons.Attributes;
 using Qase.Csharp.Commons.Config;
 using Qase.Csharp.Commons.Reporters;
 
@@ -69,6 +71,30 @@ namespace Qase.Csharp.Commons.Utils
                         yield return id;
                 }
             }
+        }
+
+        /// <summary>
+        /// Qase IDs of a test method: <c>[QaseIds]</c>, plus <c>QaseId:N</c> values of any category or trait
+        /// attribute on the method or its class, which is where Reqnroll puts scenario tags.
+        /// </summary>
+        public static IEnumerable<long> GetLinkedCaseIds(MethodInfo method)
+        {
+            var ids = method.GetCustomAttribute<QaseIdsAttribute>()?.Ids ?? Enumerable.Empty<long>();
+            var tags = method.GetCustomAttributesData()
+                .Concat(method.DeclaringType?.GetCustomAttributesData() ?? Enumerable.Empty<CustomAttributeData>())
+                .SelectMany(a => a.ConstructorArguments)
+                .SelectMany(ExpandStrings);
+            return ids.Concat(ParseTagIds(tags));
+        }
+
+        private static IEnumerable<string> ExpandStrings(CustomAttributeTypedArgument argument)
+        {
+            if (argument.Value is string value)
+                yield return value;
+            else if (argument.Value is IEnumerable<CustomAttributeTypedArgument> items)
+                foreach (var item in items)
+                    if (item.Value is string itemValue)
+                        yield return itemValue;
         }
 
         internal static void Reset()

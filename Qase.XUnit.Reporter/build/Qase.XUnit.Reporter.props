@@ -1,0 +1,10 @@
+<Project>
+  <!-- Runs only the tests of testops.plan.id. A project with its own [assembly: TestFramework] sets
+       QaseXUnitPlanFilter=false and may derive its framework from QaseTestFramework. -->
+  <ItemGroup Condition="'$(QaseXUnitPlanFilter)' != 'false' and '$(IsTestProject)' == 'true'">
+    <AssemblyAttribute Include="Xunit.TestFrameworkAttribute">
+      <_Parameter1>Qase.XUnit.Reporter.QaseTestFramework</_Parameter1>
+      <_Parameter2>qase.xunit.reporters</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+</Project>

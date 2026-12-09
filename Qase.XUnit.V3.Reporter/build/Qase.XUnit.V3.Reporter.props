@@ -6,4 +6,13 @@
       <TypeFullName>Qase.XUnit.V3.Reporter.TestingPlatformBuilderHook</TypeFullName>
     </TestingPlatformBuilderHook>
   </ItemGroup>
+  <!-- Runs only the tests of testops.plan.id. A project with its own [assembly: TestFramework] sets
+       QaseXUnitPlanFilter=false and may derive its framework from QaseTestFramework. Typed attribute
+       arguments need MSBuild 17.7; xunit.v3 marks test projects with TestProject, not IsTestProject. -->
+  <ItemGroup Condition="'$(QaseXUnitPlanFilter)' != 'false' and '$(TestProject)' == 'true' and $([MSBuild]::VersionGreaterThanOrEquals('$(MSBuildVersion)', '17.7'))">
+    <AssemblyAttribute Include="Xunit.TestFrameworkAttribute">
+      <_Parameter1>Qase.XUnit.V3.Reporter.QaseTestFramework</_Parameter1>
+      <_Parameter1_TypeName>System.Type</_Parameter1_TypeName>
+    </AssemblyAttribute>
+  </ItemGroup>
 </Project>
