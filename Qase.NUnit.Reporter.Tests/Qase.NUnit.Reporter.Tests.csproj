@@ -19,6 +19,8 @@
     <PackageReference Include="FluentAssertions" Version="8.8.0" />
     <!-- The engine version bundled with NUnit3TestAdapter 6.3.1, for ExtensionDiscoveryTests. -->
     <PackageReference Include="NUnit.Engine" Version="3.22.0" />
+    <!-- Builds NUnit test trees for PlanFilterAttributeTests; the reporter does not pass NUnit on. -->
+    <PackageReference Include="NUnit" Version="4.2.2" />
   </ItemGroup>
 
   <ItemGroup>

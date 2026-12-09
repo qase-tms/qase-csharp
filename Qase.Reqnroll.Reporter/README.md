@@ -13,7 +13,7 @@ dotnet add package Qase.Reqnroll.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.2.0" />
+<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.3.0" />
 ```
 
 The plugin is auto-discovered by Reqnroll. No additional configuration in `reqnroll.json` is needed.

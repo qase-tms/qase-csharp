@@ -28,7 +28,7 @@ dotnet add package Qase.Reqnroll.Reporter
 Add the following to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.2.0" />
+<PackageReference Include="Qase.Reqnroll.Reporter" Version="2.3.0" />
 ```
 
 The `Qase.Csharp.Commons` package is included as a transitive dependency and provides the metadata APIs used throughout this guide.

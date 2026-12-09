@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using Qase.Csharp.Commons.Clients;
 using Qase.Csharp.Commons.Config;
 using Qase.Csharp.Commons.Core;
 
@@ -61,6 +64,13 @@ namespace Qase.Csharp.Commons.Reporters
                 _serviceProvider = null;
                 _config = null;
             }
+        }
+
+        internal static Task<List<long>> GetPlanCaseIdsAsync(QaseConfig config)
+        {
+            GetInstance();
+            var client = _serviceProvider?.GetService<IClient>();
+            return client == null ? Task.FromResult(new List<long>()) : client.GetTestCaseIdsForExecutionAsync();
         }
 
         /// <summary>

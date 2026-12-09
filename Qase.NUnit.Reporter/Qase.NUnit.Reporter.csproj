@@ -40,6 +40,8 @@
 
   <ItemGroup>
     <PackageReference Include="NUnit.Engine.Api" Version="3.15.0" />
+    <!-- Compiled against the oldest NUnit with a netstandard2.0 build and not passed on, so the test project keeps its own version. -->
+    <PackageReference Include="NUnit" Version="3.10.0" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>

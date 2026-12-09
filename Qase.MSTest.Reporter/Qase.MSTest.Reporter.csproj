@@ -25,6 +25,10 @@
     <PackageReference Include="MSTest.TestFramework" Version="4.0.0" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Reflection.DispatchProxy" Version="4.7.1" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="../Qase.Csharp.Commons/Qase.Csharp.Commons.csproj" />
   </ItemGroup>

@@ -136,13 +136,25 @@ What each framework makes available:
 
 ### Running from a test plan
 
-Setting `testops.plan.id` creates the test run from an existing test plan, so the
-run is scoped to that plan's cases instead of being a standalone run. The plan is
-resolved by Qase when the run is created — the reporter still submits results for
-whichever tests the framework actually executes.
+Setting `testops.plan.id` in `testops` mode does two things:
 
-The option is ignored when `testops.run.id` is set: an existing run is reused as
-is, and no new run is created for the plan to apply to.
+- the test run is created from that test plan, so it is scoped to the plan's cases;
+- the NUnit and MSTest reporters run only the tests linked to a case of the plan, through
+  `[QaseIds]` or a Reqnroll `@QaseId:N` tag. Tests without a Qase ID do not run. The other
+  reporters still run every test and submit results for whichever tests the framework executes.
+
+| Reporter | Tests not in the plan |
+|---|---|
+| NUnit | Removed before the run, Test Explorer included; needs NUnit 3.10 or later. Set the MSBuild property `QaseNUnitPlanFilter` to `false` to turn selection off |
+| MSTest | Not run; needs MSTest 4.4 or later. Older versions run every test and the reporter says so. Test Explorer requests are not filtered |
+| xUnit v2, xUnit v3, Reqnroll | Run as usual |
+
+Selection is combined with your own `--filter`: a test runs only when it matches both. When the
+plan cannot be read (for example, the token is wrong) or has no cases, every test runs and the
+reporter says so in its output. When no test is linked to a plan case, nothing runs.
+
+Creating the run from the plan is skipped when `testops.run.id` is set: an existing run is reused
+as is. Test selection still applies.
 
 ### Retries and timeouts
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## qase-csharp 2.3.0
+
+- **Behavior change:** with `testops.plan.id` set in `testops` mode, the NUnit and MSTest reporters run only the tests linked to a case of that plan through `[QaseIds]` or a Reqnroll `@QaseId:N` tag, as the Java and Python reporters do. Tests without a Qase ID no longer run in such a run. Before, the plan only scoped the created run and every test ran. If the plan cannot be read or is empty, every test runs. NUnit selection needs NUnit 3.10 or later and can be turned off with the MSBuild property `QaseNUnitPlanFilter=false`; MSTest selection needs MSTest 4.4 or later, the first release whose test platform lets an extension filter tests, and older MSTest versions run every test as before. The xUnit and Reqnroll reporters do not select tests yet
+
 ## qase-csharp 2.2.0
 
 - New option `nativeAttachments` (`QASE_NATIVE_ATTACHMENTS`, off by default) uploads the files a test attaches through its framework's own API: NUnit `TestContext.AddTestAttachment`, MSTest `TestContext.AddResultFile`, xUnit v3 `TestContext.Current.AddAttachment` and Reqnroll `IReqnrollOutputHelper.AddAttachment`. Files are read when the test finishes, because MSTest and xUnit v3 delete their copies when the run ends, before results are uploaded
