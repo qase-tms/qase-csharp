@@ -188,3 +188,32 @@ The Qase API accepts any file type, but commonly used formats include:
 - **Code**: CS, XML, JSON, YAML
 
 Remember that each file must be under 32MB in size. For larger files, consider compressing them or splitting the data into multiple files.
+
+## Framework Attachments and Console Output
+
+Two options, both off by default, send what a scenario hands to `IReqnrollOutputHelper`:
+
+- `nativeAttachments` (`QASE_NATIVE_ATTACHMENTS=true`) uploads files added with
+  `IReqnrollOutputHelper.AddAttachment` as attachments of the scenario result.
+- `captureLogs` (`QASE_CAPTURE_LOGS=true`) attaches the lines written with
+  `IReqnrollOutputHelper.WriteLine` as `stdout.log`. `Console` output is captured by the test runner
+  under Reqnroll, not by Reqnroll, so it is not included.
+
+```csharp
+[Binding]
+public class ExportSteps
+{
+    private readonly IReqnrollOutputHelper output;
+
+    public ExportSteps(IReqnrollOutputHelper output) => this.output = output;
+
+    [When("the report is exported")]
+    public void WhenExported()
+    {
+        output.WriteLine("Exporting...");          // stdout.log with captureLogs
+        output.AddAttachment(Exporter.Export());   // uploaded with nativeAttachments
+    }
+}
+```
+
+See [Test output and framework attachments](../../Qase.Csharp.Commons/README.md#test-output-and-framework-attachments) for both options. Captured output is uploaded unmasked, so keep secrets out of it.

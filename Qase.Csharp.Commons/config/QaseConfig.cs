@@ -34,6 +34,17 @@ namespace Qase.Csharp.Commons.Config
         public bool Debug { get; set; } = false;
 
         /// <summary>
+        /// Attaches what the test wrote to stdout and stderr to its result as stdout.log and stderr.log.
+        /// </summary>
+        public bool CaptureLogs { get; set; } = false;
+
+        /// <summary>
+        /// Uploads the files a test attaches through its framework's own API
+        /// (NUnit TestContext.AddTestAttachment, MSTest TestContext.AddResultFile, ...) as result attachments.
+        /// </summary>
+        public bool NativeAttachments { get; set; } = false;
+
+        /// <summary>
         /// Gets or sets the test ops config
         /// </summary>
         public TestOpsConfig TestOps { get; set; }

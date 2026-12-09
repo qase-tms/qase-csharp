@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text;
 using System.Threading.Tasks;
 using Reqnroll;
 using Reqnroll.Events;
@@ -29,8 +30,14 @@ namespace Qase.Reqnroll.Reporter
         private const string RawTestDataKey = "QaseRawTestData";
         private const string StepStartTimeKey = "QaseStepStartTime";
         private const string StepsKey = "QaseSteps";
+        private const string OutputKey = "QaseOutput";
+        private const string NativeAttachmentsKey = "QaseNativeAttachments";
 
         private static readonly ConditionalWeakTable<ITestThreadExecutionEventPublisher, object> SubscribedPublishers = new();
+
+        // Output and attachment events do not carry the scenario context; scenarios on one test
+        // thread run one after another, so the publisher's current scenario is the one that wrote.
+        private static readonly ConditionalWeakTable<ITestThreadExecutionEventPublisher, StrongBox<ScenarioContext?>> CurrentScenarios = new();
 
         public QaseReqnrollBindings(
             ScenarioContext scenarioContext,
@@ -108,6 +115,7 @@ namespace Qase.Reqnroll.Reporter
 
                 _scenarioContext[RawTestDataKey] = raw;
                 _scenarioContext[StepsKey] = new List<StepResult>();
+                CurrentScenarios.GetValue(_eventPublisher, _ => new StrongBox<ScenarioContext?>()).Value = _scenarioContext;
                 SubscribeToStepEvents(_eventPublisher);
             }
             catch (Exception ex)
@@ -130,6 +138,62 @@ namespace Qase.Reqnroll.Reporter
 
             publisher.AddHandler<StepStartedEvent>(OnStepStarted);
             publisher.AddHandler<StepFinishedEvent>(OnStepFinished);
+            publisher.AddHandler<OutputAddedEvent>(e =>
+                OnOutputAdded(CurrentScenario(publisher), e.Text, CoreReporterFactory.GetConfig().CaptureLogs));
+            publisher.AddHandler<AttachmentAddedEvent>(e =>
+                OnAttachmentAdded(CurrentScenario(publisher), e.FilePath, CoreReporterFactory.GetConfig().NativeAttachments));
+        }
+
+        private static ScenarioContext? CurrentScenario(ITestThreadExecutionEventPublisher publisher)
+        {
+            return CurrentScenarios.TryGetValue(publisher, out var box) ? box.Value : null;
+        }
+
+        // ScenarioContext is a dictionary; taking the interface keeps these testable without a Reqnroll runtime.
+        internal static void OnOutputAdded(IDictionary<string, object>? scenarioContext, string? text, bool captureLogs)
+        {
+            try
+            {
+                if (!captureLogs || scenarioContext == null || text == null || !scenarioContext.ContainsKey(StepsKey))
+                    return;
+
+                if (!scenarioContext.TryGetValue(OutputKey, out var value) || !(value is StringBuilder output))
+                {
+                    output = new StringBuilder();
+                    scenarioContext[OutputKey] = output;
+                }
+
+                output.AppendLine(text);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"[Qase] Failed to record output: {ex.Message}");
+            }
+        }
+
+        internal static void OnAttachmentAdded(IDictionary<string, object>? scenarioContext, string? filePath, bool nativeAttachments)
+        {
+            try
+            {
+                if (!nativeAttachments || scenarioContext == null || !scenarioContext.ContainsKey(StepsKey))
+                    return;
+
+                var attachment = NativeAttachmentReader.Read(filePath);
+                if (attachment == null)
+                    return;
+
+                if (!scenarioContext.TryGetValue(NativeAttachmentsKey, out var value) || !(value is List<Attachment> attachments))
+                {
+                    attachments = new List<Attachment>();
+                    scenarioContext[NativeAttachmentsKey] = attachments;
+                }
+
+                attachments.Add(attachment);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"[Qase] Failed to record attachment: {ex.Message}");
+            }
         }
 
         internal static void OnStepStarted(StepStartedEvent e)
@@ -224,6 +288,16 @@ namespace Qase.Reqnroll.Reporter
                     raw.ErrorMessage = _scenarioContext.TestError.Message;
                     raw.StackTrace = ExceptionFormatter.FormatStackTrace(_scenarioContext.TestError);
                     raw.ExceptionTypes = ExceptionFormatter.GetExceptionTypes(_scenarioContext.TestError);
+                }
+
+                if (_scenarioContext.TryGetValue(OutputKey, out var output) && output is StringBuilder outputText)
+                {
+                    raw.StandardOutput = outputText.ToString();
+                }
+
+                if (_scenarioContext.TryGetValue(NativeAttachmentsKey, out var attachments) && attachments is List<Attachment> nativeAttachments)
+                {
+                    raw.NativeAttachments = nativeAttachments;
                 }
 
                 // Collect automatic BDD steps as pre-collected steps for the builder

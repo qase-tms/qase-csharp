@@ -1407,5 +1407,36 @@ namespace Qase.Csharp.Commons.Tests
 
             config.Logging.File.Should().BeFalse();
         }
+
+        [Fact]
+        public void LoadConfig_ShouldKeepOutputOptionsOff_ByDefault()
+        {
+            var config = ConfigFactory.LoadConfig();
+
+            config.CaptureLogs.Should().BeFalse();
+            config.NativeAttachments.Should().BeFalse();
+        }
+
+        [Fact]
+        public void LoadConfig_ShouldReadOutputOptionsFromFile()
+        {
+            File.WriteAllText(ConfigFileName, @"{ ""captureLogs"": true, ""nativeAttachments"": true }");
+
+            var config = ConfigFactory.LoadConfig();
+
+            config.CaptureLogs.Should().BeTrue();
+            config.NativeAttachments.Should().BeTrue();
+        }
+
+        [Fact]
+        public void LoadConfig_ShouldLetEnvOverrideOutputOptionsFromFile()
+        {
+            File.WriteAllText(ConfigFileName, @"{ ""captureLogs"": true, ""nativeAttachments"": false }");
+
+            var config = LoadWithEnv(("QASE_CAPTURE_LOGS", "false"), ("QASE_NATIVE_ATTACHMENTS", "true"));
+
+            config.CaptureLogs.Should().BeFalse();
+            config.NativeAttachments.Should().BeTrue();
+        }
 }
-} 
+}

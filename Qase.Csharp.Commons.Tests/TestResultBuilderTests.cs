@@ -256,5 +256,55 @@ namespace Qase.Csharp.Commons.Tests
             result.Should().NotBeNull();
             result.Title.Should().Be("Scenario: User logs in");
         }
+
+        [Fact]
+        public void Build_WithCapturedOutput_AttachesStdoutAndStderrLogs()
+        {
+            var raw = new RawTestData
+            {
+                DisplayName = "OutputTest",
+                Status = TestResultStatus.Passed,
+                StandardOutput = "out line\n",
+                StandardError = "err line\n"
+            };
+
+            var result = new TestResultBuilder().Build(raw);
+
+            result.Attachments.Select(a => (a.FileName, a.Content, a.MimeType)).Should().Equal(
+                ("stdout.log", "out line\n", "text/plain"),
+                ("stderr.log", "err line\n", "text/plain"));
+        }
+
+        [Fact]
+        public void Build_WithBlankOutput_AddsNoLogAttachment()
+        {
+            var raw = new RawTestData
+            {
+                DisplayName = "SilentTest",
+                Status = TestResultStatus.Passed,
+                StandardOutput = "  \n",
+                StandardError = ""
+            };
+
+            var result = new TestResultBuilder().Build(raw);
+
+            result.Attachments.Should().BeEmpty();
+        }
+
+        [Fact]
+        public void Build_WithNativeAttachments_AddsThemToResult()
+        {
+            var native = new Attachment { FileName = "screen.png", ContentBytes = new byte[] { 1 } };
+            var raw = new RawTestData
+            {
+                DisplayName = "NativeTest",
+                Status = TestResultStatus.Passed,
+                NativeAttachments = new List<Attachment> { native }
+            };
+
+            var result = new TestResultBuilder().Build(raw);
+
+            result.Attachments.Should().ContainSingle().Which.Should().BeSameAs(native);
+        }
     }
 }

@@ -13,7 +13,7 @@ dotnet add package Qase.NUnit.Reporter
 Or add directly to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Qase.NUnit.Reporter" Version="2.1.3" />
+<PackageReference Include="Qase.NUnit.Reporter" Version="2.2.0" />
 ```
 
 ## Features

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -77,6 +79,17 @@ namespace Qase.XUnit.V3.Reporter
                 if (raw == null)
                     return;
 
+                try
+                {
+                    ApplyOutputAndArtifacts(testNode, raw, _config);
+                }
+                catch (Exception ex)
+                {
+                    // The output properties are experimental in MTP; a platform that drops them must
+                    // still get its results, only without the logs.
+                    Console.Error.WriteLine($"[Qase] Failed to read test output or attachments: {ex.GetType().Name}: {ex.Message}");
+                }
+
                 var testResult = _builder.Build(raw);
 
                 if (_reporter != null && !testResult.Ignore)
@@ -91,6 +104,35 @@ namespace Qase.XUnit.V3.Reporter
                 Console.Error.WriteLine($"[Qase] ConsumeAsync error: {ex.GetType().Name}: {ex.Message}");
             }
         }
+
+        /// <summary>
+        /// Copies the test's output and the files it attached, each only when its option is on.
+        /// </summary>
+#pragma warning disable TPEXP // StandardOutputProperty and StandardErrorProperty are experimental
+        internal static void ApplyOutputAndArtifacts(TestNode testNode, RawTestData raw, QaseConfig config)
+        {
+            if (!config.CaptureLogs && !config.NativeAttachments)
+                return;
+
+            foreach (var property in testNode.Properties.AsEnumerable().ToList())
+            {
+                switch (property)
+                {
+                    case StandardOutputProperty output when config.CaptureLogs:
+                        raw.StandardOutput = output.StandardOutput;
+                        break;
+                    case StandardErrorProperty error when config.CaptureLogs:
+                        raw.StandardError = error.StandardError;
+                        break;
+                    case FileArtifactProperty artifact when config.NativeAttachments:
+                        var attachment = NativeAttachmentReader.Read(artifact.FileInfo.FullName);
+                        if (attachment != null)
+                            (raw.NativeAttachments ??= new List<Attachment>()).Add(attachment);
+                        break;
+                }
+            }
+        }
+#pragma warning restore TPEXP
 
         /// <summary>
         /// Maps a TestNode to RawTestData, extracting status, timing, error details, and method ID.

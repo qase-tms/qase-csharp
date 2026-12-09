@@ -1,5 +1,10 @@
 # Changelog
 
+## qase-csharp 2.2.0
+
+- New option `nativeAttachments` (`QASE_NATIVE_ATTACHMENTS`, off by default) uploads the files a test attaches through its framework's own API: NUnit `TestContext.AddTestAttachment`, MSTest `TestContext.AddResultFile`, xUnit v3 `TestContext.Current.AddAttachment` and Reqnroll `IReqnrollOutputHelper.AddAttachment`. Files are read when the test finishes, because MSTest and xUnit v3 delete their copies when the run ends, before results are uploaded
+- New option `captureLogs` (`QASE_CAPTURE_LOGS`, off by default) attaches the test's output to its result as `stdout.log` and `stderr.log`: console and `TestContext` output in NUnit and MSTest, `ITestOutputHelper` output in xUnit v2 and v3, `IReqnrollOutputHelper.WriteLine` lines in Reqnroll. The output is uploaded unmasked; the reporter logs a reminder when the option is on in `testops` mode
+
 ## qase-csharp 2.1.3
 
 - A test that throws an exception other than an assertion is reported as `invalid`, and an assertion failure as `failed`, in the MSTest, xUnit v2 and Reqnroll reporters, as NUnit and xUnit v3 already do. MSTest on Microsoft.Testing.Platform reports both as a failure and names the thrown type only in the message, so the reporter reads it from there; xUnit v2 and Reqnroll exceptions are classified by their type. Before, all three sent `failed` for both
