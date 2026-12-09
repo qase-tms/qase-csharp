@@ -1,0 +1,73 @@
+Qase.XUnit.V3.Reporter.Tests/Qase.XUnit.V3.Reporter.Tests.csproj
+  s_9acf6d2f8bca91::t_b7f5d71a864d3b 20-22
+Qase.XUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 16,97-122
+  s_9acf6d2f8bca91::t_62ff93d64cced8 123
+Qase.XUnit.V3.Reporter.Tests/PlanSelectionTests.cs
+  s_9acf6d2f8bca91::t_b7f5d71a864d3b 1-4,6-18,20-91,93-109
+  s_9acf6d2f8bca91::t_7f107c4ca520de 5
+  s_9acf6d2f8bca91::t_7f09086b0b4769 19,92
+Qase.MSTest.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 31
+Qase.Csharp.Commons/Utils/TestPlanSelection.cs
+  s_9acf6d2f8bca91::t_9dad7eb1113728 6,8,76-98
+  s_9acf6d2f8bca91::t_f27e1f5e762965 99
+Qase.XUnit.Reporter.Tests/PlanSelectionTests.cs
+  s_9acf6d2f8bca91::t_fe6424e86e1fec 1-59
+Qase.XUnit.Reporter/Qase.XUnit.Reporter.csproj
+  s_9acf6d2f8bca91::t_0bd73aab498059 22,28
+Qase.XUnit.V3.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 32,97,119
+Qase.XUnit.V3.Reporter/build/Qase.XUnit.V3.Reporter.props
+  s_9acf6d2f8bca91::t_145736617bef1b 9-17
+Qase.XUnit.V3.Reporter/QaseTestFramework.cs
+  s_9acf6d2f8bca91::t_15ddca330029f5 85
+  s_9acf6d2f8bca91::t_9dad7eb1113728 1-84,86-93
+Qase.NUnit.Reporter/README.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 16
+Qase.Csharp.Commons.Tests/TestPlanSelectionTests.cs
+  s_9acf6d2f8bca91::t_91e67a37315eab 85-107
+Qase.Reqnroll.Reporter/README.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 16
+Qase.XUnit.Reporter/build/Qase.XUnit.Reporter.props
+  s_9acf6d2f8bca91::t_0bd73aab498059 1-10
+Qase.MSTest.Reporter/docs/UPGRADE.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 25
+Qase.Csharp.Commons/README.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 142-144,150-151
+Directory.Build.props
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 4
+Qase.XUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 31,96
+examples/xUnitExamples/xUnitExamples.csproj
+  s_9acf6d2f8bca91::t_3e52c1c39039e8 3-4
+Qase.NUnit.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 31
+Qase.Reqnroll.Reporter/docs/usage.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 31
+changelog.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 3-6
+Qase.XUnit.V3.Reporter/README.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 16,48,143-168
+  s_9acf6d2f8bca91::t_faa791393c108f 169
+Qase.XUnit.Reporter/QaseTestFramework.cs
+  s_9acf6d2f8bca91::t_0bd73aab498059 1-72
+Qase.MSTest.Reporter/README.md
+  s_9acf6d2f8bca91::t_393fb80ee1eac3 16,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "285cf0354d38fce9fb2692c4b6a8630a02bfcda0",
+  "prompts": {},
+  "sessions": {
+    "s_9acf6d2f8bca91": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5edca448-4289-4e3b-803a-0d47f1398495",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
