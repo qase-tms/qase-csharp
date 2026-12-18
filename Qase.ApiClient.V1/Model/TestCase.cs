@@ -45,6 +45,7 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="type">type</param>
         /// <param name="layer">layer</param>
         /// <param name="isFlaky">isFlaky</param>
+        /// <param name="isMuted">isMuted</param>
         /// <param name="behavior">behavior</param>
         /// <param name="automation">Deprecated, use &#x60;isManual&#x60; and &#x60;isToBeAutomated&#x60; instead. Encodes the test case automation state as a single integer: &#x60;0&#x60; &#x3D; manual, &#x60;1&#x60; &#x3D; manual planned to be automated, &#x60;2&#x60; &#x3D; automated.</param>
         /// <param name="isManual">&#x60;true&#x60; if the case is manual, &#x60;false&#x60; if it is automated. Combined with &#x60;isToBeAutomated&#x60;, replaces the deprecated &#x60;automation&#x60; field.</param>
@@ -68,7 +69,7 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="updated">Deprecated, use the &#x60;updated_at&#x60; property instead.</param>
         /// <param name="externalIssues">externalIssues</param>
         [JsonConstructor]
-        public TestCase(Option<long?> id = default, Option<int?> position = default, Option<string?> title = default, Option<string?> description = default, Option<string?> preconditions = default, Option<string?> postconditions = default, Option<int?> severity = default, Option<int?> priority = default, Option<int?> type = default, Option<int?> layer = default, Option<int?> isFlaky = default, Option<int?> behavior = default, Option<int?> automation = default, Option<bool?> isManual = default, Option<bool?> isToBeAutomated = default, Option<int?> status = default, Option<long?> milestoneId = default, Option<long?> suiteId = default, Option<List<CustomFieldValue>?> customFields = default, Option<List<Attachment>?> attachments = default, Option<StepsTypeEnum?> stepsType = default, Option<List<TestStep>?> steps = default, Option<TestCaseParams?> @params = default, Option<List<TestCaseParameter>?> parameters = default, Option<List<TagValue>?> tags = default, Option<long?> memberId = default, Option<long?> authorId = default, Option<DateTime?> createdAt = default, Option<DateTime?> updatedAt = default, Option<string?> deleted = default, Option<string?> created = default, Option<string?> updated = default, Option<List<ExternalIssue>?> externalIssues = default)
+        public TestCase(Option<long?> id = default, Option<int?> position = default, Option<string?> title = default, Option<string?> description = default, Option<string?> preconditions = default, Option<string?> postconditions = default, Option<int?> severity = default, Option<int?> priority = default, Option<int?> type = default, Option<int?> layer = default, Option<int?> isFlaky = default, Option<bool?> isMuted = default, Option<int?> behavior = default, Option<int?> automation = default, Option<bool?> isManual = default, Option<bool?> isToBeAutomated = default, Option<int?> status = default, Option<long?> milestoneId = default, Option<long?> suiteId = default, Option<List<CustomFieldValue>?> customFields = default, Option<List<Attachment>?> attachments = default, Option<StepsTypeEnum?> stepsType = default, Option<List<TestStep>?> steps = default, Option<TestCaseParams?> @params = default, Option<List<TestCaseParameter>?> parameters = default, Option<List<TagValue>?> tags = default, Option<long?> memberId = default, Option<long?> authorId = default, Option<DateTime?> createdAt = default, Option<DateTime?> updatedAt = default, Option<string?> deleted = default, Option<string?> created = default, Option<string?> updated = default, Option<List<ExternalIssue>?> externalIssues = default)
         {
             IdOption = id;
             PositionOption = position;
@@ -81,6 +82,7 @@ namespace Qase.ApiClient.V1.Model
             TypeOption = type;
             LayerOption = layer;
             IsFlakyOption = isFlaky;
+            IsMutedOption = isMuted;
             BehaviorOption = behavior;
             AutomationOption = automation;
             IsManualOption = isManual;
@@ -332,6 +334,19 @@ namespace Qase.ApiClient.V1.Model
         /// </summary>
         [JsonPropertyName("is_flaky")]
         public int? IsFlaky { get { return this.IsFlakyOption.Value; } set { this.IsFlakyOption = new Option<int?>(value); } }
+
+        /// <summary>
+        /// Used to track the state of IsMuted
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> IsMutedOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets IsMuted
+        /// </summary>
+        [JsonPropertyName("is_muted")]
+        public bool? IsMuted { get { return this.IsMutedOption.Value; } set { this.IsMutedOption = new Option<bool?>(value); } }
 
         /// <summary>
         /// Used to track the state of Behavior
@@ -648,6 +663,7 @@ namespace Qase.ApiClient.V1.Model
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  IsFlaky: ").Append(IsFlaky).Append("\n");
+            sb.Append("  IsMuted: ").Append(IsMuted).Append("\n");
             sb.Append("  Behavior: ").Append(Behavior).Append("\n");
             sb.Append("  Automation: ").Append(Automation).Append("\n");
             sb.Append("  IsManual: ").Append(IsManual).Append("\n");
@@ -729,6 +745,7 @@ namespace Qase.ApiClient.V1.Model
             Option<int?> type = default;
             Option<int?> layer = default;
             Option<int?> isFlaky = default;
+            Option<bool?> isMuted = default;
             Option<int?> behavior = default;
             Option<int?> automation = default;
             Option<bool?> isManual = default;
@@ -799,6 +816,9 @@ namespace Qase.ApiClient.V1.Model
                             break;
                         case "is_flaky":
                             isFlaky = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "is_muted":
+                            isMuted = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "behavior":
                             behavior = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
@@ -905,6 +925,9 @@ namespace Qase.ApiClient.V1.Model
             if (isFlaky.IsSet && isFlaky.Value == null)
                 throw new JsonException("Property is not nullable for class TestCase: is_flaky.");
 
+            if (isMuted.IsSet && isMuted.Value == null)
+                throw new JsonException("Property is not nullable for class TestCase: is_muted.");
+
             if (behavior.IsSet && behavior.Value == null)
                 throw new JsonException("Property is not nullable for class TestCase: behavior.");
 
@@ -959,7 +982,7 @@ namespace Qase.ApiClient.V1.Model
             if (externalIssues.IsSet && externalIssues.Value == null)
                 throw new JsonException("Property is not nullable for class TestCase: external_issues.");
 
-            return new TestCase(id, position, title, description, preconditions, postconditions, severity, priority, type, layer, isFlaky, behavior, automation, isManual, isToBeAutomated, status, milestoneId, suiteId, customFields, attachments, stepsType, steps, varParams, parameters, tags, memberId, authorId, createdAt, updatedAt, deleted, created, updated, externalIssues);
+            return new TestCase(id, position, title, description, preconditions, postconditions, severity, priority, type, layer, isFlaky, isMuted, behavior, automation, isManual, isToBeAutomated, status, milestoneId, suiteId, customFields, attachments, stepsType, steps, varParams, parameters, tags, memberId, authorId, createdAt, updatedAt, deleted, created, updated, externalIssues);
         }
 
         /// <summary>
@@ -1007,6 +1030,9 @@ namespace Qase.ApiClient.V1.Model
 
             if (testCase.IsFlakyOption.IsSet && testCase.IsFlaky == null)
                 throw new JsonException("Cannot write null property TestCase.IsFlaky to non-nullable JSON property 'is_flaky'.");
+
+            if (testCase.IsMutedOption.IsSet && testCase.IsMuted == null)
+                throw new JsonException("Cannot write null property TestCase.IsMuted to non-nullable JSON property 'is_muted'.");
 
             if (testCase.BehaviorOption.IsSet && testCase.Behavior == null)
                 throw new JsonException("Cannot write null property TestCase.Behavior to non-nullable JSON property 'behavior'.");
@@ -1103,6 +1129,9 @@ namespace Qase.ApiClient.V1.Model
 
             if (testCase.IsFlakyOption.IsSet)
                 writer.WriteNumber("is_flaky", testCase.IsFlakyOption.Value!.Value);
+
+            if (testCase.IsMutedOption.IsSet)
+                writer.WriteBoolean("is_muted", testCase.IsMutedOption.Value!.Value);
 
             if (testCase.BehaviorOption.IsSet)
                 writer.WriteNumber("behavior", testCase.BehaviorOption.Value!.Value);

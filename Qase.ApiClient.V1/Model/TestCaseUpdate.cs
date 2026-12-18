@@ -44,6 +44,7 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="type">type</param>
         /// <param name="layer">layer</param>
         /// <param name="isFlaky">isFlaky</param>
+        /// <param name="isMuted">isMuted</param>
         /// <param name="suiteId">suiteId</param>
         /// <param name="milestoneId">milestoneId</param>
         /// <param name="automation">Deprecated, use &#x60;isManual&#x60; and &#x60;isToBeAutomated&#x60; instead. Encodes the test case automation state as a single integer: &#x60;0&#x60; &#x3D; manual, &#x60;1&#x60; &#x3D; manual planned to be automated, &#x60;2&#x60; &#x3D; automated. If both &#x60;automation&#x60; and &#x60;isManual&#x60;/&#x60;isToBeAutomated&#x60; are provided, &#x60;isManual&#x60; and &#x60;isToBeAutomated&#x60; take precedence.</param>
@@ -58,7 +59,7 @@ namespace Qase.ApiClient.V1.Model
         /// <param name="parameters">parameters</param>
         /// <param name="customField">Custom field values keyed by the field&#39;s project-scoped &#x60;internal_id&#x60; (see &#x60;GET /custom_field&#x60;). Values are always **scalar strings**; arrays, objects or non-scalars are rejected.  | Field type           | Value format                              | Example                 | |- -- -- -- -- -- -- -- -- -- -- -|- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --|- -- -- -- -- -- -- -- -- -- -- -- --| | &#x60;string&#x60;, &#x60;text&#x60;     | Plain string                              | &#x60;\&quot;hello\&quot;&#x60;               | | &#x60;number&#x60;             | Numeric string                            | &#x60;\&quot;42\&quot;&#x60;                  | | &#x60;url&#x60;                | Valid URL                                 | &#x60;\&quot;https://qase.io\&quot;&#x60;     | | &#x60;datetime&#x60;           | Absolute date (ISO 8601 recommended)      | &#x60;\&quot;2026-04-29T15:00:00Z\&quot;&#x60;| | &#x60;selectbox&#x60;, &#x60;radio&#x60; | Option &#x60;id&#x60; as string                     | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;multiselect&#x60;        | Comma-separated option &#x60;id&#x60;s (no spaces)  | &#x60;\&quot;1,2,3\&quot;&#x60;               | | &#x60;checkbox&#x60;           | &#x60;\&quot;1\&quot;&#x60; to check, &#x60;\&quot;\&quot;&#x60; to uncheck           | &#x60;\&quot;1\&quot;&#x60;                   | | &#x60;user&#x60;               | Team member &#x60;internal_id&#x60; as string       | &#x60;\&quot;42\&quot;&#x60;                  |  Partial update: only fields present in the payload are validated; required fields not included are not enforced. Send &#x60;\&quot;\&quot;&#x60; to clear a value. Unknown &#x60;internal_id&#x60;s are rejected; option-based values must reference an existing option.  Note: a &#x60;required&#x60; checkbox without a default cannot be unchecked via the API — set a default or clear &#x60;required&#x60; in workspace settings. </param>
         [JsonConstructor]
-        public TestCaseUpdate(Option<string?> description = default, Option<string?> preconditions = default, Option<string?> postconditions = default, Option<string?> title = default, Option<int?> severity = default, Option<int?> priority = default, Option<int?> behavior = default, Option<int?> type = default, Option<int?> layer = default, Option<int?> isFlaky = default, Option<long?> suiteId = default, Option<long?> milestoneId = default, Option<int?> automation = default, Option<bool?> isManual = default, Option<bool?> isToBeAutomated = default, Option<int?> status = default, Option<StepsTypeEnum?> stepsType = default, Option<List<string>?> attachments = default, Option<List<TestStepCreate>?> steps = default, Option<List<string>?> tags = default, Option<Dictionary<string, List<string>>?> @params = default, Option<List<TestCaseParameterCreate>?> parameters = default, Option<Dictionary<string, string>?> customField = default)
+        public TestCaseUpdate(Option<string?> description = default, Option<string?> preconditions = default, Option<string?> postconditions = default, Option<string?> title = default, Option<int?> severity = default, Option<int?> priority = default, Option<int?> behavior = default, Option<int?> type = default, Option<int?> layer = default, Option<int?> isFlaky = default, Option<bool?> isMuted = default, Option<long?> suiteId = default, Option<long?> milestoneId = default, Option<int?> automation = default, Option<bool?> isManual = default, Option<bool?> isToBeAutomated = default, Option<int?> status = default, Option<StepsTypeEnum?> stepsType = default, Option<List<string>?> attachments = default, Option<List<TestStepCreate>?> steps = default, Option<List<string>?> tags = default, Option<Dictionary<string, List<string>>?> @params = default, Option<List<TestCaseParameterCreate>?> parameters = default, Option<Dictionary<string, string>?> customField = default)
         {
             DescriptionOption = description;
             PreconditionsOption = preconditions;
@@ -70,6 +71,7 @@ namespace Qase.ApiClient.V1.Model
             TypeOption = type;
             LayerOption = layer;
             IsFlakyOption = isFlaky;
+            IsMutedOption = isMuted;
             SuiteIdOption = suiteId;
             MilestoneIdOption = milestoneId;
             AutomationOption = automation;
@@ -300,6 +302,19 @@ namespace Qase.ApiClient.V1.Model
         public int? IsFlaky { get { return this.IsFlakyOption.Value; } set { this.IsFlakyOption = new Option<int?>(value); } }
 
         /// <summary>
+        /// Used to track the state of IsMuted
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> IsMutedOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets IsMuted
+        /// </summary>
+        [JsonPropertyName("is_muted")]
+        public bool? IsMuted { get { return this.IsMutedOption.Value; } set { this.IsMutedOption = new Option<bool?>(value); } }
+
+        /// <summary>
         /// Used to track the state of SuiteId
         /// </summary>
         [JsonIgnore]
@@ -487,6 +502,7 @@ namespace Qase.ApiClient.V1.Model
             sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  IsFlaky: ").Append(IsFlaky).Append("\n");
+            sb.Append("  IsMuted: ").Append(IsMuted).Append("\n");
             sb.Append("  SuiteId: ").Append(SuiteId).Append("\n");
             sb.Append("  MilestoneId: ").Append(MilestoneId).Append("\n");
             sb.Append("  Automation: ").Append(Automation).Append("\n");
@@ -564,6 +580,7 @@ namespace Qase.ApiClient.V1.Model
             Option<int?> type = default;
             Option<int?> layer = default;
             Option<int?> isFlaky = default;
+            Option<bool?> isMuted = default;
             Option<long?> suiteId = default;
             Option<long?> milestoneId = default;
             Option<int?> automation = default;
@@ -622,6 +639,9 @@ namespace Qase.ApiClient.V1.Model
                             break;
                         case "is_flaky":
                             isFlaky = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
+                            break;
+                        case "is_muted":
+                            isMuted = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
                             break;
                         case "suite_id":
                             suiteId = new Option<long?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (long?)null : utf8JsonReader.GetInt64());
@@ -705,6 +725,9 @@ namespace Qase.ApiClient.V1.Model
             if (isFlaky.IsSet && isFlaky.Value == null)
                 throw new JsonException("Property is not nullable for class TestCaseUpdate: is_flaky.");
 
+            if (isMuted.IsSet && isMuted.Value == null)
+                throw new JsonException("Property is not nullable for class TestCaseUpdate: is_muted.");
+
             if (suiteId.IsSet && suiteId.Value == null)
                 throw new JsonException("Property is not nullable for class TestCaseUpdate: suite_id.");
 
@@ -738,7 +761,7 @@ namespace Qase.ApiClient.V1.Model
             if (customField.IsSet && customField.Value == null)
                 throw new JsonException("Property is not nullable for class TestCaseUpdate: custom_field.");
 
-            return new TestCaseUpdate(description, preconditions, postconditions, title, severity, priority, behavior, type, layer, isFlaky, suiteId, milestoneId, automation, isManual, isToBeAutomated, status, stepsType, attachments, steps, tags, varParams, parameters, customField);
+            return new TestCaseUpdate(description, preconditions, postconditions, title, severity, priority, behavior, type, layer, isFlaky, isMuted, suiteId, milestoneId, automation, isManual, isToBeAutomated, status, stepsType, attachments, steps, tags, varParams, parameters, customField);
         }
 
         /// <summary>
@@ -792,6 +815,9 @@ namespace Qase.ApiClient.V1.Model
 
             if (testCaseUpdate.IsFlakyOption.IsSet && testCaseUpdate.IsFlaky == null)
                 throw new JsonException("Cannot write null property TestCaseUpdate.IsFlaky to non-nullable JSON property 'is_flaky'.");
+
+            if (testCaseUpdate.IsMutedOption.IsSet && testCaseUpdate.IsMuted == null)
+                throw new JsonException("Cannot write null property TestCaseUpdate.IsMuted to non-nullable JSON property 'is_muted'.");
 
             if (testCaseUpdate.SuiteIdOption.IsSet && testCaseUpdate.SuiteId == null)
                 throw new JsonException("Cannot write null property TestCaseUpdate.SuiteId to non-nullable JSON property 'suite_id'.");
@@ -855,6 +881,9 @@ namespace Qase.ApiClient.V1.Model
 
             if (testCaseUpdate.IsFlakyOption.IsSet)
                 writer.WriteNumber("is_flaky", testCaseUpdate.IsFlakyOption.Value!.Value);
+
+            if (testCaseUpdate.IsMutedOption.IsSet)
+                writer.WriteBoolean("is_muted", testCaseUpdate.IsMutedOption.Value!.Value);
 
             if (testCaseUpdate.SuiteIdOption.IsSet)
                 writer.WriteNumber("suite_id", testCaseUpdate.SuiteIdOption.Value!.Value);

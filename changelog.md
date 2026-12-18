@@ -1,5 +1,9 @@
 # Changelog
 
+## qase-csharp 2.5.1
+
+- Updated API clients to the latest specification
+
 ## qase-csharp 2.5.0
 
 - **Behavior change:** with `testops.plan.id` set in `testops` mode, the Reqnroll reporter runs only the scenarios tagged with a case of that plan (`@QaseId:N`), as the other reporters do. Scenarios without a Qase ID no longer run in such a run. The package uses the mechanism of the runner it finds: the NUnit assembly attribute, the Microsoft.Testing.Platform filter for MSTest 4.4+, or, for xUnit v2 and v3, a Qase test framework derived from Reqnroll's own, set in the assembly hooks file Reqnroll generates, so `BeforeTestRun`/`AfterTestRun` hooks keep working. Set the MSBuild property `QaseReqnrollPlanFilter=false` to turn it off
