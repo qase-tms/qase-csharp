@@ -1,0 +1,37 @@
+Directory.Build.props
+  s_1029e32513ae75::t_caf79c517aafaf 4
+Qase.ApiClient.V1/Model/TestCase.cs
+  s_1029e32513ae75::t_cedb6d25d4884b 48,72,85,338-350,666,748,820-822,928-930,985,1034-1036,1133-1135
+Qase.ApiClient.V1/Model/TestCaseCreate.cs
+  s_1029e32513ae75::t_084202a5de1615 47,64,76,301-313,528,608,670-672,764-766,806,858-860,929-931
+Qase.ApiClient.V1/Model/TestCaseUpdate.cs
+  s_1029e32513ae75::t_c8cac286058b37 47,62,74,304-316,505,583,643-645,728-730,764,819-821,885-887
+Qase.ApiClient.V1/Model/TestCasebulkCasesInner.cs
+  s_1029e32513ae75::t_246627e04e42b3 47,65,77,303-315,543,624,687-689,784-786,826,878-880,949-951
+Qase.ApiClient.V1/docs/models/TestCase.md
+  s_1029e32513ae75::t_24a87f0e4aa8cc 18
+Qase.ApiClient.V1/docs/models/TestCaseCreate.md
+  s_1029e32513ae75::t_276bf3b6f10987 17
+Qase.ApiClient.V1/docs/models/TestCaseUpdate.md
+  s_1029e32513ae75::t_a73be2eb3dc079 17
+Qase.ApiClient.V1/docs/models/TestCasebulkCasesInner.md
+  s_1029e32513ae75::t_a3e4a16b06a493 17
+changelog.md
+  s_1029e32513ae75::t_cdb17a75f7863f 3-6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2bb6beadafcbbdb652fa0ef9cbacbe82b5e7cb1c",
+  "prompts": {},
+  "sessions": {
+    "s_1029e32513ae75": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a400ef28-b0c8-4e9d-9e08-1196781f5911",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}
