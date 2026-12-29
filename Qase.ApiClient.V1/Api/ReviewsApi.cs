@@ -89,6 +89,33 @@ namespace Qase.ApiClient.V1.Api
         Task<ICreateReviewApiResponse?> CreateReviewOrDefaultAsync(string code, ReviewCreate reviewCreate, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Create a new review comment
+        /// </summary>
+        /// <remarks>
+        /// This method allows to add a comment to a review.  Returns an error if test case review is disabled in the project settings, if the review is not open, or if an attachment hash does not exist or belongs to another project. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="reviewCommentCreate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateReviewCommentApiResponse"/>&gt;</returns>
+        Task<ICreateReviewCommentApiResponse> CreateReviewCommentAsync(string code, int id, ReviewCommentCreate reviewCommentCreate, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a new review comment
+        /// </summary>
+        /// <remarks>
+        /// This method allows to add a comment to a review.  Returns an error if test case review is disabled in the project settings, if the review is not open, or if an attachment hash does not exist or belongs to another project. 
+        /// </remarks>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="reviewCommentCreate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateReviewCommentApiResponse"/>?&gt;</returns>
+        Task<ICreateReviewCommentApiResponse?> CreateReviewCommentOrDefaultAsync(string code, int id, ReviewCommentCreate reviewCommentCreate, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Delete review
         /// </summary>
         /// <remarks>
@@ -114,6 +141,33 @@ namespace Qase.ApiClient.V1.Api
         Task<IDeleteReviewApiResponse?> DeleteReviewOrDefaultAsync(string code, int id, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
+        /// Delete review comment
+        /// </summary>
+        /// <remarks>
+        /// This method allows to delete a review comment.  Returns an error if test case review is disabled in the project settings. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteReviewCommentApiResponse"/>&gt;</returns>
+        Task<IDeleteReviewCommentApiResponse> DeleteReviewCommentAsync(string code, int id, Guid hash, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete review comment
+        /// </summary>
+        /// <remarks>
+        /// This method allows to delete a review comment.  Returns an error if test case review is disabled in the project settings. 
+        /// </remarks>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteReviewCommentApiResponse"/>?&gt;</returns>
+        Task<IDeleteReviewCommentApiResponse?> DeleteReviewCommentOrDefaultAsync(string code, int id, Guid hash, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
         /// Get a specific review
         /// </summary>
         /// <remarks>
@@ -137,6 +191,35 @@ namespace Qase.ApiClient.V1.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IGetReviewApiResponse"/>?&gt;</returns>
         Task<IGetReviewApiResponse?> GetReviewOrDefaultAsync(string code, int id, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get all review comments
+        /// </summary>
+        /// <remarks>
+        /// This method allows to retrieve the comments of a specific review, newest first. Deleted comments are not returned. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="limit">A number of entities in result set. (optional, default to 10)</param>
+        /// <param name="offset">How many entities should be skipped. (optional, default to 0)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetReviewCommentsApiResponse"/>&gt;</returns>
+        Task<IGetReviewCommentsApiResponse> GetReviewCommentsAsync(string code, int id, Option<int> limit = default, Option<int> offset = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get all review comments
+        /// </summary>
+        /// <remarks>
+        /// This method allows to retrieve the comments of a specific review, newest first. Deleted comments are not returned. 
+        /// </remarks>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="limit">A number of entities in result set. (optional, default to 10)</param>
+        /// <param name="offset">How many entities should be skipped. (optional, default to 0)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetReviewCommentsApiResponse"/>?&gt;</returns>
+        Task<IGetReviewCommentsApiResponse?> GetReviewCommentsOrDefaultAsync(string code, int id, Option<int> limit = default, Option<int> offset = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get all reviews
@@ -203,6 +286,35 @@ namespace Qase.ApiClient.V1.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IUpdateReviewApiResponse"/>?&gt;</returns>
         Task<IUpdateReviewApiResponse?> UpdateReviewOrDefaultAsync(string code, int id, ReviewUpdate reviewUpdate, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update review comment
+        /// </summary>
+        /// <remarks>
+        /// This method allows to update the content and/or the attachments of a review comment. Fields that are not sent keep their current values.  Returns an error if test case review is disabled in the project settings, or if an attachment hash does not exist or belongs to another project. 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="reviewCommentUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateReviewCommentApiResponse"/>&gt;</returns>
+        Task<IUpdateReviewCommentApiResponse> UpdateReviewCommentAsync(string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update review comment
+        /// </summary>
+        /// <remarks>
+        /// This method allows to update the content and/or the attachments of a review comment. Fields that are not sent keep their current values.  Returns an error if test case review is disabled in the project settings, or if an attachment hash does not exist or belongs to another project. 
+        /// </remarks>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="reviewCommentUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateReviewCommentApiResponse"/>?&gt;</returns>
+        Task<IUpdateReviewCommentApiResponse?> UpdateReviewCommentOrDefaultAsync(string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -314,6 +426,60 @@ namespace Qase.ApiClient.V1.Api
     }
 
     /// <summary>
+    /// The <see cref="ICreateReviewCommentApiResponse"/>
+    /// </summary>
+    public interface ICreateReviewCommentApiResponse : Qase.ApiClient.V1.Client.IApiResponse, IOk<Qase.ApiClient.V1.Model.ReviewCommentResponse?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IDeleteReviewApiResponse"/>
     /// </summary>
     public interface IDeleteReviewApiResponse : Qase.ApiClient.V1.Client.IApiResponse, IOk<Qase.ApiClient.V1.Model.IdResponse?>
@@ -368,9 +534,105 @@ namespace Qase.ApiClient.V1.Api
     }
 
     /// <summary>
+    /// The <see cref="IDeleteReviewCommentApiResponse"/>
+    /// </summary>
+    public interface IDeleteReviewCommentApiResponse : Qase.ApiClient.V1.Client.IApiResponse, IOk<Qase.ApiClient.V1.Model.HashResponse?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IGetReviewApiResponse"/>
     /// </summary>
     public interface IGetReviewApiResponse : Qase.ApiClient.V1.Client.IApiResponse, IOk<Qase.ApiClient.V1.Model.ReviewResponse?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
+    /// The <see cref="IGetReviewCommentsApiResponse"/>
+    /// </summary>
+    public interface IGetReviewCommentsApiResponse : Qase.ApiClient.V1.Client.IApiResponse, IOk<Qase.ApiClient.V1.Model.ReviewCommentListResponse?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -518,6 +780,60 @@ namespace Qase.ApiClient.V1.Api
     }
 
     /// <summary>
+    /// The <see cref="IUpdateReviewCommentApiResponse"/>
+    /// </summary>
+    public interface IUpdateReviewCommentApiResponse : Qase.ApiClient.V1.Client.IApiResponse, IOk<Qase.ApiClient.V1.Model.ReviewCommentResponse?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 400 BadRequest
+        /// </summary>
+        /// <returns></returns>
+        bool IsBadRequest { get; }
+
+        /// <summary>
+        /// Returns true if the response is 401 Unauthorized
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnauthorized { get; }
+
+        /// <summary>
+        /// Returns true if the response is 402 PaymentRequired
+        /// </summary>
+        /// <returns></returns>
+        bool IsPaymentRequired { get; }
+
+        /// <summary>
+        /// Returns true if the response is 403 Forbidden
+        /// </summary>
+        /// <returns></returns>
+        bool IsForbidden { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+
+        /// <summary>
+        /// Returns true if the response is 422 UnprocessableContent
+        /// </summary>
+        /// <returns></returns>
+        bool IsUnprocessableContent { get; }
+
+        /// <summary>
+        /// Returns true if the response is 429 TooManyRequests
+        /// </summary>
+        /// <returns></returns>
+        bool IsTooManyRequests { get; }
+    }
+
+    /// <summary>
     /// Represents a collection of functions to interact with the API endpoints
     /// </summary>
     public class ReviewsApiEvents
@@ -565,6 +881,26 @@ namespace Qase.ApiClient.V1.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnCreateReviewComment;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorCreateReviewComment;
+
+        internal void ExecuteOnCreateReviewComment(ReviewsApi.CreateReviewCommentApiResponse apiResponse)
+        {
+            OnCreateReviewComment?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorCreateReviewComment(Exception exception)
+        {
+            OnErrorCreateReviewComment?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnDeleteReview;
 
         /// <summary>
@@ -585,6 +921,26 @@ namespace Qase.ApiClient.V1.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnDeleteReviewComment;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorDeleteReviewComment;
+
+        internal void ExecuteOnDeleteReviewComment(ReviewsApi.DeleteReviewCommentApiResponse apiResponse)
+        {
+            OnDeleteReviewComment?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorDeleteReviewComment(Exception exception)
+        {
+            OnErrorDeleteReviewComment?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnGetReview;
 
         /// <summary>
@@ -600,6 +956,26 @@ namespace Qase.ApiClient.V1.Api
         internal void ExecuteOnErrorGetReview(Exception exception)
         {
             OnErrorGetReview?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnGetReviewComments;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorGetReviewComments;
+
+        internal void ExecuteOnGetReviewComments(ReviewsApi.GetReviewCommentsApiResponse apiResponse)
+        {
+            OnGetReviewComments?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorGetReviewComments(Exception exception)
+        {
+            OnErrorGetReviewComments?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -640,6 +1016,26 @@ namespace Qase.ApiClient.V1.Api
         internal void ExecuteOnErrorUpdateReview(Exception exception)
         {
             OnErrorUpdateReview?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnUpdateReviewComment;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorUpdateReviewComment;
+
+        internal void ExecuteOnUpdateReviewComment(ReviewsApi.UpdateReviewCommentApiResponse apiResponse)
+        {
+            OnUpdateReviewComment?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorUpdateReviewComment(Exception exception)
+        {
+            OnErrorUpdateReviewComment?.Invoke(this, new ExceptionEventArgs(exception));
         }
     }
 
@@ -1336,6 +1732,339 @@ namespace Qase.ApiClient.V1.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatCreateReviewComment(ref string code, ref int id, ReviewCommentCreate reviewCommentCreate);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="reviewCommentCreate"></param>
+        /// <returns></returns>
+        private void ValidateCreateReviewComment(string code, ReviewCommentCreate reviewCommentCreate)
+        {
+            if (code == null)
+                throw new ArgumentNullException(nameof(code));
+
+            if (reviewCommentCreate == null)
+                throw new ArgumentNullException(nameof(reviewCommentCreate));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="reviewCommentCreate"></param>
+        private void AfterCreateReviewCommentDefaultImplementation(ICreateReviewCommentApiResponse apiResponseLocalVar, string code, int id, ReviewCommentCreate reviewCommentCreate)
+        {
+            bool suppressDefaultLog = false;
+            AfterCreateReviewComment(ref suppressDefaultLog, apiResponseLocalVar, code, id, reviewCommentCreate);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="reviewCommentCreate"></param>
+        partial void AfterCreateReviewComment(ref bool suppressDefaultLog, ICreateReviewCommentApiResponse apiResponseLocalVar, string code, int id, ReviewCommentCreate reviewCommentCreate);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="reviewCommentCreate"></param>
+        private void OnErrorCreateReviewCommentDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, ReviewCommentCreate reviewCommentCreate)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorCreateReviewComment(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, code, id, reviewCommentCreate);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="reviewCommentCreate"></param>
+        partial void OnErrorCreateReviewComment(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, ReviewCommentCreate reviewCommentCreate);
+
+        /// <summary>
+        /// Create a new review comment This method allows to add a comment to a review.  Returns an error if test case review is disabled in the project settings, if the review is not open, or if an attachment hash does not exist or belongs to another project. 
+        /// </summary>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="reviewCommentCreate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateReviewCommentApiResponse"/>&gt;</returns>
+        public async Task<ICreateReviewCommentApiResponse?> CreateReviewCommentOrDefaultAsync(string code, int id, ReviewCommentCreate reviewCommentCreate, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await CreateReviewCommentAsync(code, id, reviewCommentCreate, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Create a new review comment This method allows to add a comment to a review.  Returns an error if test case review is disabled in the project settings, if the review is not open, or if an attachment hash does not exist or belongs to another project. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="reviewCommentCreate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="ICreateReviewCommentApiResponse"/>&gt;</returns>
+        public async Task<ICreateReviewCommentApiResponse> CreateReviewCommentAsync(string code, int id, ReviewCommentCreate reviewCommentCreate, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateCreateReviewComment(code, reviewCommentCreate);
+
+                FormatCreateReviewComment(ref code, ref id, reviewCommentCreate);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/review/{code}/{id}/comment"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/review/{code}/{id}/comment");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bcode%7D", Uri.EscapeDataString(code.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (reviewCommentCreate as object) is Qase.ApiClient.V1.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(reviewCommentCreate, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Token", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("POST");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        CreateReviewCommentApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new CreateReviewCommentApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/review/{code}/{id}/comment", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterCreateReviewCommentDefaultImplementation(apiResponseLocalVar, code, id, reviewCommentCreate);
+
+                        Events.ExecuteOnCreateReviewComment(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorCreateReviewCommentDefaultImplementation(e, "/review/{code}/{id}/comment", uriBuilderLocalVar.Path, code, id, reviewCommentCreate);
+                Events.ExecuteOnErrorCreateReviewComment(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="CreateReviewCommentApiResponse"/>
+        /// </summary>
+        public partial class CreateReviewCommentApiResponse : Qase.ApiClient.V1.Client.ApiResponse, ICreateReviewCommentApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<ReviewsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="CreateReviewCommentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CreateReviewCommentApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="CreateReviewCommentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public CreateReviewCommentApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Qase.ApiClient.V1.Model.ReviewCommentResponse? Ok()
+            {
+                bool suppressDefault = false;
+                Qase.ApiClient.V1.Model.ReviewCommentResponse? result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private Qase.ApiClient.V1.Model.ReviewCommentResponse? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Qase.ApiClient.V1.Model.ReviewCommentResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref Qase.ApiClient.V1.Model.ReviewCommentResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Qase.ApiClient.V1.Model.ReviewCommentResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatDeleteReview(ref string code, ref int id);
 
         /// <summary>
@@ -1646,6 +2375,317 @@ namespace Qase.ApiClient.V1.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatDeleteReviewComment(ref string code, ref int id, ref Guid hash);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        private void ValidateDeleteReviewComment(string code)
+        {
+            if (code == null)
+                throw new ArgumentNullException(nameof(code));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        private void AfterDeleteReviewCommentDefaultImplementation(IDeleteReviewCommentApiResponse apiResponseLocalVar, string code, int id, Guid hash)
+        {
+            bool suppressDefaultLog = false;
+            AfterDeleteReviewComment(ref suppressDefaultLog, apiResponseLocalVar, code, id, hash);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        partial void AfterDeleteReviewComment(ref bool suppressDefaultLog, IDeleteReviewCommentApiResponse apiResponseLocalVar, string code, int id, Guid hash);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        private void OnErrorDeleteReviewCommentDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, Guid hash)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorDeleteReviewComment(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, code, id, hash);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        partial void OnErrorDeleteReviewComment(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, Guid hash);
+
+        /// <summary>
+        /// Delete review comment This method allows to delete a review comment.  Returns an error if test case review is disabled in the project settings. 
+        /// </summary>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteReviewCommentApiResponse"/>&gt;</returns>
+        public async Task<IDeleteReviewCommentApiResponse?> DeleteReviewCommentOrDefaultAsync(string code, int id, Guid hash, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await DeleteReviewCommentAsync(code, id, hash, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Delete review comment This method allows to delete a review comment.  Returns an error if test case review is disabled in the project settings. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IDeleteReviewCommentApiResponse"/>&gt;</returns>
+        public async Task<IDeleteReviewCommentApiResponse> DeleteReviewCommentAsync(string code, int id, Guid hash, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateDeleteReviewComment(code);
+
+                FormatDeleteReviewComment(ref code, ref id, ref hash);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/review/{code}/{id}/comment/{hash}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/review/{code}/{id}/comment/{hash}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bcode%7D", Uri.EscapeDataString(code.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bhash%7D", Uri.EscapeDataString(hash.ToString()));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Token", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("DELETE");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        DeleteReviewCommentApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new DeleteReviewCommentApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/review/{code}/{id}/comment/{hash}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterDeleteReviewCommentDefaultImplementation(apiResponseLocalVar, code, id, hash);
+
+                        Events.ExecuteOnDeleteReviewComment(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorDeleteReviewCommentDefaultImplementation(e, "/review/{code}/{id}/comment/{hash}", uriBuilderLocalVar.Path, code, id, hash);
+                Events.ExecuteOnErrorDeleteReviewComment(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="DeleteReviewCommentApiResponse"/>
+        /// </summary>
+        public partial class DeleteReviewCommentApiResponse : Qase.ApiClient.V1.Client.ApiResponse, IDeleteReviewCommentApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<ReviewsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="DeleteReviewCommentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteReviewCommentApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="DeleteReviewCommentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public DeleteReviewCommentApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Qase.ApiClient.V1.Model.HashResponse? Ok()
+            {
+                bool suppressDefault = false;
+                Qase.ApiClient.V1.Model.HashResponse? result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private Qase.ApiClient.V1.Model.HashResponse? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Qase.ApiClient.V1.Model.HashResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref Qase.ApiClient.V1.Model.HashResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Qase.ApiClient.V1.Model.HashResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatGetReview(ref string code, ref int id);
 
         /// <summary>
@@ -1889,6 +2929,332 @@ namespace Qase.ApiClient.V1.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk(out Qase.ApiClient.V1.Model.ReviewResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatGetReviewComments(ref string code, ref int id, ref Option<int> limit, ref Option<int> offset);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        private void ValidateGetReviewComments(string code)
+        {
+            if (code == null)
+                throw new ArgumentNullException(nameof(code));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="limit"></param>
+        /// <param name="offset"></param>
+        private void AfterGetReviewCommentsDefaultImplementation(IGetReviewCommentsApiResponse apiResponseLocalVar, string code, int id, Option<int> limit, Option<int> offset)
+        {
+            bool suppressDefaultLog = false;
+            AfterGetReviewComments(ref suppressDefaultLog, apiResponseLocalVar, code, id, limit, offset);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="limit"></param>
+        /// <param name="offset"></param>
+        partial void AfterGetReviewComments(ref bool suppressDefaultLog, IGetReviewCommentsApiResponse apiResponseLocalVar, string code, int id, Option<int> limit, Option<int> offset);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="limit"></param>
+        /// <param name="offset"></param>
+        private void OnErrorGetReviewCommentsDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, Option<int> limit, Option<int> offset)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorGetReviewComments(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, code, id, limit, offset);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="limit"></param>
+        /// <param name="offset"></param>
+        partial void OnErrorGetReviewComments(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, Option<int> limit, Option<int> offset);
+
+        /// <summary>
+        /// Get all review comments This method allows to retrieve the comments of a specific review, newest first. Deleted comments are not returned. 
+        /// </summary>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="limit">A number of entities in result set. (optional, default to 10)</param>
+        /// <param name="offset">How many entities should be skipped. (optional, default to 0)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetReviewCommentsApiResponse"/>&gt;</returns>
+        public async Task<IGetReviewCommentsApiResponse?> GetReviewCommentsOrDefaultAsync(string code, int id, Option<int> limit = default, Option<int> offset = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetReviewCommentsAsync(code, id, limit, offset, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Get all review comments This method allows to retrieve the comments of a specific review, newest first. Deleted comments are not returned. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="limit">A number of entities in result set. (optional, default to 10)</param>
+        /// <param name="offset">How many entities should be skipped. (optional, default to 0)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IGetReviewCommentsApiResponse"/>&gt;</returns>
+        public async Task<IGetReviewCommentsApiResponse> GetReviewCommentsAsync(string code, int id, Option<int> limit = default, Option<int> offset = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateGetReviewComments(code);
+
+                FormatGetReviewComments(ref code, ref id, ref limit, ref offset);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/review/{code}/{id}/comment"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/review/{code}/{id}/comment");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bcode%7D", Uri.EscapeDataString(code.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (limit.IsSet)
+                        parseQueryStringLocalVar["limit"] = ClientUtils.ParameterToString(limit.Value);
+
+                    if (offset.IsSet)
+                        parseQueryStringLocalVar["offset"] = ClientUtils.ParameterToString(offset.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Token", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("GET");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        GetReviewCommentsApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new GetReviewCommentsApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/review/{code}/{id}/comment", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterGetReviewCommentsDefaultImplementation(apiResponseLocalVar, code, id, limit, offset);
+
+                        Events.ExecuteOnGetReviewComments(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorGetReviewCommentsDefaultImplementation(e, "/review/{code}/{id}/comment", uriBuilderLocalVar.Path, code, id, limit, offset);
+                Events.ExecuteOnErrorGetReviewComments(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="GetReviewCommentsApiResponse"/>
+        /// </summary>
+        public partial class GetReviewCommentsApiResponse : Qase.ApiClient.V1.Client.ApiResponse, IGetReviewCommentsApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<ReviewsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="GetReviewCommentsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetReviewCommentsApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="GetReviewCommentsApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public GetReviewCommentsApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Qase.ApiClient.V1.Model.ReviewCommentListResponse? Ok()
+            {
+                bool suppressDefault = false;
+                Qase.ApiClient.V1.Model.ReviewCommentListResponse? result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private Qase.ApiClient.V1.Model.ReviewCommentListResponse? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Qase.ApiClient.V1.Model.ReviewCommentListResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref Qase.ApiClient.V1.Model.ReviewCommentListResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Qase.ApiClient.V1.Model.ReviewCommentListResponse? result)
             {
                 result = null;
 
@@ -2601,6 +3967,346 @@ namespace Qase.ApiClient.V1.Api
             /// <param name="result"></param>
             /// <returns></returns>
             public bool TryOk(out Qase.ApiClient.V1.Model.IdResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 400 BadRequest
+            /// </summary>
+            /// <returns></returns>
+            public bool IsBadRequest => 400 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 401 Unauthorized
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnauthorized => 401 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 402 PaymentRequired
+            /// </summary>
+            /// <returns></returns>
+            public bool IsPaymentRequired => 402 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 403 Forbidden
+            /// </summary>
+            /// <returns></returns>
+            public bool IsForbidden => 403 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 422 UnprocessableContent
+            /// </summary>
+            /// <returns></returns>
+            public bool IsUnprocessableContent => 422 == (int)StatusCode;
+
+            /// <summary>
+            /// Returns true if the response is 429 TooManyRequests
+            /// </summary>
+            /// <returns></returns>
+            public bool IsTooManyRequests => 429 == (int)StatusCode;
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(RestLogEvents.ApiDeserializationFailed, exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
+        partial void FormatUpdateReviewComment(ref string code, ref int id, ref Guid hash, ReviewCommentUpdate reviewCommentUpdate);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="code"></param>
+        /// <param name="reviewCommentUpdate"></param>
+        /// <returns></returns>
+        private void ValidateUpdateReviewComment(string code, ReviewCommentUpdate reviewCommentUpdate)
+        {
+            if (code == null)
+                throw new ArgumentNullException(nameof(code));
+
+            if (reviewCommentUpdate == null)
+                throw new ArgumentNullException(nameof(reviewCommentUpdate));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        /// <param name="reviewCommentUpdate"></param>
+        private void AfterUpdateReviewCommentDefaultImplementation(IUpdateReviewCommentApiResponse apiResponseLocalVar, string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate)
+        {
+            bool suppressDefaultLog = false;
+            AfterUpdateReviewComment(ref suppressDefaultLog, apiResponseLocalVar, code, id, hash, reviewCommentUpdate);
+            if (!suppressDefaultLog)
+                Logger.LogInformation(RestLogEvents.ApiRequestCompleted, "{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        /// <param name="reviewCommentUpdate"></param>
+        partial void AfterUpdateReviewComment(ref bool suppressDefaultLog, IUpdateReviewCommentApiResponse apiResponseLocalVar, string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        /// <param name="reviewCommentUpdate"></param>
+        private void OnErrorUpdateReviewCommentDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorUpdateReviewComment(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, code, id, hash, reviewCommentUpdate);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(RestLogEvents.ApiRequestFailed, exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="code"></param>
+        /// <param name="id"></param>
+        /// <param name="hash"></param>
+        /// <param name="reviewCommentUpdate"></param>
+        partial void OnErrorUpdateReviewComment(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate);
+
+        /// <summary>
+        /// Update review comment This method allows to update the content and/or the attachments of a review comment. Fields that are not sent keep their current values.  Returns an error if test case review is disabled in the project settings, or if an attachment hash does not exist or belongs to another project. 
+        /// </summary>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="reviewCommentUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateReviewCommentApiResponse"/>&gt;</returns>
+        public async Task<IUpdateReviewCommentApiResponse?> UpdateReviewCommentOrDefaultAsync(string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await UpdateReviewCommentAsync(code, id, hash, reviewCommentUpdate, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Update review comment This method allows to update the content and/or the attachments of a review comment. Fields that are not sent keep their current values.  Returns an error if test case review is disabled in the project settings, or if an attachment hash does not exist or belongs to another project. 
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="code">Code of project, where to search entities.</param>
+        /// <param name="id">Identifier.</param>
+        /// <param name="hash">Comment hash.</param>
+        /// <param name="reviewCommentUpdate"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IUpdateReviewCommentApiResponse"/>&gt;</returns>
+        public async Task<IUpdateReviewCommentApiResponse> UpdateReviewCommentAsync(string code, int id, Guid hash, ReviewCommentUpdate reviewCommentUpdate, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateUpdateReviewComment(code, reviewCommentUpdate);
+
+                FormatUpdateReviewComment(ref code, ref id, ref hash, reviewCommentUpdate);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/review/{code}/{id}/comment/{hash}"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath.TrimEnd('/'), "/review/{code}/{id}/comment/{hash}");
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bcode%7D", Uri.EscapeDataString(code.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bhash%7D", Uri.EscapeDataString(hash.ToString()));
+
+                    httpRequestMessageLocalVar.Content = (reviewCommentUpdate as object) is Qase.ApiClient.V1.Client.FileParameter fileParameterLocalVar
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(fileParameterLocalVar.Content)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(reviewCommentUpdate, _jsonSerializerOptions));
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    ApiKeyToken apiKeyTokenLocalVar1 = (ApiKeyToken) await ApiKeyProvider.GetAsync("Token", cancellationToken).ConfigureAwait(false);
+                    tokenBaseLocalVars.Add(apiKeyTokenLocalVar1);
+                    apiKeyTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar);
+
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    string[] contentTypes = new string[] {
+                        "application/json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    IEnumerable<MediaTypeWithQualityHeaderValue> acceptHeaderValuesLocalVar = ClientUtils.SelectHeaderAcceptArray(acceptLocalVars);
+
+                    foreach (var acceptLocalVar in acceptHeaderValuesLocalVar)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(acceptLocalVar);
+                    httpRequestMessageLocalVar.Method = new HttpMethod("PATCH");
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        UpdateReviewCommentApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                apiResponseLocalVar = new UpdateReviewCommentApiResponse(Logger, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/review/{code}/{id}/comment/{hash}", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterUpdateReviewCommentDefaultImplementation(apiResponseLocalVar, code, id, hash, reviewCommentUpdate);
+
+                        Events.ExecuteOnUpdateReviewComment(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorUpdateReviewCommentDefaultImplementation(e, "/review/{code}/{id}/comment/{hash}", uriBuilderLocalVar.Path, code, id, hash, reviewCommentUpdate);
+                Events.ExecuteOnErrorUpdateReviewComment(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="UpdateReviewCommentApiResponse"/>
+        /// </summary>
+        public partial class UpdateReviewCommentApiResponse : Qase.ApiClient.V1.Client.ApiResponse, IUpdateReviewCommentApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<ReviewsApi> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="UpdateReviewCommentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateReviewCommentApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="UpdateReviewCommentApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public UpdateReviewCommentApiResponse(ILogger<ReviewsApi> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public Qase.ApiClient.V1.Model.ReviewCommentResponse? Ok()
+            {
+                bool suppressDefault = false;
+                Qase.ApiClient.V1.Model.ReviewCommentResponse? result = default;
+                OnOk(ref suppressDefault, ref result);
+                if (!suppressDefault)
+                    result = DefaultOk();
+                return result;
+            }
+
+            private Qase.ApiClient.V1.Model.ReviewCommentResponse? DefaultOk()
+            {
+                // NOTICE: Consider this AsModel template deprecated. Implement the appropriate partial method instead
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<Qase.ApiClient.V1.Model.ReviewCommentResponse>(RawContent, _jsonSerializerOptions)
+                    : default;
+            }
+
+            partial void OnOk(ref bool suppressDefault, ref Qase.ApiClient.V1.Model.ReviewCommentResponse? result);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk(out Qase.ApiClient.V1.Model.ReviewCommentResponse? result)
             {
                 result = null;
 

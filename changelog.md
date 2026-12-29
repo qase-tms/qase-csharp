@@ -1,5 +1,9 @@
 # Changelog
 
+## qase-csharp 2.5.2
+
+- Updated API clients to the latest specification
+
 ## qase-csharp 2.5.1
 
 - Updated API clients to the latest specification
