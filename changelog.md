@@ -1,5 +1,10 @@
 # Changelog
 
+## qase-csharp 2.5.2
+
+- Updated API clients to the latest specification
+- `IReviewsApi` has new members to list, create, update and delete review comments: `GetReviewCommentsAsync`, `CreateReviewCommentAsync`, `UpdateReviewCommentAsync`, `DeleteReviewCommentAsync` and their `OrDefaultAsync` variants. A class that implements `IReviewsApi` itself must add them
+
 ## qase-csharp 2.5.1
 
 - Updated API clients to the latest specification

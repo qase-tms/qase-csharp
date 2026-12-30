@@ -143,6 +143,12 @@ namespace Qase.ApiClient.V1.Client
             _jsonOptions.Converters.Add(new ReviewBulkResponseAllOfResultJsonConverter());
             _jsonOptions.Converters.Add(new ReviewBulkResponseAllOfResultItemsJsonConverter());
             _jsonOptions.Converters.Add(new ReviewCaseDataJsonConverter());
+            _jsonOptions.Converters.Add(new ReviewCommentJsonConverter());
+            _jsonOptions.Converters.Add(new ReviewCommentCreateJsonConverter());
+            _jsonOptions.Converters.Add(new ReviewCommentListResponseJsonConverter());
+            _jsonOptions.Converters.Add(new ReviewCommentListResponseAllOfResultJsonConverter());
+            _jsonOptions.Converters.Add(new ReviewCommentResponseJsonConverter());
+            _jsonOptions.Converters.Add(new ReviewCommentUpdateJsonConverter());
             _jsonOptions.Converters.Add(new ReviewCreateJsonConverter());
             _jsonOptions.Converters.Add(new ReviewDetailedJsonConverter());
             _jsonOptions.Converters.Add(new ReviewListResponseJsonConverter());
